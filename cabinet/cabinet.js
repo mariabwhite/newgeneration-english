@@ -1553,6 +1553,20 @@
       });
     }
 
+    // Present the archive as calendar months, even when stored in separate packages.
+    const archiveByKey = new Map();
+    archivedPackages.forEach(pkg => {
+      (pkg.lessons || []).forEach(lesson => {
+        const key = _lessonArchiveKey(lesson);
+        if (!archiveByKey.has(key)) archiveByKey.set(key, lesson);
+      });
+    });
+    const archiveMonths = _groupLessonsByMonth(Array.from(archiveByKey.values()));
+    archivedPackages.splice(0, archivedPackages.length, ...archiveMonths.map(group => ({
+      label: group.label + " \u00b7 " + group.lessons.length + " " + _pluralLessons(group.lessons.length),
+      lessons: group.lessons
+    })));
+
     const _renderArchiveRows = (lessons, opts) => {
       const renumber = !!(opts && opts.renumber);
       const sorted = lessons.slice().sort((a, b) => a.date.localeCompare(b.date));
