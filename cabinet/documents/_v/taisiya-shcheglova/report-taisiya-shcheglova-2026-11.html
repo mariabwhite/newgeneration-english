@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт · Таисия Щеглова · октябрь-ноябрь 2026</title>
+<style>
+  :root{
+    --bg:#E9E7E2; --paper:#FFFFFF; --cream:#EFEEE9; --cream-soft:#F4F3EE;
+    --orange:#E8542B; --orange-soft:#F4A86A; --gold:#F4C84B; --gold-soft:#FFF3CE;
+    --green:#5BA872; --green-soft:#E5F1E9;
+    --ink:#1F1F1F; --ink-2:#2C2C2C; --muted:#7B7B7B; --rule:#D9D7D2;
+    --tag-bg:#FFF1E8; --tag-border:#F0C7AE; --tag-ink:#A5421F;
+    --table-head:#F7F4EE; --navy:#1E2A4A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:14.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .page{max-width:210mm; margin:18px auto; background:var(--paper);
+    box-shadow:0 12px 40px rgba(0,0,0,.10); padding:0 0 32px;}
+  .hero{background:var(--cream); padding:30px 44px 30px; position:relative;}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--orange) 55%,var(--gold) 100%);}
+  .brandline{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .logo{width:38px;height:38px;border-radius:9px;background:var(--orange);
+    color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;line-height:1;
+    box-shadow:0 2px 4px rgba(232,84,43,.25);}
+  .brand-name{font-weight:800;letter-spacing:.06em;font-size:14.5px;}
+  .brand-sub{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:2px;}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase;font-weight:700;}
+  h1.title{font-size:32px;line-height:1.1;margin:6px 0 6px;color:var(--ink);letter-spacing:-.01em;font-weight:800;}
+  p.subtitle{margin:0;font-size:14px;color:var(--ink-2);max-width:62ch;}
+  .meta{padding:18px 44px 4px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px;}
+  .meta dt{font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;}
+  .meta dd{margin:0;font-size:14px;font-weight:700;}
+  .meta-rule{margin:18px 44px 8px;border:0;height:1px;background:var(--rule);}
+  section.chapter{padding:20px 44px 4px; scroll-margin-top:14px;}
+  h2{margin:8px 0 14px; padding-left:14px; position:relative;
+    font-size:20px; font-weight:800; letter-spacing:-.005em;}
+  h2::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:4px; background:var(--orange); border-radius:2px;}
+  h2 .ch-num{color:var(--orange); margin-right:6px;}
+  h3{font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:700;margin:16px 0 8px;}
+  ul.bul{list-style:none;padding:0;margin:0 0 12px;}
+  ul.bul li{position:relative;padding:4px 0 4px 22px;}
+  ul.bul li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--orange);}
+  ul.bul li b{color:var(--orange);font-weight:700;margin-right:6px;}
+  table.t{width:100%; border-collapse:collapse; margin:10px 0 14px;
+    font-size:13.5px; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden;}
+  table.t th, table.t td{padding:9px 11px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top;}
+  table.t th{background:var(--table-head); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  table.t tr:last-child td{border-bottom:0;}
+  table.t td.num{font-weight:800;color:var(--orange);width:34px;text-align:center;}
+  table.t td.date{color:var(--muted);white-space:nowrap;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;}
+  table.t td.tag-cell{text-align:right;white-space:nowrap;}
+  .status-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;}
+  .status-pill.done{background:var(--green-soft);color:#2f6f43;border:1px solid #c1e0cc;}
+  .status-pill.plan{background:var(--cream-soft);color:var(--muted);border:1px solid var(--rule);}
+  .status-pill.cancel{background:#f3eaea;color:#8a4848;border:1px solid #e0c6c6;}
+  .callout{background:var(--cream-soft); border:1px solid var(--rule); border-left:4px solid var(--orange);
+    border-radius:10px; padding:14px 18px; margin:14px 0;}
+  .callout.gold{border-left-color:var(--gold); background:var(--gold-soft);}
+  .callout.green{border-left-color:var(--green); background:var(--green-soft);}
+  .callout h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:800;}
+  .callout.gold h4{color:#7a5c00}
+  .callout.green h4{color:#2f6f43}
+  .lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:10px 0 14px;}
+  .lex-grid ul.bul li{padding:3px 0 3px 20px;font-size:13.5px}
+  .lex-grid ul.bul li code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:var(--cream-soft);padding:1px 6px;border-radius:4px;color:var(--ink-2)}
+  .phrases{margin:10px 0 14px;padding:14px 18px;background:var(--cream-soft);border:1px solid var(--rule);border-radius:10px;font-size:13.5px;line-height:1.7}
+  .phrases em{color:var(--ink);font-style:italic}
+  .phrases .sep{color:var(--orange);font-weight:700;padding:0 6px}
+  .signature{margin:20px 44px 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:12.5px;}
+  @media print { body{background:#fff;} .page{box-shadow:none;margin:0;} }
+  @media (max-width:640px){
+    .meta{grid-template-columns:1fr 1fr;padding:18px 22px 4px}
+    .meta-rule{margin:18px 22px 8px}
+    .hero{padding:22px 22px}
+    section.chapter{padding:20px 22px 4px}
+    .signature{margin:20px 22px 0}
+    .lex-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <header class="hero">
+    <div class="brandline">
+      <div class="logo">N</div>
+      <div>
+        <div class="brand-name">NEW GENERATION ENGLISH</div>
+        <div class="brand-sub">Maria Burtseva · Parent Report</div>
+      </div>
+    </div>
+    <div class="kicker">Отчёт · октябрь-ноябрь 2026 · первые два месяца</div>
+    <h1 class="title">Таисия Щеглова · итог октября-ноября 2026</h1>
+    <p class="subtitle">Первые два месяца занятий. Два абонемента закрыты: октябрь (4/4) + ноябрь (3/3, последний урок — 29 ноября). Сквозная линия — произношение и орфография A2 на базе Lab-уроков, с переходом на первый сюжетный модуль (Titanic).</p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Период</dt><dd>4 октября – 29 ноября 2026</dd></div>
+    <div><dt>Уровень</dt><dd>A2</dd></div>
+    <div><dt>Формат</dt><dd>онлайн · 60 мин · воскресенье 12:00</dd></div>
+    <div><dt>Абонемент октябрь</dt><dd>4 из 4 · 12 000 ₽ · оплачен</dd></div>
+    <div><dt>Абонемент ноябрь</dt><dd>3 из 3 · 9 000 ₽ · оплачен</dd></div>
+    <div><dt>Собрано лексики</dt><dd>138 единиц за период</dd></div>
+  </dl>
+
+  <hr class="meta-rule">
+
+  <section class="chapter">
+    <h2><span class="ch-num">1</span>Чем занимались · октябрь-ноябрь</h2>
+
+    <p>Два месяца прошли по единой линии <b>произношение + орфография A2</b> с постепенным выходом на связный сюжетный материал.</p>
+
+    <p><b>Октябрь · старт (4 октября – 30 октября, 5 уроков)</b> — знакомство и Pronunciation Launchpad. Пробный урок, затем первый системный блок на канонической Lab-карте <em>Pronunciation Launchpad</em> (12 гласных, согласные с aspiration, интонационные дорожки). Дальше — личный блок <em>Spelling Codex / Spelling Rules L1</em>: открытый vs закрытый слог, magic e, удвоение согласных, окончания <code>-ed</code> и <code>-s</code>, bossy r, vowel teams, silent letters, окончания <code>-tion / -sion / -cious</code>. Завершение октября — тематический <em>Halloween Pronunciation Night</em>: семья звуков Boo (p/t/k с aspiration), трёхскоростная читалка «Peter picked a perfect purple pumpkin», короткий Hogsmeade-квест.</p>
+
+    <p><b>Ноябрь · закрепление и первый сюжет (15 ноября – 29 ноября, 3 урока)</b> — два прохода повтора Spelling Rules (15 и 22 ноября) с параллельным добором Halloween-лексики (22 карточки: <code>cunning</code>, <code>stingy</code>, <code>spooky</code>, <code>whisper</code> и т.д.). 29 ноября — переход на первый сюжетный модуль <em>The Titanic · The Lady in the Silver Dress</em>: лексика кораблекрушения (41 карточка), работа с короткими историческими текстами, pronunciation drills на длинные фразы со слабыми формами (<code>had insured</code>, <code>in the history of peacetime</code>).</p>
+
+    <p>Смысл октября-ноября — <b>собрать прочный A2-фундамент произношения и орфографии</b>, с которого в декабре можно заходить в reading / listening на сюжетных материалах.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">2</span>Календарь занятий</h2>
+
+    <h3 style="margin-top:4px">Октябрь · абонемент 1</h3>
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="date">4 окт</td><td>Пробный урок · первое знакомство</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">2</td><td class="date">11 окт</td><td>🎤 <b>Pronunciation Launchpad</b> · звуки, слоги, интонация</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">3</td><td class="date">18 окт</td><td>🪄 <b>Spelling Codex</b> · правила чтения A2 · открытый/закрытый слог, magic e, -ed/-s, bossy r, vowel teams, silent letters, -tion</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">4</td><td class="date">25 окт</td><td>📘 <b>Spelling Rules · L1</b> · базовые правила английской орфографии</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">5</td><td class="date">30 окт</td><td>🎃 <b>Halloween Pronunciation Night</b> · Boo family (p/t/k · assimilation) + Hogsmeade quest · всё пройденное за октябрь</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:4px">Ноябрь · абонемент 2</h3>
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="date">1 ноя</td><td>Перенос — состоялся как Halloween-урок 30 октября</td><td class="tag-cell"><span class="status-pill cancel">перенос</span></td></tr>
+        <tr><td class="num">2</td><td class="date">8 ноя</td><td>Слот пропущен по договорённости</td><td class="tag-cell"><span class="status-pill cancel">пропуск</span></td></tr>
+        <tr><td class="num">3</td><td class="date">15 ноя</td><td><b>Spelling Rules L1</b> + <b>Halloween Pronunciation L2</b> · повтор</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">4</td><td class="date">22 ноя</td><td>📝 <b>Spelling Rules L1</b> · повтор + закрепление</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">5</td><td class="date">29 ноя</td><td>🚢 <b>The Titanic · The Lady in the Silver Dress</b> · первый сюжетный модуль</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">3</span>Отработанная лексика · три колоды</h2>
+
+    <p>Три основных колоды с которыми Таисия работала по карточкам Lab. Полный свод в отдельном документе-словаре (<b>138 единиц</b>), ниже — топ каждой колоды.</p>
+
+    <h3 style="margin-top:18px">А · Spelling Rules L1 · правила чтения · 63 единицы</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>stopping</code> — удвоение согласного</li>
+          <li><code>running</code> — удвоение</li>
+          <li><code>swimming</code> — удвоение</li>
+          <li><code>studied</code> — y → i перед окончанием</li>
+          <li><code>babies</code> — y → ies</li>
+          <li><code>flies</code> — y → ies</li>
+          <li><code>happier</code> — y → i</li>
+          <li><code>cried</code> — y → i</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>nation</code> — /ˈneɪʃən/ нация</li>
+          <li><code>station</code> — вокзал</li>
+          <li><code>action</code> — действие</li>
+          <li><code>decision</code> — решение</li>
+          <li><code>television</code> — телевидение</li>
+          <li><code>delicious</code> — очень вкусный</li>
+          <li><code>precious</code> — драгоценный</li>
+          <li><code>suspicious</code> — подозрительный</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Б · Halloween Vocabulary · 22 единицы</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>cunning</code> — хитрый, коварный</li>
+          <li><code>stingy</code> — жадный, скупой</li>
+          <li><code>spooky</code> — жуткий, зловещий</li>
+          <li><code>witch</code> — ведьма</li>
+          <li><code>ghost</code> — призрак</li>
+          <li><code>pumpkin</code> — тыква</li>
+          <li><code>haunted</code> — с привидениями</li>
+          <li><code>whisper</code> — шептать</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>shiver</code> — дрожать</li>
+          <li><code>spell</code> — заклинание</li>
+          <li><code>broomstick</code> — метла</li>
+          <li><code>spider</code> — паук</li>
+          <li><code>candle</code> — свеча</li>
+          <li><code>treat</code> — угощение</li>
+          <li><code>trick</code> — проделка</li>
+          <li><code>midnight</code> — полночь</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">В · The Titanic · 41 единица</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>iceberg</code> — айсберг</li>
+          <li><code>luxury</code> — роскошь</li>
+          <li><code>disaster</code> — катастрофа</li>
+          <li><code>Atlantic</code> — Атлантический</li>
+          <li><code>jewels</code> — драгоценности</li>
+          <li><code>orchestra</code> — оркестр</li>
+          <li><code>SOS</code> — сигнал бедствия</li>
+          <li><code>liner</code> — лайнер</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>sank</code> — утонул</li>
+          <li><code>struck</code> — столкнулся, ударил</li>
+          <li><code>insured</code> — застрахованный</li>
+          <li><code>peacetime</code> — мирное время</li>
+          <li><code>depths</code> — глубины</li>
+          <li><code>probability</code> — вероятность</li>
+          <li><code>casualties</code> — жертвы</li>
+          <li><code>movie</code> — фильм</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:12px"><b>Полный свод лексики</b> (все 138 единиц с IPA, переводом и примерами) — в отдельном документе-словаре в кабинете.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">4</span>Pronunciation drills · длинные фразы Titanic</h2>
+
+    <p>Десять связок со слабыми формами и assimilation — Таисия отрабатывала их в три скорости (slow / normal / fast) на уроке 29 ноября.</p>
+
+    <div class="phrases">
+      <em>sank in less than three hours</em><span class="sep">·</span>
+      <em>struck a huge iceberg</em><span class="sep">·</span>
+      <em>the icy depths of the ocean</em><span class="sep">·</span>
+      <em>at eleven-forty p.m.</em><span class="sep">·</span>
+      <em>had insured the Titanic</em><span class="sep">·</span>
+      <em>one in a million</em><span class="sep">·</span>
+      <em>in the history of peacetime</em><span class="sep">·</span>
+      <em>strike an iceberg</em>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">5</span>Что получилось уверенно · что берём в декабрь</h2>
+
+    <h3 style="margin-top:4px">Уверенно · к концу ноября</h3>
+    <ul class="bul">
+      <li><b>Открытый/закрытый слог</b> — различение, окончание <code>magic e</code>, удвоение согласного перед <code>-ing / -ed</code></li>
+      <li><b>Окончания -ed</b> — три звука /t/ /d/ /ɪd/ · «ладонь к горлу» как механическая проверка</li>
+      <li><b>Y → I правило</b> — <code>studied, babies, flies, happier</code></li>
+      <li><b>-tion / -sion / -cious</b> — узнавание на письме и в чтении</li>
+      <li><b>Семья p/t/k</b> с aspiration в начале слова (Halloween-блок)</li>
+    </ul>
+
+    <h3 style="margin-top:14px">Над чем работаем в декабре</h3>
+    <ul class="bul">
+      <li><b>Продолжение Titanic-линии</b> — второй сюжетный Lab-урок с reading + listening на A2-уровне</li>
+      <li><b>Устойчивое чтение вслух</b> — связки <code>linking</code> между словами без пауз</li>
+      <li><b>Простые глагольные формы</b> — past simple правильных и 10-15 неправильных глаголов на материале Titanic (<code>sank, struck, played, climbed</code>)</li>
+      <li><b>Активная лексика</b> — работа со словарём-сводом из кабинета, повтор по 10-15 слов за занятие</li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">6</span>Абонементы · закрыты</h2>
+
+    <div class="callout green">
+      <h4>Октябрь · 4 / 4</h4>
+      <p style="margin:0">Абонемент закрыт полностью (04.10 – 30.10) · 12 000 ₽ · оплачен.</p>
+    </div>
+
+    <div class="callout green">
+      <h4>Ноябрь · 3 / 3</h4>
+      <p style="margin:0">Абонемент закрыт полностью (15.11 – 29.11) · 9 000 ₽ · оплачен. Два слота ноября (01.11, 08.11) не проведены: один перенесён на Halloween-урок 30.10, второй пропущен по договорённости.</p>
+    </div>
+
+    <p style="margin-top:12px">Александра, спасибо за первые два месяца. По декабрьскому расписанию согласуем отдельно.</p>
+  </section>
+
+  <div class="signature">
+    New Generation English · Мария Витальевна Бурцева · 1 декабря 2026 · личный кабинет: newgeneration-english.ru/cabinet/ · PIN <b>7142</b>
+  </div>
+
+</article>
+</body>
+</html>
