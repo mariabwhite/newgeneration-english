@@ -187,6 +187,13 @@
     data.students.forEach(function (student) {
       if (!student || !Array.isArray(student.lessons)) return;
 
+      // Любаева занимается по договорённости; старое weekly schedule и даты
+      // незаполненных строк пакета не являются расписанием занятий.
+      if (student.slug === "aleksandra-lyubaeva" || student.id === "aleksandra-lyubaeva") {
+        student.schedule_mode = "flexible";
+        student.schedule = "По договорённости";
+      }
+
       student.lessons = _dedupeLessons(student.lessons);
 
       const activeLessons = student.lessons.filter(function (lesson) {
