@@ -22,6 +22,12 @@
 <script src="../../assets/lab-homework.js" defer></script>
 <script src="../../assets/lab-sync.js?v=24" defer></script>
 <style>
+.exercise-feedback{display:block;grid-column:1/-1;min-height:1em;font-size:.82rem;line-height:1.5;margin:4px 0;color:var(--ink-2)}
+.input-check{border:1px solid var(--sky);border-radius:8px;padding:7px 12px;background:var(--sky-soft);color:var(--ink);cursor:pointer;font:inherit;font-size:.8rem}
+.dict-q input.bad,.fix-row input.bad{border-color:var(--bad);background:#fff0ed}
+.dict-q input.ok,.fix-row input.ok{border-color:var(--ok);background:#eef8ea}
+.pill-btn.ok{background:var(--ok);color:white}.pill-btn.bad{background:var(--bad);color:white}
+.scramble-built.ok{border-color:var(--ok);background:#eef8ea}.scramble-built.bad{border-color:var(--bad);background:#fff0ed}
 :root{
   --display:'Fraunces',Georgia,serif;--body:'Manrope',ui-sans-serif,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
   --bg:#FFFAF0;--paper:#FFFAF0;--paper-2:#FFF3DE;--card:#FFFFFF;--card-2:#FFFBEF;
@@ -300,6 +306,14 @@ footer{max-width:1080px;margin:52px auto 24px;padding:0 16px;text-align:center;c
 .lb-overlay.open{display:flex}
 .lb-overlay img{max-width:min(96vw,1080px);max-height:92vh;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .lb-close{position:absolute;top:16px;right:20px;background:rgba(251,248,241,.14);border:1px solid rgba(251,248,241,.3);color:#FFFDF6;font-family:var(--mono);font-weight:800;font-size:.72rem;letter-spacing:.12em;padding:7px 12px;border-radius:6px;cursor:pointer;text-transform:uppercase}
+.scene-hero{margin:0 0 16px;width:100%;min-width:0}
+.scene-hero img{display:block;width:100%;max-width:100%;height:auto;border-radius:14px;object-fit:contain}
+.dict-q.has-answer{display:block;min-width:0}
+.dict-q.has-answer input{display:block;width:100%!important;max-width:100%;min-width:0}
+.answer-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#tab-tetradka .fix-row .fix-input{flex-wrap:wrap;min-width:0}
+#tab-tetradka .fix-row input{min-width:0;max-width:100%}
+.check-row{flex-wrap:wrap}.check-row>.exercise-feedback{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -1713,8 +1727,8 @@ footer{max-width:1080px;margin:52px auto 24px;padding:0 16px;text-align:center;c
     </div></div>
 
     <div class="dict-q" style="grid-template-columns:auto 1fr;align-items:start"><span>4.</span><div>
-      <div class="scramble" data-a="Which way is to the metro ?">
-        <span class="word">metro</span><span class="word">Which</span><span class="word">the</span><span class="word">is</span><span class="word">way</span><span class="word">to</span><span class="word">?</span>
+      <div class="scramble" data-a="Which way is the metro ?">
+        <span class="word">metro</span><span class="word">Which</span><span class="word">the</span><span class="word">is</span><span class="word">way</span><span class="word">?</span>
         <button class="scramble-reset">reset</button>
       </div>
       <div class="scramble-built"><span class="placeholder">click words →</span></div>
@@ -1946,229 +1960,7 @@ document.addEventListener('click', e=>{
   if(t){ say(t.dataset.say); }
 });
 
-/* ───── Drill checker (select + input) ───── */
-document.querySelectorAll('[data-check-group]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const sec = document.getElementById(btn.dataset.checkGroup);
-    if(!sec) return;
-    let ok=0, total=0;
-    sec.querySelectorAll('.drill-q').forEach(row=>{
-      const correct = row.dataset.ans;
-      const sel = row.querySelector('select[data-check]');
-      if(!sel) return;
-      total++;
-      sel.classList.remove('ok','bad');
-      if(sel.value === correct){ sel.classList.add('ok'); ok++; }
-      else if(sel.value !== ''){ sel.classList.add('bad'); }
-    });
-    sec.querySelectorAll('.dict-q').forEach(row=>{
-      const correct = row.dataset.ans;
-      const inp = row.querySelector('input[data-check]');
-      if(!inp) return;
-      total++;
-      inp.classList.remove('ok','bad');
-      const v = inp.value.trim().toLowerCase().replace(/[?.!,]/g,'');
-      if(v === correct){ inp.classList.add('ok'); ok++; }
-      else if(v !== ''){ inp.classList.add('bad'); }
-    });
-    sec.querySelectorAll('.tfns .row').forEach(row=>{
-      const correct = row.dataset.ans;
-      const btns = row.querySelectorAll('.btns button');
-      let sel = null;
-      btns.forEach(b=>{ b.classList.remove('ok','bad'); if(b.classList.contains('sel')) sel = b; });
-      total++;
-      if(sel){
-        if(sel.dataset.v === correct){ sel.classList.add('ok'); ok++; }
-        else sel.classList.add('bad');
-      }
-    });
-    btn.textContent = `${ok} / ${total}`;
-    btn.style.background = ok===total ? 'var(--ok)' : 'var(--sky)';
-  });
-});
-
-/* ───── T/F/NS single-select per row ───── */
-document.querySelectorAll('.tfns .row').forEach(row=>{
-  row.querySelectorAll('.btns button').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      row.querySelectorAll('.btns button').forEach(x=>x.classList.remove('sel'));
-      b.classList.add('sel');
-    });
-  });
-});
-
-/* ───── Builder (click words in order) ───── */
-document.querySelectorAll('.builder').forEach(b=>{
-  const bank = b.querySelector('.word-bank');
-  const out = b.querySelector('.output');
-  const correct = b.dataset.ans;
-  let built = [];
-  bank.querySelectorAll('.word').forEach(w=>{
-    w.addEventListener('click', ()=>{
-      if(w.classList.contains('used')) return;
-      w.classList.add('used');
-      built.push(w.textContent);
-      out.textContent = built.join(' ');
-      out.classList.remove('ok','bad');
-    });
-  });
-  b.querySelector('.reset').addEventListener('click', ()=>{
-    built = []; out.textContent = ''; out.classList.remove('ok','bad');
-    bank.querySelectorAll('.word').forEach(w=>w.classList.remove('used'));
-  });
-  b.querySelector('.check-build').addEventListener('click', ()=>{
-    const v = built.join(' ').toLowerCase().replace(/[?.!,]/g,'');
-    if(v === correct.toLowerCase().replace(/[?.!,]/g,'')){
-      out.classList.add('ok');
-    } else {
-      out.classList.add('bad');
-    }
-  });
-});
-
-/* ───── Reveal answer buttons ───── */
-document.querySelectorAll('.dict-q .reveal').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const ans = btn.parentElement.querySelector('.answer');
-    if(ans) ans.classList.toggle('on');
-  });
-});
-
-/* ───── Word counter for writing ───── */
-const ta = document.getElementById('writing-nastya');
-const wc = document.getElementById('wc-value');
-if(ta && wc){
-  ta.addEventListener('input', ()=>{
-    const words = ta.value.trim().split(/\s+/).filter(Boolean).length;
-    wc.textContent = words;
-    wc.style.color = (words >= 60 && words <= 80) ? 'var(--ok)' : 'var(--muted)';
-  });
-}
-
-/* ───── Shuffle MCQ options (seed 42) ───── */
-(function(){
-  let seed = 42;
-  function rand(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  document.querySelectorAll('.drill-q select').forEach(sel=>{
-    const opts = Array.from(sel.options).slice(1);
-    const first = sel.options[0];
-    for(let i = opts.length - 1; i > 0; i--){
-      const j = Math.floor(rand() * (i + 1));
-      [opts[i], opts[j]] = [opts[j], opts[i]];
-    }
-    sel.innerHTML = '';
-    sel.appendChild(first);
-    opts.forEach(o=>sel.appendChild(o));
-  });
-})();
-
-/* ═══════════════════════════════════════════════════════════════
-   TAB SWITCHER · Урок ↔ Тетрадка
-   ═══════════════════════════════════════════════════════════════ */
-function switchTab(key, btn){
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === key));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + key));
-  window.scrollTo({top:0, behavior:'instant'});
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   TETRADKA · recap L1-L4 handlers (scoped to #tab-tetradka only)
-   ═══════════════════════════════════════════════════════════════ */
-(function(){
-  const scope = document.getElementById('tab-tetradka');
-  if (!scope) return;
-
-  // Flashcards flip (tetradka cards are static HTML)
-  scope.querySelectorAll('.fc-card').forEach(c =>
-    c.addEventListener('click', () => c.classList.toggle('flipped'))
-  );
-
-  // Grouped MCQ check with score-pill
-  scope.querySelectorAll('.btn-check[data-check]').forEach(btn => {
-    btn.addEventListener('click', (ev) => {
-      ev.stopImmediatePropagation();
-      const key = btn.dataset.check;
-      const scoreEl = scope.querySelector('.score-pill[data-score="'+key+'"]');
-      const card = btn.closest('.card');
-      let total = 0, right = 0;
-      card.querySelectorAll('.drill-q select').forEach(s => {
-        const correct = s.dataset.a;
-        if (!correct) return;
-        total++;
-        const val = s.value.trim();
-        if (val === correct) { s.classList.remove('bad'); s.classList.add('ok'); right++; }
-        else if (val) { s.classList.remove('ok'); s.classList.add('bad'); }
-      });
-      if (scoreEl) {
-        scoreEl.textContent = right + ' / ' + total;
-        scoreEl.classList.toggle('done', right === total);
-      }
-    }, true);
-  });
-
-  // Builder (data-answer contract from recap)
-  scope.querySelectorAll('.builder').forEach(b => {
-    const words = b.querySelectorAll('.word');
-    const out = b.querySelector('.output');
-    const picks = [];
-    const render = () => { out.textContent = picks.length ? picks.join(' ') : '—'; out.classList.remove('ok','bad'); };
-    words.forEach(w => w.addEventListener('click', () => {
-      if (w.classList.contains('used')) return;
-      w.classList.add('used');
-      picks.push(w.textContent);
-      render();
-    }));
-    const clearBtn = b.querySelector('.clear, .reset');
-    if (clearBtn) clearBtn.addEventListener('click', () => {
-      picks.length = 0;
-      words.forEach(w => w.classList.remove('used'));
-      render();
-    });
-    const checkBtn = b.querySelector('.check, .check-build');
-    if (checkBtn) checkBtn.addEventListener('click', () => {
-      const got = picks.join(' ').replace(/\s+/g,' ').trim();
-      const want = (b.dataset.answer || '').trim();
-      if (got === want) { out.classList.add('ok'); out.classList.remove('bad'); }
-      else { out.classList.add('bad'); out.classList.remove('ok'); }
-    });
-  });
-
-  // Fix-row + dict-q input · live colour on blur
-  scope.querySelectorAll('.fix-row input, .dict-q input').forEach(inp => {
-    inp.addEventListener('blur', () => {
-      const correct = (inp.dataset.a || '').trim();
-      if (!correct) return;
-      const val = inp.value.trim();
-      if (!val) { inp.classList.remove('ok','bad'); return; }
-      const norm = s => s.toLowerCase().replace(/[.,!?;]+$/,'').replace(/\s+/g,' ').trim();
-      const options = correct.split('|').map(norm);
-      if (options.includes(norm(val))) { inp.classList.add('ok'); inp.classList.remove('bad'); }
-      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
-    });
-  });
-
-  // Reveal buttons inside .fix-row (dict-q reveals already wired by lesson code)
-  scope.querySelectorAll('.fix-row .reveal').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const row = btn.closest('.fix-row');
-      const ans = row && row.querySelector('.answer');
-      if (ans) ans.classList.toggle('on');
-    });
-  });
-
-  // Lightbox for img-strip figures
-  const lb = document.getElementById('lb');
-  const lbImg = document.getElementById('lb-img');
-  if (lb && lbImg) {
-    scope.querySelectorAll('.img-strip figure').forEach(fig => {
-      fig.addEventListener('click', () => {
-        const img = fig.querySelector('img');
-        if (img) { lbImg.src = img.src; lb.classList.add('open'); }
-      });
-    });
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-  }
-})();
 </script>
+<script src="lesson-interactions.js?v=20261201-1"></script>
 </body>
 </html>
