@@ -1424,6 +1424,7 @@
     const active = _studentActivePackage(student);
     const hasSummerPlan = !!student.summer_plan_note && !(active.spanStart && active.spanEnd);
     const todayISO = _todayISO();
+    const flexibleSchedule = student.schedule_mode === "flexible";
     const isCurrentLesson = (l) => {
       if (_isLessonInActivePackage(student, l, active)) return true;
       if (hasSummerPlan) return l.date >= "2026-06-01" && l.date <= "2026-08-31";
@@ -1433,12 +1434,23 @@
       .filter(l => {
         return isCurrentLesson(l);
       })
-      .sort((a, b) => a.date.localeCompare(b.date));
+      .sort((a, b) => flexibleSchedule
+        ? Number(a.num || 0) - Number(b.num || 0)
+        : a.date.localeCompare(b.date));
 
     if (!monthLessons.length) return "";
 
+    // Only the next lesson can be today's lesson in an undated package.
+    // Remaining rows may share its storage date but are still future lessons.
+    const nextPlanned = monthLessons.find(l => l.status === "planned");
+    const completedToday = monthLessons.some(l => l.status === "completed" && l.date === todayISO);
+    const todayLesson = !completedToday && nextPlanned && nextPlanned.date === todayISO ? nextPlanned : null;
     const rows = monthLessons.map(l => {
-      const badge = _lessonStatusBadge(l, todayISO);
+      const badge = flexibleSchedule && l.status === "planned"
+        ? (l === todayLesson
+          ? { cls: "is-today", label: "сегодня" }
+          : { cls: "is-future", label: "запланирован" })
+        : _lessonStatusBadge(l, todayISO);
       const rowClass = badge.cls;
       const dateStr = _formatLessonDate(l.date);
       const dow = _dowFromISO(l.date);
@@ -1475,7 +1487,7 @@
       return `
         <li class="cab-lesson-row ${rowClass}">
           ${num}
-          <span class="cab-lesson-date">${dateStr} · ${dow}${timeStr ? " · " + _esc(timeStr) : ""}</span>
+          ${flexibleSchedule ? "" : `<span class="cab-lesson-date">${dateStr} · ${dow}${timeStr ? " · " + _esc(timeStr) : ""}</span>`}
           <span class="cab-lesson-topic-wrap">${topicText}</span>
           <span class="cab-lesson-hw-cell">${hwChip || '<span class="cab-lesson-hw-empty">—</span>'}</span>
           <span class="cab-lesson-badge">${badge.label}</span>
@@ -1489,12 +1501,12 @@
       ? ` · <span class="cab-lessons-counter"><b>${_doneCount}</b>/${_totalCount}</span>`
       : "";
     const currentTable = `
-      <article class="cab-card cab-card--wide" id="cab-current-lessons">
+      <article class="cab-card cab-card--wide${flexibleSchedule ? " cab-lessons--undated" : ""}" id="cab-current-lessons">
         <h3>Уроки · ${_esc(_activePackageLabel(active, hasSummerPlan))}${_counterHtml}</h3>
         <ul class="cab-lessons-list">
           <li class="cab-lesson-row cab-lesson-header" aria-hidden="true">
             <span class="cab-lesson-num" style="visibility:hidden">·</span>
-            <span class="cab-lesson-date">Дата</span>
+            ${flexibleSchedule ? "" : '<span class="cab-lesson-date">Дата</span>'}
             <span class="cab-lesson-topic-wrap">Тема</span>
             <span class="cab-lesson-hw-cell">Домашка</span>
             <span class="cab-lesson-badge">Статус</span>
