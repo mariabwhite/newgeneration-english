@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт · Иван Иванов · ноябрьский абонемент · закрыт 1 декабря 2026</title>
+<style>
+  :root{
+    --bg:#E9E7E2; --paper:#FFFFFF; --cream:#EFEEE9; --cream-soft:#F4F3EE;
+    --orange:#E8542B; --orange-soft:#F4A86A; --gold:#F4C84B; --gold-soft:#FFF3CE;
+    --green:#5BA872; --green-soft:#E5F1E9;
+    --red:#B4231B; --red-soft:#FBEBEA;
+    --ink:#1F1F1F; --ink-2:#2C2C2C; --muted:#7B7B7B; --rule:#D9D7D2;
+    --tag-bg:#FFF1E8; --tag-border:#F0C7AE; --tag-ink:#A5421F;
+    --table-head:#F7F4EE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:14.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{max-width:210mm; margin:18px auto; background:var(--paper);
+    box-shadow:0 12px 40px rgba(0,0,0,.10); padding:0 0 32px;}
+  .hero{ background:var(--cream); padding:30px 44px 30px; position:relative; }
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--orange) 55%,var(--gold) 100%);}
+  .brandline{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .logo{width:38px;height:38px;border-radius:9px;background:var(--orange);
+    color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;line-height:1;
+    box-shadow:0 2px 4px rgba(232,84,43,.25);}
+  .brand-name{font-weight:800;letter-spacing:.06em;font-size:14.5px;}
+  .brand-sub{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:2px;}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase;font-weight:700;}
+  h1.title{font-size:32px;line-height:1.1;margin:6px 0 6px;color:var(--ink);letter-spacing:-.01em;font-weight:800;}
+  p.subtitle{margin:0;font-size:14px;color:var(--ink-2);max-width:62ch;}
+  .meta{padding:18px 44px 4px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px;}
+  .meta dt{font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;}
+  .meta dd{margin:0;font-size:14px;font-weight:700;}
+  .meta-rule{margin:18px 44px 8px;border:0;height:1px;background:var(--rule);}
+  section.chapter{padding:20px 44px 4px; scroll-margin-top:14px;}
+  h2{margin:8px 0 14px; padding-left:14px; position:relative;
+    font-size:20px; font-weight:800; letter-spacing:-.005em;}
+  h2::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:4px; background:var(--orange); border-radius:2px;}
+  h2 .ch-num{color:var(--orange); margin-right:6px;}
+  h3{font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:700;margin:16px 0 8px;}
+  ul.bul{list-style:none;padding:0;margin:0 0 12px;}
+  ul.bul li{position:relative;padding:4px 0 4px 22px;}
+  ul.bul li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--orange);}
+  ul.bul li b{color:var(--orange);font-weight:700;margin-right:6px;}
+  table.t{width:100%; border-collapse:collapse; margin:10px 0 14px;
+    font-size:13.5px; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden;}
+  table.t th, table.t td{padding:9px 11px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top;}
+  table.t th{background:var(--table-head); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  table.t tr:last-child td{border-bottom:0;}
+  table.t td.num{font-weight:800;color:var(--orange);width:34px;text-align:center;}
+  table.t td.date{color:var(--muted);white-space:nowrap;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;}
+  table.t td.tag-cell{text-align:right;white-space:nowrap;}
+  .status-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;}
+  .status-pill.done{background:var(--green-soft);color:#2f6f43;border:1px solid #c1e0cc;}
+  .status-pill.plan{background:var(--cream-soft);color:var(--muted);border:1px solid var(--rule);}
+  .status-pill.cancel{background:#f3eaea;color:#8a4848;border:1px solid #e0c6c6;}
+  .callout{background:var(--cream-soft); border:1px solid var(--rule); border-left:4px solid var(--orange);
+    border-radius:10px; padding:14px 18px; margin:14px 0;}
+  .callout.gold{border-left-color:var(--gold); background:var(--gold-soft);}
+  .callout.green{border-left-color:var(--green); background:var(--green-soft);}
+  .callout.red{border-left-color:var(--red); background:var(--red-soft);}
+  .callout h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:800;}
+  .callout.gold h4{color:#7a5c00}
+  .callout.green h4{color:#2f6f43}
+  .callout.red h4{color:var(--red)}
+  .callout.red p{color:var(--red);font-weight:700;margin:0 0 6px;font-size:15px}
+  .callout.red p:last-child{margin-bottom:0}
+  .phrases{margin:10px 0 14px;padding:14px 18px;background:var(--cream-soft);border:1px solid var(--rule);border-radius:10px;font-size:13.5px;line-height:1.7}
+  .phrases em{color:var(--ink);font-style:italic}
+  .phrases .sep{color:var(--orange);font-weight:700;padding:0 6px}
+  .lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:10px 0 14px;}
+  .lex-grid ul.bul li{padding:3px 0 3px 20px;font-size:13.5px}
+  .lex-grid ul.bul li code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:var(--cream-soft);padding:1px 6px;border-radius:4px;color:var(--ink-2)}
+  .signature{margin:20px 44px 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:12.5px;}
+  @media print { body{background:#fff;} .page{box-shadow:none;margin:0;} }
+  @media (max-width:640px){
+    .meta{grid-template-columns:1fr 1fr;padding:18px 22px 4px}
+    .meta-rule{margin:18px 22px 8px}
+    .hero{padding:22px 22px}
+    section.chapter{padding:20px 22px 4px}
+    .signature{margin:20px 22px 0}
+    .lex-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <header class="hero">
+    <div class="brandline">
+      <div class="logo">N</div>
+      <div>
+        <div class="brand-name">NEW GENERATION ENGLISH</div>
+        <div class="brand-sub">Maria Burtseva · Parent Report</div>
+      </div>
+    </div>
+    <div class="kicker">Отчёт · ноябрьский абонемент · закрыт 1 декабря</div>
+    <h1 class="title">Иван Иванов · итог ноября 2026</h1>
+    <p class="subtitle">Ноябрьский абонемент закрыт сегодня. Четыре сквозные темы ЕГЭ-подготовки: <b>Russian Heritage · ЕГЭ симулятор</b>, <b>Russia · Regions / Traditions / Crafts</b>, <b>Sociology &amp; Relationships C1</b>, <b>Russian Culture · ЕГЭ</b>.</p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Цель</dt><dd>подготовка к ЕГЭ 2026 · держим B2+ уровень</dd></div>
+    <div><dt>Период абонемента</dt><dd>3 ноября – 1 декабря 2026</dd></div>
+    <div><dt>Абонемент</dt><dd>закрыт · 8 из 8 · 1 перенос</dd></div>
+    <div><dt>Фокус месяца</dt><dd>Russian Heritage + Sociology C1 + Russian Culture</dd></div>
+    <div><dt>Формат</dt><dd>онлайн · 90 мин</dd></div>
+    <div><dt>Следующий шаг</dt><dd>декабрьский абонемент · продолжение Russian Culture + подготовка Writing/Speaking Task 37</dd></div>
+  </dl>
+
+  <hr class="meta-rule">
+
+  <section class="chapter">
+    <div class="callout red">
+      <h4>Отдельно · к сведению</h4>
+      <p>В октябре 1 урок сгорел (пропуск четверга).</p>
+      <p>В ноябре добавлено 30 минут дополнительного времени — сверх 90-минутного формата.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">1</span>Чем занимались в ноябре</h2>
+
+    <p>Абонемент разделился на <b>четыре сквозные темы</b>.</p>
+
+    <p><b>Первая часть (3–10 ноября, 3 урока)</b> — <b>Russian Heritage · ЕГЭ 2026</b> и <b>Russia · Regions / Traditions / Crafts</b>. Полный симулятор экзаменационных заданий на модуле Dana Lab: <em>Listening ×3 + Reading ×3 + Grammar + Writing + Speaking ×4</em>. Тематически — регионы России, традиции, промыслы; шесть vocab-пакетов (Крайний Север, Поволжье, Урал, Сибирь, Кавказ, Дальний Восток), три reading-текста, четыре listening-диалога, формат <em>letter</em> и <em>essay</em>, speaking Tasks 1-4.</p>
+
+    <p><b>Вторая часть (12–24 ноября, 3 урока)</b> — <b>Sociology &amp; Relationships · C1</b>. Отношения мужчин и женщин, 10 типовых коммуникативных ошибок, кейсы пострадавших (Janet / Ralph / Becky), marriage proposals, тема «отцы и дети», gender wars, pain of the century. Прицельная подготовка к ЕГЭ Заданиям 1 / 2 / 10 / 37 (opinion essay).</p>
+
+    <p><b>Третья часть (26 ноября – 1 декабря, 2 урока)</b> — <b>Russian Culture · ЕГЭ</b>. Классический культурный блок: <em>Чайковский · Левитан · Достоевский · Толстой · Golden Ring · Northern Lights · Mariinsky</em>. Лексика культурных реалий + speaking formulas для устного ответа на культурные темы.</p>
+
+    <p>Итог ноября — <b>держим B2+ уровень и системно собираем ЕГЭ-подготовку</b> по четырём направлениям: регионы России, культурные реалии, социология (Task 37), симулятор полного формата.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">2</span>Календарь абонемента</h2>
+
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="date">3 ноя</td>
+          <td>🇷🇺 <b>Russian Heritage · ЕГЭ 2026</b> · полный симулятор (Dana Lab · Listening ×3 + Reading ×3 + Grammar + Writing + Speaking ×4)</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="date">5 ноя</td>
+          <td>🇷🇺 <b>Russia · Regions · Traditions · Crafts</b> · Writing+Speaking ЕГЭ симулятор · 6 vocab packs + 3 reading + 4 listening + letter + essay + T1–T4</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="date">10 ноя</td>
+          <td>🇷🇺 <b>Russia · Regions · Traditions · Crafts</b> · продолжение (второй проход vocab packs + speaking-отработка)</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="date">12 ноя</td>
+          <td>🎭 <b>Sociology &amp; Relationships · C1</b> · 10 ошибок · истории пострадавших (Janet / Ralph / Becky) · ЕГЭ Задания 1 / 2 / 10 / 37</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="date">17 ноя</td>
+          <td>🎭 <b>Sociology &amp; Relationships · C1</b> · marriage proposals · отцы и дети · gender wars · pain of the century</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="date">19 ноя</td>
+          <td>Перенос по договорённости</td>
+          <td class="tag-cell"><span class="status-pill cancel">перенос</span></td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="date">24 ноя</td>
+          <td>🎭 <b>Sociology &amp; Relationships · C1</b> · финал блока · опора на Task 37 opinion essay</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="date">26 ноя</td>
+          <td>🎭 <b>Russian Culture · ЕГЭ</b> · Чайковский · Левитан · Достоевский · Толстой · Golden Ring · Northern Lights · Mariinsky</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="date">1 дек</td>
+          <td>🎭 <b>Russian Culture · ЕГЭ</b> · продолжение · закрытие ноябрьского абонемента</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">3</span>Отработанная лексика · три кластера</h2>
+
+    <p>Три колоды, с которыми Иван работал по карточкам, reading-текстам и speaking-упражнениям Lab.</p>
+
+    <h3 style="margin-top:18px">А · Russia · Regions · Traditions · Crafts</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>the Far North</code> — Крайний Север</li>
+          <li><code>the Volga Region</code> — Поволжье</li>
+          <li><code>the Urals</code> — Урал</li>
+          <li><code>Siberia</code> — Сибирь</li>
+          <li><code>the Caucasus</code> — Кавказ</li>
+          <li><code>the Russian Far East</code> — Дальний Восток</li>
+          <li><code>folk crafts</code> — народные промыслы</li>
+          <li><code>Khokhloma / Gzhel / Palekh</code> — традиционные росписи</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>Matryoshka</code> — матрёшка</li>
+          <li><code>Samovar</code> — самовар</li>
+          <li><code>Birch bark crafts</code> — берестяные изделия</li>
+          <li><code>Reindeer herding</code> — оленеводство</li>
+          <li><code>Trans-Siberian Railway</code> — Транссиб</li>
+          <li><code>indigenous peoples</code> — коренные народы</li>
+          <li><code>traditional costume</code> — народный костюм</li>
+          <li><code>regional cuisine</code> — региональная кухня</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Б · Sociology &amp; Relationships · C1</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>common ground</code> — общий язык</li>
+          <li><code>mutual respect</code> — взаимное уважение</li>
+          <li><code>to take someone for granted</code> — не ценить</li>
+          <li><code>to drift apart</code> — отдаляться</li>
+          <li><code>to settle differences</code> — улаживать разногласия</li>
+          <li><code>generational gap</code> — разрыв поколений</li>
+          <li><code>peer pressure</code> — давление сверстников</li>
+          <li><code>to propose / propose to sb</code> — делать предложение</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>gender roles / stereotypes</code> — гендерные роли / стереотипы</li>
+          <li><code>to stand one's ground</code> — отстаивать позицию</li>
+          <li><code>to walk in someone's shoes</code> — встать на место другого</li>
+          <li><code>to bear a grudge</code> — таить обиду</li>
+          <li><code>to make amends</code> — загладить вину</li>
+          <li><code>emotional baggage</code> — эмоциональный багаж</li>
+          <li><code>meaningful conversation</code> — содержательный разговор</li>
+          <li><code>to see eye to eye</code> — сходиться во взглядах</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">В · Russian Culture · ЕГЭ</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>Pyotr Tchaikovsky</code> — балеты, 1812 Overture, 6-я симфония</li>
+          <li><code>Isaac Levitan</code> — пейзажи Волги, «Golden Autumn»</li>
+          <li><code>Fyodor Dostoevsky</code> — «Crime and Punishment», «The Brothers Karamazov»</li>
+          <li><code>Leo Tolstoy</code> — «War and Peace», «Anna Karenina»</li>
+          <li><code>the Mariinsky Theatre</code> — Мариинский театр</li>
+          <li><code>the Golden Ring</code> — Золотое кольцо</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>Northern Lights (Aurora Borealis)</code> — северное сияние</li>
+          <li><code>Suzdal / Vladimir / Yaroslavl</code> — древнерусские города</li>
+          <li><code>onion domes</code> — луковичные купола</li>
+          <li><code>Orthodox church architecture</code> — православное зодчество</li>
+          <li><code>composer / painter / novelist</code> — композитор / художник / романист</li>
+          <li><code>world heritage site</code> — объект Всемирного наследия</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">4</span>Speaking formulas · для устных ответов ЕГЭ</h2>
+
+    <p>Формулы, которые Иван проговаривал на reading-ответах и устных упражнениях. Задача — приходят в речь автоматически.</p>
+
+    <div class="phrases">
+      <em>This cultural phenomenon dates back to…</em><span class="sep">·</span>
+      <em>It is widely regarded as a symbol of…</em><span class="sep">·</span>
+      <em>The region is best known for…</em><span class="sep">·</span>
+      <em>In terms of cultural significance,…</em><span class="sep">·</span>
+      <em>What makes this tradition distinctive is…</em><span class="sep">·</span>
+      <em>A defining feature of the era was…</em>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">5</span>Грамматика · C1-конструкции ноября</h2>
+
+    <p>Структуры, закреплённые на блоке Sociology и прогнанные на Russian Heritage / Russian Culture. Все — ЕГЭ-релевантные.</p>
+
+    <ul class="bul">
+      <li><b>Inversion after negative adverbials</b> — <code>Not only does this tradition date back centuries, but it also shapes modern identity.</code></li>
+      <li><b>Cleft sentences</b> — <code>What makes Tchaikovsky unique is his emotional depth.</code> / <code>It is the Volga that inspired Levitan's best work.</code></li>
+      <li><b>Reduced relative + participle clause</b> — <code>The region, known for its folk crafts, attracts tourists year-round.</code></li>
+      <li><b>Third / mixed conditional (reflection)</b> — <code>If they had understood each other's perspective, the conflict would never have escalated.</code></li>
+      <li><b>Nominalisation (academic register)</b> — <code>The gradual drift of partners often results in mutual resentment.</code></li>
+      <li><b>Fronted adverbial of focus</b> — <code>Of all Russian composers, Tchaikovsky remains the most frequently performed abroad.</code></li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">6</span>Абонемент</h2>
+
+    <div class="callout green">
+      <h4>Статус · ноябрь</h4>
+      <p style="margin:0"><b>8 из 8</b> занятий проведены (03.11 – 01.12). Один урок (19.11) перенесён по договорённости. Абонемент закрыт.</p>
+    </div>
+
+    <div class="callout red">
+      <h4>Отдельно</h4>
+      <p>В октябре 1 урок сгорел (пропуск четверга).</p>
+      <p>В ноябре добавлено 30 минут дополнительного времени — сверх 90-минутного формата.</p>
+    </div>
+
+    <p style="margin-top:12px">Декабрьский абонемент — продолжаем Russian Culture + заходим в отработку Writing / Speaking Task 37 (opinion essay) по накопленной sociology-базе. Темы декабря согласуем отдельно.</p>
+  </section>
+
+  <div class="signature">
+    New Generation English · Мария Витальевна Бурцева · 1 декабря 2026 · личный кабинет: newgeneration-english.ru/cabinet/ · PIN <b>7593</b>
+  </div>
+
+</article>
+</body>
+</html>
