@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт · Андрей Круглов · ноябрьский абонемент · закрыт 2 декабря 2026</title>
+<style>
+  :root{
+    --bg:#E9E7E2;
+    --paper:#FFFFFF;
+    --cream:#EFEEE9;
+    --cream-soft:#F4F3EE;
+    --orange:#E8542B;
+    --orange-soft:#F4A86A;
+    --gold:#F4C84B;
+    --gold-soft:#FFF3CE;
+    --green:#5BA872;
+    --green-soft:#E5F1E9;
+    --ink:#1F1F1F;
+    --ink-2:#2C2C2C;
+    --muted:#7B7B7B;
+    --rule:#D9D7D2;
+    --tag-bg:#FFF1E8;
+    --tag-border:#F0C7AE;
+    --tag-ink:#A5421F;
+    --table-head:#F7F4EE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:14.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{
+    max-width:210mm; margin:18px auto;
+    background:var(--paper);
+    box-shadow:0 12px 40px rgba(0,0,0,.10);
+    padding:0 0 32px;
+  }
+  .hero{ background:var(--cream); padding:30px 44px 30px; position:relative; }
+  .hero::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--orange) 55%,var(--gold) 100%);
+  }
+  .brandline{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .logo{
+    width:38px;height:38px;border-radius:9px;background:var(--orange);
+    color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;line-height:1;
+    box-shadow:0 2px 4px rgba(232,84,43,.25);
+  }
+  .brand-name{font-weight:800;letter-spacing:.06em;font-size:14.5px;}
+  .brand-sub{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:2px;}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase;font-weight:700;}
+  h1.title{font-size:32px;line-height:1.1;margin:6px 0 6px;color:var(--ink);letter-spacing:-.01em;font-weight:800;}
+  p.subtitle{margin:0;font-size:14px;color:var(--ink-2);max-width:62ch;}
+
+  .meta{
+    padding:18px 44px 4px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px;
+  }
+  .meta dt{font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;}
+  .meta dd{margin:0;font-size:14px;font-weight:700;}
+  .meta-rule{margin:18px 44px 8px;border:0;height:1px;background:var(--rule);}
+
+  section.chapter{padding:20px 44px 4px; scroll-margin-top:14px;}
+  h2{
+    margin:8px 0 14px; padding-left:14px; position:relative;
+    font-size:20px; font-weight:800; letter-spacing:-.005em;
+  }
+  h2::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:4px; background:var(--orange); border-radius:2px;}
+  h2 .ch-num{color:var(--orange); margin-right:6px;}
+  h3{font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:700;margin:16px 0 8px;}
+  ul.bul{list-style:none;padding:0;margin:0 0 12px;}
+  ul.bul li{position:relative;padding:4px 0 4px 22px;}
+  ul.bul li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--orange);}
+  ul.bul li b, ul.bul li .lex{color:var(--orange);font-weight:700;margin-right:6px;}
+
+  .tag-row{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 14px;}
+  .tag{
+    font-size:12px;font-weight:600;color:var(--tag-ink);
+    background:var(--tag-bg); border:1px solid var(--tag-border);
+    padding:4px 10px; border-radius:999px;
+  }
+  .tag.green{color:#2f6f43;background:var(--green-soft);border-color:#c1e0cc;}
+  .tag.gold{color:#7a5c00;background:var(--gold-soft);border-color:#e5c76b;}
+
+  table.t{
+    width:100%; border-collapse:collapse; margin:10px 0 14px;
+    font-size:13.5px; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden;
+  }
+  table.t th, table.t td{padding:9px 11px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top;}
+  table.t th{background:var(--table-head); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  table.t tr:last-child td{border-bottom:0;}
+  table.t td.num{font-weight:800;color:var(--orange);width:34px;text-align:center;}
+  table.t td.date{color:var(--muted);white-space:nowrap;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;}
+  table.t td.tag-cell{text-align:right;white-space:nowrap;}
+  .status-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;}
+  .status-pill.done{background:var(--green-soft);color:#2f6f43;border:1px solid #c1e0cc;}
+  .status-pill.plan{background:var(--cream-soft);color:var(--muted);border:1px solid var(--rule);}
+  .status-pill.cancel{background:#f3eaea;color:#8a4848;border:1px solid #e0c6c6;}
+
+  .callout{
+    background:var(--cream-soft); border:1px solid var(--rule); border-left:4px solid var(--orange);
+    border-radius:10px; padding:14px 18px; margin:14px 0;
+  }
+  .callout.gold{border-left-color:var(--gold); background:var(--gold-soft);}
+  .callout.green{border-left-color:var(--green); background:var(--green-soft);}
+  .callout h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:800;}
+  .callout.gold h4{color:#7a5c00}
+  .callout.green h4{color:#2f6f43}
+
+  .lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:10px 0 14px;}
+  .lex-grid ul.bul li{padding:3px 0 3px 20px;font-size:13.5px}
+  .lex-grid ul.bul li code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:var(--cream-soft);padding:1px 6px;border-radius:4px;color:var(--ink-2)}
+  .lex-grid h3{margin-top:4px}
+  @media (max-width:640px){.lex-grid{grid-template-columns:1fr}}
+
+  .phrases{margin:10px 0 14px;padding:14px 18px;background:var(--cream-soft);border:1px solid var(--rule);border-radius:10px;font-size:13.5px;line-height:1.7}
+  .phrases em{color:var(--ink);font-style:italic}
+  .phrases .sep{color:var(--orange);font-weight:700;padding:0 6px}
+
+  .signature{margin:20px 44px 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:12.5px;}
+
+  @media print {
+    body{background:#fff;}
+    .page{box-shadow:none;margin:0;}
+  }
+  @media (max-width:640px){
+    .meta{grid-template-columns:1fr 1fr;padding:18px 22px 4px}
+    .meta-rule{margin:18px 22px 8px}
+    .hero{padding:22px 22px}
+    section.chapter{padding:20px 22px 4px}
+    .signature{margin:20px 22px 0}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <header class="hero">
+    <div class="brandline">
+      <div class="logo">N</div>
+      <div>
+        <div class="brand-name">NEW GENERATION ENGLISH</div>
+        <div class="brand-sub">Maria Burtseva · Parent Report</div>
+      </div>
+    </div>
+    <div class="kicker">Отчёт · ноябрьский абонемент · закрыт 2 декабря</div>
+    <h1 class="title">Андрей Круглов · итог ноября 2026</h1>
+    <p class="subtitle">Ноябрьский абонемент закрыт сегодня. Внутри &mdash; <b>три больших блока</b>: закончили курс по юридическому английскому (4 урока), прошли <b>два пробных экзамена TOEFL</b>, и на закрытии начали новое направление &mdash; <b>английский для логистики</b>.</p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Цель</dt><dd>подготовка к экзамену TOEFL</dd></div>
+    <div><dt>Период абонемента</dt><dd>4 ноября – 2 декабря 2026</dd></div>
+    <div><dt>Абонемент</dt><dd>закрыт · 8 из 8</dd></div>
+    <div><dt>Фокус месяца</dt><dd>юридический английский закрыт · 2 пробника TOEFL · старт логистики</dd></div>
+    <div><dt>Формат</dt><dd>онлайн · 90 минут</dd></div>
+    <div><dt>Следующий шаг</dt><dd>новый абонемент / логистика (урок 2) + следующий пробник TOEFL</dd></div>
+  </dl>
+
+  <hr class="meta-rule">
+
+  <!-- 1. Overview -->
+  <section class="chapter">
+    <h2><span class="ch-num">1</span>Чем занимались в ноябре</h2>
+
+    <p>Ноябрь разделился на три части. <b>Первая половина</b> (4&ndash;12 ноября, 4 урока) &mdash; закончили курс по <b>юридическому английскому</b>, который начали в октябре: прошли кейс <b>Marta vs Golden Crust</b> до конца и отдельно разобрали гражданский процесс по этому же кейсу (с устным домашним заданием). <b>Вторая половина</b> (19&ndash;26 ноября, 3 урока) &mdash; <b>два пробных экзамена TOEFL</b>: сначала один пробник на одном уроке, затем второй пробник в два урока (сначала сам экзамен, потом подробный разбор ошибок). <b>Закрытие абонемента</b> (2 декабря) &mdash; новое направление: <b>английский для логистики</b>, урок 1 &mdash; <em>A Shipment's Journey</em> (путь груза от отправителя до получателя). На этом же уроке прошли большой блок грамматики &mdash; страдательный залог на логистической лексике.</p>
+  </section>
+
+  <!-- 2. Calendar -->
+  <section class="chapter">
+    <h2><span class="ch-num">2</span>Календарь абонемента</h2>
+
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="date">4 ноя</td>
+          <td>Юридический английский · кейс <b>Marta vs Golden Crust</b> (старт курса) + словарь 74 слова + пробник</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="date">5 ноя</td>
+          <td>Юридический английский · Marta vs Golden Crust (продолжение) + словарь 74 слова + пробник</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="date">11 ноя</td>
+          <td>Юридический английский · Marta vs Golden Crust (разбор) + словарь 74 слова + пробник</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="date">12 ноя</td>
+          <td><b>Язык права</b> · разбор гражданского дела Marta vs Golden Crust + устное домашнее задание по кейсу</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="date">19 ноя</td>
+          <td>🎯 <b>Пробный TOEFL 2026</b> (версия v2) &mdash; прогон на одном уроке</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="date">25 ноя</td>
+          <td>🎯 <b>Пробный TOEFL 2026</b> &mdash; первая часть (сам экзамен)</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="date">26 ноя</td>
+          <td>🎯 Пробный TOEFL (разбор ошибок) + 🚢 <b>Английский для логистики · урок 1</b> · <em>A Shipment's Journey</em> (вступление)</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="date">2 дек</td>
+          <td>📦 <b>Английский для логистики · урок 1</b> · <em>A Shipment's Journey</em> &mdash; закрытие абонемента</td>
+          <td class="tag-cell"><span class="status-pill done">пройдено</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Legal recap -->
+  <section class="chapter">
+    <h2><span class="ch-num">3</span>Юридический английский · закрытие курса</h2>
+
+    <p>Курс по юридическому английскому, который начали в октябре, в ноябре закончили. Четыре урока в первой половине месяца прошли кейс <b>Marta vs Golden Crust</b> целиком &mdash; от подачи иска (<em>complaint</em>) и вручения документов ответчику (<em>service</em>) до вердикта присяжных (<em>verdict</em>) и апелляции (<em>appeal</em>). Отдельно на уроке 12 ноября разобрали шаги гражданского процесса и дали устное домашнее задание по тому же кейсу. Юридическая лексика (глаголы судебного процесса, деловые и корпоративные слова) была подробно описана в октябрьском отчёте &mdash; в ноябре она повторялась на новом материале.</p>
+
+    <div class="callout gold">
+      <h4>Что добавилось в ноябре</h4>
+      <b>Пошаговый разбор гражданского процесса</b> по кейсу Marta vs Golden Crust &mdash; с ключевыми формулировками: <em>file a motion</em> (подать ходатайство), <em>serve notice</em> (вручить уведомление), <em>enter judgment</em> (вынести решение). Устное домашнее задание &mdash; объяснить стадии процесса своими словами.
+    </div>
+  </section>
+
+  <!-- 4. TOEFL mocks -->
+  <section class="chapter">
+    <h2><span class="ch-num">4</span>Два пробных экзамена TOEFL</h2>
+
+    <p>В ноябре провели <b>два полных пробных экзамена</b> по TOEFL &mdash; на сложной версии (v2). Задача &mdash; замерить текущий уровень и зафиксировать, какие задания пока даются сложнее всего, чтобы под них готовиться в декабре.</p>
+
+    <h3>Пробник 1 &middot; 19 ноября &middot; за один урок</h3>
+    <p style="margin-top:-4px">Полный прогон экзамена и разбор ответов на том же уроке &mdash; формат &laquo;прошли и сразу разобрали&raquo;, без паузы.</p>
+
+    <h3>Пробник 2 &middot; 25&ndash;26 ноября &middot; в два урока</h3>
+    <p style="margin-top:-4px">На уроке 25 ноября Андрей прошёл экзамен целиком. На следующем уроке (26 ноября) мы разобрали ответы и отдельно отработали задания, в которых были ошибки. Разбор специально отделён от самого экзамена на сутки &mdash; чтобы ошибки &laquo;осели&raquo; и разбор работал осознаннее.</p>
+
+    <div class="callout">
+      <h4>По итогу двух пробников</h4>
+      Подробную обратную связь по четырём частям экзамена (Reading &mdash; чтение, Listening &mdash; аудирование, Speaking &mdash; устная речь, Writing &mdash; письмо) Андрей получал внутри урока. Общий вывод &mdash; <b>текущий уровень замерен</b>, слабые задания зафиксированы. В декабре под них запланирована точечная отработка внутри курса по логистике и следующий пробный экзамен.
+    </div>
+  </section>
+
+  <!-- 5. Logistics -->
+  <section class="chapter">
+    <h2><span class="ch-num">5</span>Английский для логистики &middot; новое направление</h2>
+
+    <p>Закрытие абонемента &mdash; старт отдельного рабочего направления: <em>A Shipment's Journey</em> (путь груза от отправителя до получателя). Урок построен вокруг одной сквозной истории: компания Nordic Coffee Co. отправляет партию кофе из Гамбурга в Москву, в кафе Lena's Caf&eacute;. На этом материале Андрей прошёл: <b>шесть глаголов со значением &laquo;отправить груз&raquo;</b> и в каких ситуациях какой уместен, <b>семь ролей</b> в международной перевозке (кто с кем переписывается), <b>15 фразовых глаголов</b> из рабочей переписки склада и операционного отдела, <b>страдательный залог</b> во всех временах и <b>деловые предлоги времени</b> (<em>by / within / in / on / at</em>).</p>
+
+    <h3 style="margin-top:18px">А &middot; Шесть глаголов со значением &laquo;отправить груз&raquo;</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:-4px">Это не синонимы &mdash; в разных ситуациях используется разный глагол. В обычном деловом письме <em>ship</em> и <em>dispatch</em> покрывают 80% случаев.</p>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>send</code> &mdash; нейтральное, подходит везде</li>
+          <li><code>ship</code> &mdash; стандартное деловое, любой вид транспорта</li>
+          <li><code>dispatch</code> &mdash; формальное: момент отгрузки со склада</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>forward</code> &mdash; передать дальше по цепочке (отправитель &rarr; экспедитор &rarr; перевозчик)</li>
+          <li><code>consign</code> &mdash; передать перевозчику по договору (контрактный стиль)</li>
+          <li><code>freight</code> &mdash; американский деловой, редкий</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Б &middot; Семь ролей в международной перевозке</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:-4px">Чтобы в рабочем письме обращаться к правильному человеку &mdash; нужно знать, кто за что отвечает.</p>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>shipper / consignor</code> &mdash; отправитель груза (обычно продавец)</li>
+          <li><code>consignee</code> &mdash; получатель груза (обычно покупатель)</li>
+          <li><code>freight forwarder</code> &mdash; экспедитор (координирует перевозку)</li>
+          <li><code>carrier</code> &mdash; перевозчик (физически везёт груз)</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>customs broker</code> &mdash; таможенный брокер</li>
+          <li><code>3PL</code> &mdash; логистический подрядчик (склад + доставка)</li>
+          <li><code>notify party</code> &mdash; дополнительный получатель уведомлений по прибытии груза</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">В &middot; 15 фразовых глаголов из рабочей переписки</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:-4px">Живая речь склада и операционного отдела. Учили сразу целыми выражениями, а не слово-за-словом.</p>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>hand over</code> &mdash; передать (ответственность, документы)</li>
+          <li><code>pass on</code> &mdash; переслать (запрос, информацию)</li>
+          <li><code>follow up</code> &mdash; проследить, вернуться к вопросу</li>
+          <li><code>pick up</code> &mdash; забрать (груз)</li>
+          <li><code>drop off</code> &mdash; оставить, доставить</li>
+          <li><code>hold up</code> &mdash; задержать (чаще про задержку: <em>was held up</em>)</li>
+          <li><code>break down</code> &mdash; выйти из строя / разобрать по частям</li>
+          <li><code>sort out</code> &mdash; решить (проблему)</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>look into</code> &mdash; разобраться, выяснить</li>
+          <li><code>chase up</code> &mdash; настойчиво добиваться ответа</li>
+          <li><code>run late</code> &mdash; опаздывать (по графику)</li>
+          <li><code>call in</code> &mdash; позвонить и сообщить официально</li>
+          <li><code>write off</code> &mdash; формально списать (как убыток)</li>
+          <li><code>tie up</code> &mdash; закрыть, завершить (бумаги)</li>
+          <li><code>put through</code> &mdash; соединить по телефону / пропустить через систему</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Г &middot; Страдательный залог во всех временах</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:-4px">Отдельное объяснение + упражнение из 10 пунктов на логистической лексике. В английском деловом языке страдательный залог используется очень часто: &laquo;заказ был отправлен&raquo;, &laquo;контейнер загружается&raquo;, &laquo;груз был задержан&raquo;.</p>
+    <div class="phrases">
+      <em>was dispatched</em> (был отправлен)<span class="sep">·</span>
+      <em>has been delayed</em> (задержан)<span class="sep">·</span>
+      <em>must be declared</em> (должен быть задекларирован)<span class="sep">·</span>
+      <em>were damaged</em> (были повреждены)<span class="sep">·</span>
+      <em>will be issued</em> (будет выставлен)<span class="sep">·</span>
+      <em>is being loaded</em> (загружается сейчас)<span class="sep">·</span>
+      <em>had been cleared</em> (был выпущен с таможни)<span class="sep">·</span>
+      <em>has been forwarded</em> (был переслан)
+    </div>
+  </section>
+
+  <!-- 6. Абонемент -->
+  <section class="chapter">
+    <h2><span class="ch-num">6</span>Абонемент</h2>
+
+    <div class="callout green">
+      <h4>Абонемент закрыт · 8 из 8</h4>
+      Ноябрьский абонемент закрыт сегодня, 2 декабря. Все восемь уроков проведены, без переносов.
+    </div>
+  </section>
+
+  <!-- 7. Что дальше -->
+  <section class="chapter">
+    <h2><span class="ch-num">7</span>Что дальше</h2>
+
+    <p>Следующий абонемент согласуем с Юлией Борисовной отдельно. Направление декабря &mdash; <b>продолжение курса по английскому для логистики</b> (следующие уроки серии) параллельно с подготовкой к <b>следующему пробному экзамену TOEFL</b>: будем отрабатывать те задания, в которых в ноябрьских пробниках были ошибки.</p>
+
+    <div class="callout">
+      <h4>Коротко про Андрея</h4>
+      Юридический английский закрыли полностью: кейс Marta vs Golden Crust прошли от иска до апелляции. По двум пробным экзаменам TOEFL понятно, где в декабре нужна точечная отработка. Английский для логистики зашёл спокойно &mdash; деловой стиль, который Андрей наработал на юридических темах, перенёсся на рабочую лексику без потерь.
+    </div>
+  </section>
+
+  <p class="signature">Отчёт подготовила Мария Витальевна Бурцева · New Generation English · личный кабинет <b>newgeneration-english.ru/cabinet/</b> · PIN Андрея выдан отдельно.</p>
+
+</article>
+</body>
+</html>
