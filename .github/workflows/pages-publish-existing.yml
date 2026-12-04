@@ -1,0 +1,42 @@
+name: Publish existing Pages artifact
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment:
+      name: github-pages
+      url: https://newgeneration-english.ru/
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const token = await core.getIDToken();
+            const created = await github.rest.repos.createPagesDeployment({
+              owner, repo, artifact_id: 15851469988,
+              pages_build_version: context.sha, oidc_token: token
+            });
+            const id = created.data.id;
+            core.info('Deployment ID: ' + id);
+            for (let i = 0; i < 120; i++) {
+              const {data} = await github.rest.repos.getPagesDeployment({
+                owner, repo, pages_deployment_id: id
+              });
+              core.info('Pages status: ' + data.status);
+              if (data.status === 'succeed') return;
+              if (['deployment_failed','deployment_content_failed','deployment_cancelled','failed','cancelled'].includes(data.status)) {
+                throw new Error('Pages deployment failed: ' + JSON.stringify(data));
+              }
+              await new Promise(resolve => setTimeout(resolve, 15000));
+            }
+            core.setFailed('Pages has not confirmed publication within 30 minutes.');
