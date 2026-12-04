@@ -29,7 +29,7 @@ jobs:
             const id = created.data.id;
             core.info('Deployment ID: ' + id);
             for (let i = 0; i < 120; i++) {
-              const {data} = await github.rest.repos.getPagesDeployment({
+              const {data} = await github.rest.repos.getPagesDeploymentStatus({
                 owner, repo, pages_deployment_id: id
               });
               core.info('Pages status: ' + data.status);
