@@ -17,7 +17,7 @@
 <script src="/lingua-boost-lab/assets/lab-send-pill.js?v=4" defer></script>
 <script src="/lingua-boost-lab/assets/lab-pilot.js?v=5" defer></script>
 <script src="/lingua-boost-lab/assets/lab-mic-wpm.js?v=1" defer></script>
-<script src="/lingua-boost-lab/assets/lab-homework.js" defer></script>
+<script src="/lingua-boost-lab/assets/lab-homework.js?v=50" defer></script>
 <script src="/lingua-boost-lab/assets/lab-sync.js?v=24" defer></script>
 <link rel="stylesheet" href="/lingua-boost-lab/assets/lab-pilot.css?v=5">
 <link rel="stylesheet" href="/lingua-boost-lab/assets/lab-pills-canon.css?v=3">
@@ -290,6 +290,27 @@ h1.hero-title .grad{color:var(--accent-2)}
     </div>
   </div>
 </section>
+
+<!-- ========== TAB BAR · 2 panes · Урок + ТОФЛ ========== -->
+<style>
+  .lesson-tabs{display:flex;gap:10px;flex-wrap:wrap;max-width:1240px;margin:16px auto 10px;padding:8px clamp(16px,3vw,28px);justify-content:center;position:relative;z-index:50}
+  .ltab{background:var(--card);border:1.5px solid var(--line-2);color:var(--accent-2);padding:11px 22px;border-radius:50px;font-family:var(--mono);font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.18s;box-shadow:0 2px 8px rgba(138,90,43,.06)}
+  .ltab:hover:not(.is-active){border-color:var(--accent);background:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(138,90,43,.12)}
+  .ltab.is-active{background:linear-gradient(135deg,var(--accent) 0%,var(--brand-2) 100%);color:#fff;border-color:var(--accent-2);box-shadow:0 4px 14px rgba(138,90,43,.22)}
+  .lab-pane{display:none}
+  .lab-pane.is-active{display:block}
+  @media(max-width:640px){
+    .lesson-tabs{gap:8px;padding:8px 14px}
+    .ltab{padding:9px 16px;font-size:.74rem;letter-spacing:.08em}
+  }
+</style>
+<nav class="lesson-tabs" id="lesson-tabs" role="tablist" aria-label="Lesson sections">
+  <button class="ltab is-active" data-pane="urok" type="button" role="tab" aria-selected="true">📖 Урок · L16</button>
+  <button class="ltab" data-pane="tofl" type="button" role="tab" aria-selected="false">📘 ТОФЛ · Full Mock</button>
+</nav>
+
+<div class="lab-pane is-active" data-pane="urok">
+
 
 <nav class="section">
   <div class="toc-pills">
@@ -1457,6 +1478,874 @@ Ex 2: ..."></textarea>
   </div>
 </section>
 
+</div><!-- /pane urok -->
+
+<div class="lab-pane" data-pane="tofl">
+<!-- ========== MOCK #2 · SUB-TAB · full TOEFL iBT 2026 mock (fresh content, not reused from L13/L14/L15) ========== -->
+<style>
+  /* ===== mock2 scoped styles ===== */
+  .mock2-root{border:2px solid var(--brand);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(196,144,63,.07),rgba(138,90,43,.04));margin:14px 0}
+  .mock2-head{display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(135deg,var(--accent) 0%,var(--brand-2) 100%);color:#fff;cursor:pointer;user-select:none;transition:.2s}
+  .mock2-head:hover{background:linear-gradient(135deg,var(--brand-2) 0%,var(--accent-2) 100%)}
+  .mock2-head .tri{font-size:1.2rem;transition:.2s}
+  .mock2-root.open .mock2-head .tri{transform:rotate(90deg)}
+  .mock2-head h3{font-family:var(--display);font-weight:800;font-size:1.04rem;margin:0;letter-spacing:-.01em;flex:1}
+  .mock2-head .stat-pill{font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);padding:5px 10px;border-radius:50px;white-space:nowrap}
+  .mock2-body{display:none;padding:18px 20px 22px}
+  .mock2-root.open .mock2-body{display:block}
+  .mock2-body .m-sub{background:rgba(255,255,255,.72);border:1px solid var(--line-2);border-radius:14px;padding:18px 20px;margin:10px 0 18px}
+  .mock2-body .m-hdr{display:flex;align-items:center;gap:12px;margin:14px 0 10px;flex-wrap:wrap}
+  .mock2-body .m-num{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.16em;background:var(--accent);color:#fff;padding:5px 11px;border-radius:50px}
+  .mock2-body .m-hdr h4{font-family:var(--display);font-weight:800;font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--text);margin:0;letter-spacing:-.01em;line-height:1.2}
+  .mock2-body .m-sub-note{font-size:.9rem;color:var(--muted);margin:0 0 10px 0;font-style:italic}
+
+  /* Daily-life format pieces */
+  .m-email{background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:14px 18px;margin:10px 0;font-family:"Playfair Display",Georgia,serif}
+  .m-email .m-email-h{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem}
+  .m-email .m-email-h strong{color:var(--accent-2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+  .m-email .m-email-h span{color:var(--text)}
+  .m-email .m-email-body{font-size:.98rem;line-height:1.6;color:var(--text);white-space:pre-line}
+  .m-chatlog{background:#f6ead1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .m-chatlog .m-msg{background:#fff;border-radius:10px;padding:9px 13px;margin-bottom:8px}
+  .m-chatlog .m-msg:last-child{margin-bottom:0}
+  .m-chatlog .m-msg-meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between;gap:10px}
+  .m-chatlog .m-msg-meta strong{color:var(--accent-2);font-weight:700}
+  .m-chatlog .m-msg-text{font-size:.95rem;line-height:1.5;color:var(--text)}
+  .m-task-tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);background:rgba(196,144,63,.18);padding:4px 10px;border-radius:50px;margin:0 0 10px 0}
+
+  /* Transcripts + model answers (always hidden until reveal — per no-answer-leak rule) */
+  .m-transcript{display:none;margin-top:10px;padding:12px 16px;background:rgba(138,90,43,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.65;color:var(--text);white-space:pre-line;font-family:"Playfair Display",Georgia,serif}
+  .m-transcript.visible{display:block}
+  .m-sample{display:none;margin-top:10px;padding:12px 16px;background:rgba(74,122,61,.1);border-left:3px solid var(--ok);border-radius:0 8px 8px 0;font-size:.93rem;line-height:1.6;color:var(--text)}
+  .m-sample.visible{display:block}
+  .m-sample h5{font-family:var(--display);font-weight:800;margin:0 0 8px 0;color:var(--accent-2);font-size:.98rem}
+
+  /* Insert-text markers in Academic Passage */
+  .m-marker{display:inline-block;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.74rem;font-weight:800;padding:1px 6px;border-radius:4px;margin:0 3px;letter-spacing:.06em}
+
+  /* Build-a-Sentence */
+  .m-bas-item{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .m-bas-ctx{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .m-bas-speaker{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:start;margin:8px 0;font-size:.95rem;line-height:1.5}
+  .m-bas-speaker .who{font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--brand-2);letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+  .m-bas-speaker .line{font-family:"Playfair Display",Georgia,serif}
+  .m-bas-speaker .prefix,.m-bas-speaker .suffix{color:var(--accent-2);font-weight:600}
+  .m-bas-speaker .build-slot{display:inline;min-width:200px;padding:2px 4px;border-bottom:1.5px dashed var(--brand)}
+  .m-bas-chunks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px 0;padding:10px;background:#f6ead1;border-radius:8px}
+  .m-bas-chunk{background:#fff;border:1px solid var(--line-2);border-radius:6px;padding:5px 11px;font-family:var(--mono);font-size:.82rem;color:var(--text);cursor:pointer;transition:.1s}
+  .m-bas-chunk:hover{border-color:var(--accent);background:rgba(196,144,63,.1)}
+  .m-bas-chunk.used{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+  .m-answer-chunk{display:inline-block;background:rgba(196,144,63,.18);border:1px solid var(--brand);border-radius:6px;padding:3px 9px;margin:0 3px;font-family:var(--mono);font-size:.82rem;color:var(--accent-2);cursor:pointer}
+  .m-answer-chunk:hover{background:rgba(182,61,42,.14);border-color:var(--miss);color:var(--miss)}
+  .m-bas-feedback{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;font-size:.9rem;line-height:1.5}
+  .m-bas-feedback.ok{display:block;background:rgba(74,122,61,.12);border-left:3px solid var(--ok);color:var(--ok)}
+  .m-bas-feedback.err{display:block;background:rgba(182,61,42,.12);border-left:3px solid var(--miss);color:var(--miss)}
+
+  /* Listen-and-repeat + Interview */
+  .m-lr-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .m-lr-scene{font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .m-lr-time{color:var(--brand-2)}
+  .m-lr-sentence{display:none;margin-top:10px;padding:10px 14px;background:rgba(138,90,43,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:1rem;color:var(--text);line-height:1.5;font-style:italic;font-family:"Playfair Display",Georgia,serif}
+  .m-lr-item.revealed .m-lr-sentence{display:block}
+
+  /* Bands scoring */
+  .m-bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+  .m-band{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;text-align:center}
+  .m-band .label{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+  .m-band .val{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--accent-2);line-height:1.1}
+  .m-band .max{font-family:var(--mono);font-size:.72rem;color:var(--faint);margin-top:2px}
+  .m-band.total{background:linear-gradient(135deg,var(--accent) 0%,var(--brand-2) 100%);border-color:var(--accent-2);color:#fff}
+  .m-band.total .label,.m-band.total .max{color:rgba(255,255,255,.88)}
+  .m-band.total .val{color:#fff}
+
+  @media(max-width:640px){
+    .mock2-body{padding:12px 12px 16px}
+    .mock2-body .m-sub{padding:14px 14px}
+    .m-email .m-email-h{grid-template-columns:60px 1fr;font-size:.72rem}
+  }
+</style>
+
+<section class="section" id="mock2">
+  <div class="mock2-root" id="mock2-root">
+    <div class="mock2-head" onclick="toggleMock2()">
+      <span class="tri">▸</span>
+      <h3>📘 Sub-tab · Full TOEFL iBT 2026 Mock #2 · fresh December cut (art-history &amp; archaeology bias)</h3>
+      <span class="stat-pill">15 blocks</span>
+      <span class="stat-pill">50 Q + writing + speaking</span>
+      <span class="stat-pill">click to open</span>
+    </div>
+    <div class="mock2-body">
+
+      <!-- ========== M01 · How this mock works ========== -->
+      <div class="m-hdr"><span class="m-num">M01</span><h4>How this mock works</h4></div>
+      <div class="m-sub">
+        <p>This sub-tab is a <strong>standalone TOEFL iBT 2026 mock</strong>, built with fresh content you haven't seen in L13, L14 or L15. The topics lean into your MA target — art history and archaeology — so the vocabulary doubles as writing-sample prep.</p>
+        <p style="margin-top:8px"><strong>Structure</strong> — Reading (2 CTW + 3 Daily Life + 2 Academic) · Listening (5 Choose-a-Response + 1 Conversation + 1 Announcement + 1 Academic Talk) · Writing (10 Build-a-Sentence + Email + Academic Discussion) · Speaking (7 Listen-&amp;-Repeat + 4 Interview).</p>
+        <p style="margin-top:8px"><strong>Rule</strong> — all transcripts, target sentences and model answers are hidden by default. Hit <strong>Check</strong> or <strong>Reveal</strong> only AFTER you've committed your own answer. This matters: if you peek, you're training recognition instead of production.</p>
+      </div>
+
+      <!-- ========== M02 · Reading · Complete the Words × 2 ========== -->
+      <div class="m-hdr"><span class="m-num">M02</span><h4>Reading · Complete the Words × 2</h4></div>
+      <p class="m-sub-note">Each passage has ten word-fragments. Type the missing ending (one short syllable or suffix). Autocheck on button click.</p>
+      <div class="m-sub">
+        <p class="m-task-tag">CTW · passage 1 · Islamic geometric design</p>
+        <div class="gapfill" id="m2-ctw1">
+          <span class="stem-chunk">From the ninth century onward, artisans across the Islamic world developed a distinctive tradition of geometric ornament. Unlike figural pain</span><input data-answer="ting" size="5"><span class="stem-chunk">, which was discou</span><input data-answer="raged" size="6"><span class="stem-chunk"> in religious cont</span><input data-answer="exts" size="5"><span class="stem-chunk">, interlacing po</span><input data-answer="lygons" size="7"><span class="stem-chunk"> and star patt</span><input data-answer="erns" size="5"><span class="stem-chunk"> offered a visu</span><input data-answer="al" size="3"><span class="stem-chunk"> language th</span><input data-answer="at" size="3"><span class="stem-chunk"> could unf</span><input data-answer="old" size="4"><span class="stem-chunk"> across vast surf</span><input data-answer="aces" size="5"><span class="stem-chunk">. The design</span><input data-answer="ers" size="4"><span class="stem-chunk"> worked from a compass and a straight edge, dividing a circle into regular polygons and layering the subdivisions. The deeper the layering, the more complex the resulting lattice, which could be reproduced in tile, stucco, carved wood and textile without any loss of symmetry.</span>
+        </div>
+        <button class="btn-check" onclick="m2CheckCTW('m2-ctw1')">Check · reveal answers</button>
+      </div>
+      <div class="m-sub">
+        <p class="m-task-tag">CTW · passage 2 · The Loess Plateau</p>
+        <div class="gapfill" id="m2-ctw2">
+          <span class="stem-chunk">The Loess Plateau of north-central China is covered in a thick layer of fine, windblown sediment called loess. Over hund</span><input data-answer="reds" size="5"><span class="stem-chunk"> of thousa</span><input data-answer="nds" size="4"><span class="stem-chunk"> of ye</span><input data-answer="ars" size="4"><span class="stem-chunk">, dust li</span><input data-answer="fted" size="5"><span class="stem-chunk"> from the inter</span><input data-answer="ior" size="4"><span class="stem-chunk"> deserts a</span><input data-answer="nd" size="3"><span class="stem-chunk"> settled downw</span><input data-answer="ind" size="4"><span class="stem-chunk">, accumul</span><input data-answer="ating" size="6"><span class="stem-chunk"> to depths of over one hundred metres in some are</span><input data-answer="as" size="4"><span class="stem-chunk">. Because the parti</span><input data-answer="cles" size="5"><span class="stem-chunk"> are small and loosely packed, loess erodes very quickly once its vegetation cover is lost, producing the deep gullies and vertical cliff faces that give the plateau its dramatic appearance. Centuries of farming have thinned the natural cover and turned soil loss into the region's defining environmental problem.</span>
+        </div>
+        <button class="btn-check" onclick="m2CheckCTW('m2-ctw2')">Check · reveal answers</button>
+      </div>
+
+      <!-- ========== M03 · Reading · Daily Life × 3 ========== -->
+      <div class="m-hdr"><span class="m-num">M03</span><h4>Reading · Daily Life × 3</h4></div>
+      <p class="m-sub-note">Short campus texts: a TA email, a roommates text chain, a library notice. Click an option — correct turns green, wrong turns red, note appears below.</p>
+
+      <div class="m-sub">
+        <p class="m-task-tag">Daily Life 1 · email · TA to seminar list</p>
+        <div class="m-email">
+          <div class="m-email-h">
+            <strong>To</strong><span>ARTH-540 Seminar List</span>
+            <strong>From</strong><span>m.pereira@westlakeuniv.edu</span>
+            <strong>Date</strong><span>December 2, 2026</span>
+            <strong>Subject</strong><span>Reading change for next week</span>
+          </div>
+          <div class="m-email-body">Hi all,
+
+Professor Lindqvist asked me to pass on a small change to next week's reading. Instead of chapter 4 of the Belting volume, please read the two short museum-catalogue essays I've uploaded to the course site. They are much closer to the kind of writing most of you will produce for your MA writing samples, and we'll use them as models in the Thursday workshop.
+
+Chapter 4 is NOT dropped — you'll need it for the final paper. The deadline for the response memo (two pages, double-spaced) is still 11:59 pm Wednesday.
+
+As a reminder, office hours this week are moved from Tuesday to Friday, 10–12 in Fine Arts 220. Come by if you want feedback on your topic before the memo is due.
+
+Best,
+Marta Pereira
+Teaching Assistant, ARTH-540</div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q1. Why did Marta write this email?</div>
+          <div class="mcq-opts">
+            <button data-id="d">To postpone the final paper for the seminar</button>
+            <button data-id="a">To invite students to a writing-sample workshop series</button>
+            <button data-id="b">To update the seminar reading for the coming week</button>
+            <button data-id="c">To change the deadline of the response memo</button>
+          </div>
+          <div class="mcq-note">The core of the email is swapping the Belting chapter for two museum-catalogue essays "for next week's reading." The memo deadline is explicitly unchanged, and the Thursday workshop is just the use of the new readings, not a series.</div>
+        </div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q2. What is implied about the Belting chapter?</div>
+          <div class="mcq-opts">
+            <button data-id="b">It has been replaced by a shorter text with the same argument</button>
+            <button data-id="d">It is now optional reading for most seminar students</button>
+            <button data-id="a">It is only relevant to students writing an archaeology sample</button>
+            <button data-id="c">Students will still have to read it later for the final paper</button>
+          </div>
+          <div class="mcq-note">The email says chapter 4 "is NOT dropped — you'll need it for the final paper," so the reading simply moves rather than disappears.</div>
+        </div>
+      </div>
+
+      <div class="m-sub">
+        <p class="m-task-tag">Daily Life 2 · text chain · field-school logistics</p>
+        <div class="m-chatlog">
+          <div class="m-msg"><div class="m-msg-meta"><strong>Nora</strong><span>09:12</span></div><div class="m-msg-text">Guys, the field-school orientation moved to Wednesday 5 pm. Can everyone make it?</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Jaden</strong><span>09:14</span></div><div class="m-msg-text">I've got my palaeography seminar at 5 — can we start at 6?</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Priya</strong><span>09:15</span></div><div class="m-msg-text">6 works for me. Also, the stipend form needs to be signed by our supervisor before orientation, not after.</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Nora</strong><span>09:17</span></div><div class="m-msg-text">Oh, important — thanks. Dr Kessler is in Rome until Monday though. Will an email approval work?</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Priya</strong><span>09:18</span></div><div class="m-msg-text">I asked the grants office already. They said yes as long as it's sent from Dr Kessler's university address.</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Jaden</strong><span>09:21</span></div><div class="m-msg-text">Perfect. Nora, could you forward the message to the rest of the cohort? I need to run to class.</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Nora</strong><span>09:22</span></div><div class="m-msg-text">On it. See you Wednesday at 6.</div></div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q3. Why does Jaden suggest moving the orientation time?</div>
+          <div class="mcq-opts">
+            <button data-id="d">He has a job interview scheduled at 5 pm</button>
+            <button data-id="a">He wants the group to meet after dinner</button>
+            <button data-id="b">He has a seminar class that ends close to 5 pm</button>
+            <button data-id="c">He prefers an evening meeting because of the stipend form</button>
+          </div>
+          <div class="mcq-note">Jaden writes, "I've got my palaeography seminar at 5 — can we start at 6?" — the time-slot conflict is a class.</div>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q4. What problem does Priya raise about the stipend form?</div>
+          <div class="mcq-opts">
+            <button data-id="c">It was lost when the orientation was rescheduled</button>
+            <button data-id="d">It still requires a signature from the grants office</button>
+            <button data-id="a">It must be signed before orientation, not after it</button>
+            <button data-id="b">The supervisor's signature will not be accepted this term</button>
+          </div>
+          <div class="mcq-note">Priya says the form "needs to be signed by our supervisor before orientation, not after." That is the problem she flags.</div>
+        </div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q5. What can be inferred about Dr Kessler?</div>
+          <div class="mcq-opts">
+            <button data-id="b">She has already resigned as the cohort's supervisor</button>
+            <button data-id="a">She usually ignores emails from her own students</button>
+            <button data-id="c">She is travelling and will approve the form by email</button>
+            <button data-id="d">She will meet the students in person before Monday</button>
+          </div>
+          <div class="mcq-note">Nora writes that Kessler "is in Rome until Monday," and Priya confirms the grants office will accept approval by email — so Kessler can sign remotely.</div>
+        </div>
+      </div>
+
+      <div class="m-sub">
+        <p class="m-task-tag">Daily Life 3 · notice · Humanities Library winter hours</p>
+        <div class="notice">
+          <div class="notice-h">Humanities Library · Winter-Break Hours</div>
+          <p>From Monday, December 15 to Friday, January 2, the Humanities Library will operate on reduced hours. The main reading room will be open 10 am–6 pm on weekdays and closed on weekends. The rare-books room will remain closed for the full three weeks, as the collection is undergoing scheduled conservation. Students working on long-term research projects may request a special-access form at the circulation desk before December 12. Interlibrary loan requests placed after December 10 will not be processed until classes resume in January. We thank you for planning ahead.</p>
+        </div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q6. What can be inferred about a student who needs a 17th-century manuscript during break?</div>
+          <div class="mcq-opts">
+            <button data-id="a">The student can access it on weekends with a reservation</button>
+            <button data-id="d">The student must wait until the main reading room reopens</button>
+            <button data-id="b">The student can borrow it digitally through the circulation desk</button>
+            <button data-id="c">The student will not be able to see it during the three-week break</button>
+          </div>
+          <div class="mcq-note">The rare-books room — where 17th-century manuscripts live — is closed for the full three-week break for conservation. Even if the main reading room is open, rare books are not accessible.</div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q7. What is the purpose of mentioning "December 12" in the notice?</div>
+          <div class="mcq-opts">
+            <button data-id="d">To mark the final day the main reading room stays open late</button>
+            <button data-id="b">To signal the last day to request a special-access form</button>
+            <button data-id="a">To mark the first day of the conservation project</button>
+            <button data-id="c">To announce when break hours begin</button>
+          </div>
+          <div class="mcq-note">"Students … may request a special-access form at the circulation desk before December 12" — the date is a deadline for that specific request.</div>
+        </div>
+      </div>
+
+      <!-- ========== M04 · Academic Passage 1 · Cave Pigments ========== -->
+      <div class="m-hdr"><span class="m-num">M04</span><h4>Reading · Academic Passage 1 · The Pigments of Prehistoric Cave Painters</h4></div>
+      <p class="m-sub-note">Module 1 passage · 5 questions: factual, vocabulary, sentence simplification, rhetorical purpose, insert text.</p>
+      <div class="m-sub">
+        <div class="passage">
+          <h4>The Pigments of Prehistoric Cave Painters</h4>
+          <p>The animal figures on the walls of Lascaux, Chauvet and Altamira have fascinated visitors since their rediscovery in the nineteenth and twentieth centuries. The artists who made them, working between roughly 36,000 and 15,000 years ago, used a palette that is surprisingly narrow — reds, yellows, browns, blacks, and in rare cases a dirty white — yet they drew upon it with astonishing precision. Understanding how those pigments were produced tells us as much about the painters' chemistry as about their art.</p>
+          <p><span class="m-marker">A</span> The red and yellow earths came from mineral oxides of iron, mined from nearby outcrops and ground to powder on flat stones. <span class="m-marker">B</span> Heating a yellow ochre in a hearth converts it into a deeper red, so painters could expand their palette simply by exposing the raw earth to fire. <span class="m-marker">C</span> The blacks, by contrast, were made from either manganese oxide or charcoal produced from specific types of hardwood; infrared analysis can now distinguish the two, revealing that different sites favoured different recipes. <span class="m-marker">D</span> Whites were unusual, perhaps because the surrounding limestone already provided a neutral ground, and the few examples known come from powdered kaolin.</p>
+          <p>Perhaps the most striking discovery of recent decades is that the painters rarely used pigment alone. Microscopic traces of animal fat, saliva, bone marrow and plant resins have been identified in paint residues, which suggests that pigments were deliberately mixed with binders to control adhesion, flow and the intensity of colour. Experiments carried out by modern conservators show that a wet-on-wet mix of ochre and marrow produces a translucent glaze that preserves the texture of the rock wall beneath — an effect clearly visible in the Hall of the Bulls at Lascaux, where the limestone itself seems to glow through the painted hides.</p>
+        </div>
+        <div class="mcq-row" data-correct="d">
+          <div class="mcq-q">Q8. According to paragraph 2, how did Palaeolithic painters obtain red pigment?</div>
+          <div class="mcq-opts">
+            <button data-id="b">By grinding manganese oxide into a fine powder on flat stones</button>
+            <button data-id="a">By mixing yellow ochre with powdered kaolin until the colour deepened</button>
+            <button data-id="d">By heating yellow ochre in a hearth to convert it into a deeper red</button>
+            <button data-id="c">By collecting coloured residues from the walls of neighbouring caves</button>
+          </div>
+          <div class="mcq-note">The paragraph states: "Heating a yellow ochre in a hearth converts it into a deeper red." Kaolin is a white, manganese a black, and no mention is made of collecting from other caves.</div>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q9. The word <em>distinguish</em> in paragraph 2 is closest in meaning to</div>
+          <div class="mcq-opts">
+            <button data-id="c">compare</button>
+            <button data-id="a">tell apart</button>
+            <button data-id="d">confirm</button>
+            <button data-id="b">catalogue</button>
+          </div>
+          <div class="mcq-note">Infrared analysis "can now distinguish the two" — i.e. tell manganese from charcoal, i.e. tell them apart. <em>Compare</em> is weaker and does not imply the ability to separate; <em>confirm</em> and <em>catalogue</em> miss the sense of separating things from one another.</div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q10. Which of the following best expresses the essential information in this sentence? <em>"Microscopic traces of animal fat, saliva, bone marrow and plant resins have been identified in paint residues, which suggests that pigments were deliberately mixed with binders to control adhesion, flow and the intensity of colour."</em></div>
+          <div class="mcq-opts">
+            <button data-id="d">Residue analysis has revealed that most pigments contained animal and plant matter whose purpose was decorative rather than technical</button>
+            <button data-id="b">Chemical residues show that painters intentionally added binders to their pigments in order to adjust how the paint stuck, flowed and looked</button>
+            <button data-id="a">Saliva, fat, marrow and resin were used because they were easier to collect than the pigments themselves and improved the painters' speed</button>
+            <button data-id="c">The microscopic study of binders has become the main method used to date prehistoric cave paintings worldwide</button>
+          </div>
+          <div class="mcq-note">The essential facts are (1) residues of several organic materials were found and (2) their purpose was to control adhesion, flow and colour intensity — i.e. the paint was deliberately engineered. Option D confuses this with a "decorative" purpose; A gets the purpose wrong; C is about dating, which the sentence never addresses.</div>
+        </div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q11. Why does the author mention the Hall of the Bulls at Lascaux in paragraph 3?</div>
+          <div class="mcq-opts">
+            <button data-id="a">To note that it is the most famous Palaeolithic site in France</button>
+            <button data-id="d">To explain why the Hall has suffered more deterioration than others</button>
+            <button data-id="c">To illustrate the translucent effect produced by wet-on-wet painting</button>
+            <button data-id="b">To show that the painters used only red pigment in that section</button>
+          </div>
+          <div class="mcq-note">The Hall is the author's concrete example of the effect just described: "a wet-on-wet mix of ochre and marrow produces a translucent glaze … an effect clearly visible in the Hall of the Bulls at Lascaux."</div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q12. Look at the four markers <span class="m-marker">A</span> <span class="m-marker">B</span> <span class="m-marker">C</span> <span class="m-marker">D</span>. Where would the following sentence best fit? <em>"This basic ability to transform one colour into another through heat is one of the earliest recorded uses of pyro-chemistry by humans."</em></div>
+          <div class="mcq-opts">
+            <button data-id="d">D</button>
+            <button data-id="c">C</button>
+            <button data-id="b">B</button>
+            <button data-id="a">A</button>
+          </div>
+          <div class="mcq-note">The sentence needs a context where "transform one colour into another through heat" has just been described. That happens at <span class="m-marker">B</span> — "Heating a yellow ochre in a hearth converts it into a deeper red" — so the inserted sentence comments on it. At <span class="m-marker">A</span> heat hasn't been mentioned yet; at <span class="m-marker">C</span>/<span class="m-marker">D</span> the passage has moved on to blacks and whites.</div>
+        </div>
+      </div>
+
+      <!-- ========== M05 · Academic Passage 2 · Çatalhöyük ========== -->
+      <div class="m-hdr"><span class="m-num">M05</span><h4>Reading · Academic Passage 2 · Çatalhöyük and the Debate over Early Urbanism</h4></div>
+      <p class="m-sub-note">Module 2 passage · 5 questions: factual, negative factual, inference, rhetorical purpose, vocabulary.</p>
+      <div class="m-sub">
+        <div class="passage">
+          <h4>Çatalhöyük and the Debate over Early Urbanism</h4>
+          <p>When James Mellaart began digging Çatalhöyük in central Turkey in the 1960s, he called the site a "city" and put its population at as many as ten thousand. Mellaart's description was powerful, and for decades Çatalhöyük was cited in introductory textbooks as evidence that urban life had begun in the Neolithic, around 7,500 BCE — a full two thousand years before the earliest Mesopotamian cities. More recent fieldwork, led by Ian Hodder between 1993 and 2017, has forced a more careful reconsideration. Çatalhöyük was indeed enormous for its day, but it may not have been a city in the sense that we usually mean.</p>
+          <p>The houses were packed so tightly that there were almost no streets between them. Residents moved across the settlement by walking on the rooftops, descending into each dwelling through a ladder-and-hatch in the ceiling. The houses are remarkably similar in size, shape and internal layout; archaeologists have struggled to identify any residences obviously larger, richer or more defended than the rest. There are no evident public buildings — no palace, no temple district, no clearly communal storage. Signs of social hierarchy, which modern archaeologists take as a hallmark of urban life, are almost absent.</p>
+          <p>Hodder's team has argued that the settlement functioned instead as an extremely large village: a collection of relatively autonomous households bound together by shared ritual practices, especially burials under the house floors and symbolic decoration of the walls. Grinding stones, obsidian tools and painted plaster seem to have been produced within each house rather than in specialist workshops. If this reading is correct, Çatalhöyük was not an early city at all, but a Neolithic experiment in large-scale cooperative living that preceded, and may have discouraged, the emergence of the state.</p>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q13. According to paragraph 2, why did Çatalhöyük have almost no streets?</div>
+          <div class="mcq-opts">
+            <button data-id="c">Because residents preferred to use canals for transportation</button>
+            <button data-id="a">Because the houses were packed together so tightly that residents used the rooftops</button>
+            <button data-id="b">Because the streets were paved over during later Bronze Age renovations</button>
+            <button data-id="d">Because the climate made outdoor paths unusable most of the year</button>
+          </div>
+          <div class="mcq-note">The paragraph states, "The houses were packed so tightly that there were almost no streets between them. Residents moved across the settlement by walking on the rooftops."</div>
+        </div>
+        <div class="mcq-row" data-correct="d">
+          <div class="mcq-q">Q14. According to the passage, all of the following are reasons modern archaeologists question Mellaart's view of Çatalhöyük as a city EXCEPT</div>
+          <div class="mcq-opts">
+            <button data-id="a">The houses show very little variation in size and layout</button>
+            <button data-id="c">No clear public buildings such as a palace or temple have been found</button>
+            <button data-id="d">The site was abandoned long before Mesopotamian cities emerged</button>
+            <button data-id="b">Craft production seems to have been carried out household by household rather than in specialist workshops</button>
+          </div>
+          <div class="mcq-note">Household uniformity, the absence of public buildings and the lack of specialist workshops are all cited in the passage. Abandonment is never mentioned, so it is the EXCEPT answer.</div>
+        </div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q15. What can be inferred about Mellaart's original interpretation of the site?</div>
+          <div class="mcq-opts">
+            <button data-id="a">He deliberately falsified the population figures to secure further funding</button>
+            <button data-id="d">He was unaware of the ladder-and-hatch access system in the houses</button>
+            <button data-id="c">He placed too much weight on the settlement's size and not enough on its internal organisation</button>
+            <button data-id="b">He wrongly assumed Çatalhöyük was contemporary with early Mesopotamian cities</button>
+          </div>
+          <div class="mcq-note">The passage says Mellaart "called the site a 'city'" and that Hodder's work shows it may not have been one in the usual sense — because, as paragraph 2 explains, the internal signs of urban life (hierarchy, public buildings, specialist production) are missing. The implied criticism is that Mellaart read size as urbanism.</div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q16. Why does the author mention burials under the house floors in paragraph 3?</div>
+          <div class="mcq-opts">
+            <button data-id="d">To argue that the burials prove the existence of a ritual elite</button>
+            <button data-id="a">To illustrate how overcrowded the settlement eventually became</button>
+            <button data-id="b">To support the view that shared ritual bound the autonomous households together</button>
+            <button data-id="c">To explain why Çatalhöyük was eventually abandoned by its residents</button>
+          </div>
+          <div class="mcq-note">The author introduces the burials — along with "symbolic decoration of the walls" — as evidence of "shared ritual practices" that held the "autonomous households" together. The argument is about social glue, not elite, overcrowding, or abandonment.</div>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q17. The word <em>autonomous</em> in paragraph 3 is closest in meaning to</div>
+          <div class="mcq-opts">
+            <button data-id="b">specialised</button>
+            <button data-id="d">temporary</button>
+            <button data-id="a">self-governing</button>
+            <button data-id="c">isolated</button>
+          </div>
+          <div class="mcq-note">"Autonomous households" in Hodder's reading means households that ran their own affairs — i.e. self-governing. The paragraph makes clear they were connected by ritual, so "isolated" is wrong; nothing in the paragraph implies specialisation or temporariness.</div>
+        </div>
+      </div>
+
+      <!-- ========== M06 · Listening · Choose a Response × 5 ========== -->
+      <div class="m-hdr"><span class="m-num">M06</span><h4>Listening · Choose a Response × 5</h4></div>
+      <p class="m-sub-note">You hear a single spoken line once. Pick the best natural reply. No transcripts — the sound IS the test.</p>
+
+      <div class="m-sub">
+        <p class="m-task-tag">CR 1 · seminar paper topic</p>
+        <audio controls src="./assets/audio/m2-cr1.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">🔊 <em>Listen — one chance.</em></div>
+          <div class="mcq-opts">
+            <button data-id="a">The paper weighed about three kilos — it was enormous</button>
+            <button data-id="d">Final seminars always run too long on Fridays</button>
+            <button data-id="c">Almost — I've narrowed it down to two ideas, but I need to pick by tomorrow</button>
+            <button data-id="b">The seminar room is upstairs, next to the archive</button>
+          </div>
+          <div class="mcq-note">The speaker asks about choosing a topic. The best response reports progress on choosing — which the "narrowed it down" option does. "The paper weighed three kilos" plays on the other meaning of "paper"; the room and the day are off-topic.</div>
+        </div>
+      </div>
+
+      <div class="m-sub">
+        <p class="m-task-tag">CR 2 · lost library card</p>
+        <audio controls src="./assets/audio/m2-cr2.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">🔊 <em>Listen — one chance.</em></div>
+          <div class="mcq-opts">
+            <button data-id="a">The library closes at ten tonight</button>
+            <button data-id="c">I think there are three libraries on campus</button>
+            <button data-id="b">You can get a replacement at the circulation desk — they usually charge five dollars</button>
+            <button data-id="d">My card is still in my wallet</button>
+          </div>
+          <div class="mcq-note">A useful reply tells the person what to do about the missing card. "My card is still in my wallet" doesn't help the speaker; the other two are off-topic.</div>
+        </div>
+      </div>
+
+      <div class="m-sub">
+        <p class="m-task-tag">CR 3 · museum shift swap</p>
+        <audio controls src="./assets/audio/m2-cr3.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <div class="mcq-row" data-correct="d">
+          <div class="mcq-q">🔊 <em>Listen — one chance.</em></div>
+          <div class="mcq-opts">
+            <button data-id="c">I haven't been to that museum in ages</button>
+            <button data-id="a">The reception desk is on the ground floor</button>
+            <button data-id="b">My Friday shift is from two to six</button>
+            <button data-id="d">Sure, no problem — I'll take Friday, and you can cover my Tuesday</button>
+            </div>
+          <div class="mcq-note">The speaker is asking for a shift swap, so the natural reply agrees and proposes the return swap. The other options describe the museum or the shift without accepting.</div>
+        </div>
+      </div>
+
+      <div class="m-sub">
+        <p class="m-task-tag">CR 4 · dropping palaeography</p>
+        <audio controls src="./assets/audio/m2-cr4.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">🔊 <em>Listen — one chance.</em></div>
+          <div class="mcq-opts">
+            <button data-id="d">Palaeography means the study of handwriting</button>
+            <button data-id="a">Really? I thought you were enjoying it — did something change?</button>
+            <button data-id="b">Latin is harder than Greek for most students</button>
+            <button data-id="c">You should send a formal email to the dean</button>
+          </div>
+          <div class="mcq-note">The speaker is sharing news that implies a change of plan. A natural reply engages with the news and asks why. The dictionary definition and the comparative ranking are tangential; the dean email is premature.</div>
+        </div>
+      </div>
+
+      <div class="m-sub">
+        <p class="m-task-tag">CR 5 · field school deadline</p>
+        <audio controls src="./assets/audio/m2-cr5.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">🔊 <em>Listen — one chance.</em></div>
+          <div class="mcq-opts">
+            <button data-id="b">The field school is held in Jordan every summer</button>
+            <button data-id="d">Deadlines are always the hardest part of grad school</button>
+            <button data-id="c">No, I hadn't — when is it now?</button>
+            <button data-id="a">Sure, I'll send you my application later today</button>
+          </div>
+          <div class="mcq-note">The speaker shares new information ("deadline got pushed back") and expects a reaction. The best response reacts — surprise plus a follow-up question. The location fact is context; the complaint and the application offer don't answer the implied check.</div>
+        </div>
+      </div>
+
+      <!-- ========== M07 · Listening · Conversation ========== -->
+      <div class="m-hdr"><span class="m-num">M07</span><h4>Listening · Conversation · Dropping a palaeography seminar</h4></div>
+      <p class="m-sub-note">A graduate student meets her professor during office hours to discuss dropping a course. Listen once, then answer. Transcript hidden until you've answered.</p>
+      <div class="m-sub">
+        <p class="m-task-tag">Conversation · 3 questions</p>
+        <audio controls src="./assets/audio/m2-conv1.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <button class="btn-reveal" onclick="m2Toggle('m2-conv1-t')">👁 Reveal transcript (after you answer)</button>
+        <div class="m-transcript" id="m2-conv1-t"><strong>Student:</strong> Hi, Professor Alvarez. Thanks for seeing me. I wanted to talk about the Latin palaeography seminar.
+<strong>Prof.:</strong> Of course, come in. You're thinking of dropping it, aren't you? I've heard from two other students already this week.
+<strong>Student:</strong> Yes. I thought I could handle it on top of my MA writing sample, but the manuscript transcription homework alone is taking me four hours a week.
+<strong>Prof.:</strong> That sounds about right for the first month. The curve does flatten, though. By December most students need only ninety minutes for the same assignment.
+<strong>Student:</strong> I know. But my supervisor wants a full writing sample by the end of November for the UK applications.
+<strong>Prof.:</strong> That's a hard deadline you can't move. In that case dropping now rather than withdrawing later makes more sense. A withdrawal in week ten shows up on your transcript.
+<strong>Student:</strong> Could I audit the seminar instead? I don't want to lose the material entirely.
+<strong>Prof.:</strong> You can audit it, yes, and I'll give you the transcription keys so you can keep up at your own pace. Apply for the audit through the registrar's portal by Friday.
+<strong>Student:</strong> That's perfect. Thank you for understanding.
+<strong>Prof.:</strong> Not at all. Focus on the writing sample now, and pick the palaeography back up in the spring.</div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q18. Why does the student want to drop the seminar?</div>
+          <div class="mcq-opts">
+            <button data-id="d">The transcription assignments contain errors she cannot resolve</button>
+            <button data-id="b">The homework load conflicts with the deadline for her MA writing sample</button>
+            <button data-id="c">The seminar schedule clashes with her supervisor's office hours</button>
+            <button data-id="a">The professor has told her the course is too advanced for her level</button>
+          </div>
+          <div class="mcq-note">The student says four hours a week of transcription homework sits "on top of" her MA writing sample, which is due by the end of November. The time load is the problem.</div>
+        </div>
+        <div class="mcq-row" data-correct="d">
+          <div class="mcq-q">Q19. What does the professor suggest the student do instead of withdrawing in week 10?</div>
+          <div class="mcq-opts">
+            <button data-id="c">Negotiate a part-credit arrangement with the registrar</button>
+            <button data-id="b">Postpone her writing sample by two weeks</button>
+            <button data-id="a">Request an incomplete grade for the autumn term</button>
+            <button data-id="d">Drop the course now, so that no withdrawal appears on the transcript</button>
+          </div>
+          <div class="mcq-note">The professor says dropping now "makes more sense" because "a withdrawal in week 10 shows up on your transcript."</div>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q20. What does the professor agree to do after the student asks to audit the seminar?</div>
+          <div class="mcq-opts">
+            <button data-id="c">Supervise her MA writing sample personally</button>
+            <button data-id="b">Add her name to the auto-approved audit list</button>
+            <button data-id="a">Give her the transcription keys so she can keep up at her own pace</button>
+            <button data-id="d">Email the registrar to apply for the audit on her behalf</button>
+          </div>
+          <div class="mcq-note">The professor offers the transcription keys and tells the student to apply for the audit herself through the registrar's portal.</div>
+        </div>
+      </div>
+
+      <!-- ========== M08 · Listening · Announcement ========== -->
+      <div class="m-hdr"><span class="m-num">M08</span><h4>Listening · Announcement · Humanities Library winter hours</h4></div>
+      <div class="m-sub">
+        <p class="m-task-tag">Announcement · 2 questions</p>
+        <audio controls src="./assets/audio/m2-ann1.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <button class="btn-reveal" onclick="m2Toggle('m2-ann1-t')">👁 Reveal transcript</button>
+        <div class="m-transcript" id="m2-ann1-t">Attention, undergraduate and graduate students. This is a reminder from the Humanities Library. Starting Monday, December fifteenth, the library will operate on reduced winter-break hours. The main reading room will be open from ten a.m. to six p.m. on weekdays, and closed on Saturdays and Sundays. The rare-books room will remain closed for the full three weeks of break, as the collection is undergoing scheduled conservation. Students working on long-term research projects may request a special access form from the circulation desk before December twelfth. Interlibrary loan requests placed after December tenth will not be processed until classes resume in January. We thank you for planning ahead.</div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q21. Why is the rare-books room closed for the full break?</div>
+          <div class="mcq-opts">
+            <button data-id="b">To allow the circulation desk to catch up with interlibrary loans</button>
+            <button data-id="d">To accommodate a visiting scholar from abroad</button>
+            <button data-id="c">To carry out a scheduled conservation project on the collection</button>
+            <button data-id="a">To rotate the exhibition for the new year</button>
+          </div>
+          <div class="mcq-note">The announcement says the rare-books room is closed "as the collection is undergoing scheduled conservation."</div>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q22. What can be inferred about a research student who submits an interlibrary loan request on December 14?</div>
+          <div class="mcq-opts">
+            <button data-id="d">The request will be fast-tracked because it comes from a long-term researcher</button>
+            <button data-id="b">The request will be rejected immediately as out of scope</button>
+            <button data-id="a">The request will not be processed until classes resume in January</button>
+            <button data-id="c">The request will be transferred to the main reading room queue</button>
+          </div>
+          <div class="mcq-note">"Interlibrary loan requests placed after December tenth will not be processed until classes resume in January." December 14 is after the 10th, so the January resume applies.</div>
+        </div>
+      </div>
+
+      <!-- ========== M09 · Listening · Academic Talk · Cuneiform ========== -->
+      <div class="m-hdr"><span class="m-num">M09</span><h4>Listening · Academic Talk · Cuneiform and the Origins of Writing</h4></div>
+      <p class="m-sub-note">An archaeology lecture on the earliest writing system. Four questions.</p>
+      <div class="m-sub">
+        <p class="m-task-tag">Academic Talk · archaeology class · ~110 s</p>
+        <audio controls src="./assets/audio/m2-talk1.mp3" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+        <button class="btn-reveal" onclick="m2Toggle('m2-talk1-t')">👁 Reveal transcript</button>
+        <div class="m-transcript" id="m2-talk1-t">In today's lecture I want to walk you through the earliest writing system we know of: cuneiform. It emerged in southern Mesopotamia around thirty-two hundred BCE, in a region we now call Sumer. Before we look at what it recorded, let me stress something that students often miss. Cuneiform was not invented to write literature. It was invented to track accounts. The first clay tablets we have are receipts: so many jars of barley, so many sheep, so many workers paid. The script evolved out of a much older token system where small clay shapes stood for traded goods. When clerks started pressing those shapes onto wet clay, writing was born. Now, the word cuneiform itself comes from the Latin cuneus, meaning wedge, and it describes the wedge-shaped marks that reed styluses made in soft clay. Early signs were little pictures, pictograms of a cow or a sheaf of wheat, but over roughly five hundred years the signs became abstract wedge combinations. Why did this happen? Because clerks wrote faster and faster, and abstraction simply travels faster than pictures. The script was also borrowed by later cultures. Akkadians, Babylonians and Hittites all used cuneiform for completely different languages, in the same way that the Latin alphabet is used today for English, Spanish, Turkish and Vietnamese. Next time we'll look at the great literary texts that appear once the script is mature: the Epic of Gilgamesh, the Enuma Elish, and the royal annals of the Assyrian kings.</div>
+        <div class="mcq-row" data-correct="c">
+          <div class="mcq-q">Q23. What is the main point of the lecture?</div>
+          <div class="mcq-opts">
+            <button data-id="a">Cuneiform was invented to record epic literature such as Gilgamesh</button>
+            <button data-id="b">The first writing systems emerged simultaneously in several regions</button>
+            <button data-id="c">Writing began as a tool for accounting and only later became literary</button>
+            <button data-id="d">Pictograms were preferred over abstract signs because they were easier to understand</button>
+          </div>
+          <div class="mcq-note">The speaker says the "first clay tablets we have are receipts" and only mentions literary texts at the end as a later development.</div>
+        </div>
+        <div class="mcq-row" data-correct="b">
+          <div class="mcq-q">Q24. According to the speaker, where did the signs of cuneiform originally come from?</div>
+          <div class="mcq-opts">
+            <button data-id="a">From simplified versions of Egyptian hieroglyphs</button>
+            <button data-id="d">From the carved seals of royal officials</button>
+            <button data-id="b">From an older token system representing traded goods</button>
+            <button data-id="c">From pictograms painted on temple walls</button>
+          </div>
+          <div class="mcq-note">"The script evolved out of a much older token system where small clay shapes stood for traded goods."</div>
+        </div>
+        <div class="mcq-row" data-correct="d">
+          <div class="mcq-q">Q25. Why does the speaker mention the Latin alphabet in connection with cuneiform?</div>
+          <div class="mcq-opts">
+            <button data-id="c">To show that cuneiform influenced the development of Latin script</button>
+            <button data-id="b">To compare the number of symbols used in each system</button>
+            <button data-id="a">To argue that Latin replaced cuneiform in the ancient Mediterranean</button>
+            <button data-id="d">To illustrate how one script can serve several unrelated languages</button>
+          </div>
+          <div class="mcq-note">The speaker points out that Akkadians, Babylonians and Hittites used the same cuneiform signs for "completely different languages, in the same way that the Latin alphabet is used today for English, Spanish, Turkish and Vietnamese."</div>
+        </div>
+        <div class="mcq-row" data-correct="a">
+          <div class="mcq-q">Q26. What will the speaker most likely discuss in the next lecture?</div>
+          <div class="mcq-opts">
+            <button data-id="b">The decipherment of the cuneiform script in the nineteenth century</button>
+            <button data-id="d">The development of alphabetic scripts after cuneiform</button>
+            <button data-id="a">Literary texts such as Gilgamesh and the Enuma Elish</button>
+            <button data-id="c">The techniques used to make reed styluses for writing</button>
+          </div>
+          <div class="mcq-note">The speaker ends: "Next time we'll look at the great literary texts that appear once the script is mature."</div>
+        </div>
+      </div>
+
+      <!-- ========== M10 · Writing · Build a Sentence × 10 ========== -->
+      <div class="m-hdr"><span class="m-num">M10</span><h4>Writing · Build a Sentence × 10</h4></div>
+      <p class="m-sub-note">Click chunks in order to build each respondent's reply. Click a built chunk to remove it. One or two items contain an <em>extra distractor</em> you shouldn't use.</p>
+      <div class="m-sub" id="m2-bas-container"></div>
+
+      <!-- ========== M11 · Writing · Email ========== -->
+      <div class="m-hdr"><span class="m-num">M11</span><h4>Writing · Email · 7 min · 100–150 words</h4></div>
+      <div class="m-sub">
+        <p class="m-task-tag">Scenario</p>
+        <p>You are a first-year MA student. For your Museum Studies seminar, you were asked to write a short research memo analysing a single object from the campus museum collection. The memo is due in two days, but the archivist who manages the object files has told you that <strong>two of the catalogue cards you need are missing</strong> and will not be re-processed until next week.</p>
+        <p class="m-task-tag">Task</p>
+        <p>Write an email to <strong>Dr Lindqvist (lindqvist@westlakeuniv.edu)</strong>. Subject: <em>Request for a short extension on the Museum Studies memo</em>. Cover all three points:</p>
+        <p>&nbsp;· Explain briefly why the memo cannot be finished on time.<br>
+           &nbsp;· Describe what you've already done so she can see this is not a last-minute problem.<br>
+           &nbsp;· Ask for a specific new deadline, and offer a fallback if she can't grant it.</p>
+        <div class="textarea-wrap">
+          <textarea id="m2-essay-email" placeholder="Dear Dr Lindqvist, ..."></textarea>
+          <div class="wordcount" id="m2-wc-email">0 words</div>
+        </div>
+        <button class="btn-check" onclick="m2ToggleSample('m2-sample-email')">🔓 Reveal Band 5 model (after you've written)</button>
+        <div class="m-sample" id="m2-sample-email">
+          <h5>Band 5 model (≈132 words)</h5>
+          <p>Dear Dr Lindqvist,</p>
+          <p>I am writing to ask for a short extension on the Museum Studies research memo, which is due on Wednesday evening. Two of the catalogue cards I need — for the object I selected, a Minoan steatite seal — are currently missing from the archive. The archivist, Mr Healey, has confirmed that they will not be re-processed until the middle of next week.</p>
+          <p>I have already drafted the introduction, selected my comparison object and completed the visual description. The analytical section, which depends on the inventory data, is what I cannot finish without the cards.</p>
+          <p>Could I submit the memo by Monday evening instead? If that date is not acceptable, I can swap to a second object whose file is complete and deliver on time.</p>
+          <p>Best regards,<br>Varvara Sules</p>
+          <p style="margin-top:12px;font-size:.84rem;color:var(--muted)"><strong>Why Band 5:</strong> covers all three points, shows real preparation (named object, named archivist, section-level progress), proposes a concrete new deadline AND a fallback, uses precise MA-level vocabulary (<em>catalogue card, inventory data, steatite seal</em>). No grammar slips. Polite register throughout.</p>
+        </div>
+      </div>
+
+      <!-- ========== M12 · Writing · Academic Discussion ========== -->
+      <div class="m-hdr"><span class="m-num">M12</span><h4>Writing · Academic Discussion · 10 min · 100+ words</h4></div>
+      <div class="m-sub">
+        <p class="m-task-tag">Professor Chen · higher-education policy</p>
+        <div class="notice" style="background:#f3f0dd;border-color:var(--line-2)">
+          <div class="notice-sub">Professor Chen</div>
+          <p>This week we are discussing whether universities should maintain a foreign-language requirement for all degree programmes. Supporters argue that language study trains cognitive flexibility, broadens cultural understanding, and gives graduates a measurable advantage in the global labour market. Critics argue that two years of a language, learned under pressure and to a modest level, rarely produces usable skills and crowds out courses in a student's actual major. <strong>What is your view: should a foreign-language requirement be part of every degree, or only of selected programmes?</strong></p>
+        </div>
+        <div class="m-chatlog">
+          <div class="m-msg"><div class="m-msg-meta"><strong>Rohit</strong><span>Classmate</span></div><div class="m-msg-text">I don't support a universal language requirement. Two years of forced study usually leaves students with vocabulary they'll never use and a grade that doesn't reflect real communication. Engineering and nursing students I know would benefit far more from an extra statistics or ethics course. The requirement looks like enrichment on paper but in practice it's a tax on their degree.</div></div>
+          <div class="m-msg"><div class="m-msg-meta"><strong>Hanna</strong><span>Classmate</span></div><div class="m-msg-text">I do support the requirement. Even a modest level of a second language changes how you read your own. There is good evidence that bilingual students handle complex information better and are more open to other cultures. Keeping the requirement signals that the university values more than job skills. We don't drop history or philosophy because "most students won't use them" — language belongs in the same category.</div></div>
+        </div>
+        <div class="textarea-wrap">
+          <textarea id="m2-essay-disc" placeholder="Your post... (make a contribution, respond to the posts above or argue a distinct position)"></textarea>
+          <div class="wordcount" id="m2-wc-disc">0 words</div>
+        </div>
+        <button class="btn-check" onclick="m2ToggleSample('m2-sample-disc')">🔓 Reveal Band 5 model (after you've written)</button>
+        <div class="m-sample" id="m2-sample-disc">
+          <h5>Band 5 model (≈138 words · engages both posts, third position)</h5>
+          <p>I agree with both classmates in part, but I would rebuild the requirement rather than keep or scrap it. Rohit is right that two years of a language at modest proficiency produces little usable output — the European reference framework shows that B1 is the floor for genuine professional use, and most required courses finish around A2. Hanna's point about cognitive flexibility is valid, but the research she cites holds for proficient bilinguals, not reluctant beginners.</p>
+          <p>A better design would give students a choice of three routes: (a) a traditional sequence to B2, (b) a semester-long linguistics-of-English course, or (c) a credited exchange term abroad. All three reach the stated goal — cognitive and cultural stretch — but let students match the route to their major. A requirement that rewards depth rather than seat time would be defensible on either side of this debate.</p>
+          <p style="margin-top:12px;font-size:.84rem;color:var(--muted)"><strong>Why Band 5:</strong> engages <strong>both</strong> classmates by name, names a concrete standard (CEFR B2 vs A2), proposes a specific redesigned policy with three routes. Formal register, discipline-appropriate vocabulary (<em>cognitive flexibility, proficient bilinguals, seat time</em>). Short, closable conclusion.</p>
+        </div>
+      </div>
+
+      <!-- ========== M13 · Speaking · Listen and Repeat ========== -->
+      <div class="m-hdr"><span class="m-num">M13</span><h4>Speaking · Listen &amp; Repeat × 7 · Archaeological field school</h4></div>
+      <p class="m-sub-note">Scene: Archaeological field school. Listen once, then repeat the sentence as naturally as possible. Response time 8s (short) / 10s (medium) / 12s (long). Reveal the target sentence only AFTER you've spoken.</p>
+      <div class="m-sub" id="m2-lr-container"></div>
+
+      <!-- ========== M14 · Speaking · Interview ========== -->
+      <div class="m-hdr"><span class="m-num">M14</span><h4>Speaking · Interview × 4 · Art, study abroad &amp; history</h4></div>
+      <p class="m-sub-note">45 seconds per answer · no prep time · personal + opinion mix. Click 🔓 for a Band-5 approach only after you've spoken.</p>
+      <div class="m-sub" id="m2-int-container"></div>
+
+      <!-- ========== M15 · Scoring + close ========== -->
+      <div class="m-hdr"><span class="m-num">M15</span><h4>Scoring · banded 1–6</h4></div>
+      <div class="m-sub">
+        <p>Four section bands. Reading and Listening are auto-counted from MCQ + CTW. Writing and Speaking I'll grade after we talk.</p>
+        <div class="m-bands">
+          <div class="m-band"><div class="label">Reading</div><div class="val" id="m2-b-read">—</div><div class="max">/6</div></div>
+          <div class="m-band"><div class="label">Listening</div><div class="val" id="m2-b-list">—</div><div class="max">/6</div></div>
+          <div class="m-band"><div class="label">Writing</div><div class="val">—</div><div class="max">teacher</div></div>
+          <div class="m-band"><div class="label">Speaking</div><div class="val">—</div><div class="max">teacher</div></div>
+          <div class="m-band total"><div class="label">R+L avg</div><div class="val" id="m2-b-tot">—</div><div class="max">/6</div></div>
+        </div>
+        <button class="btn-check" onclick="m2ComputeBands()">Compute · Reading + Listening band</button>
+        <div class="info" style="margin-top:14px">
+          <strong>Hard deadline for the UK writing sample is 30 Nov, so after today's mock we'll spend one session polishing the memo in M11 — that's the single most portable piece of writing you'll produce this month.</strong>
+        </div>
+      </div>
+
+    </div><!-- /mock2-body -->
+  </div><!-- /mock2-root -->
+</section>
+
+<script>
+  /* ============ mock2 · open/close ============ */
+  function toggleMock2(){
+    const root = document.getElementById('mock2-root');
+    if (!root) return;
+    root.classList.toggle('open');
+    if (root.classList.contains('open')) {
+      // Scroll the opened subtab into view, give it a frame to render
+      setTimeout(() => root.scrollIntoView({behavior:'smooth', block:'start'}), 120);
+    }
+  }
+  function m2Toggle(id){ const el = document.getElementById(id); if (el) el.classList.toggle('visible'); }
+  function m2ToggleSample(id){ const el = document.getElementById(id); if (el) el.classList.toggle('visible'); }
+
+  /* ============ mock2 · CTW ============ */
+  function m2CheckCTW(id){
+    const root = document.getElementById(id);
+    root.querySelectorAll('input').forEach(inp => {
+      const want = (inp.dataset.answer || '').toLowerCase();
+      const got = (inp.value || '').trim().toLowerCase();
+      inp.classList.remove('correct','wrong');
+      if (got === want) inp.classList.add('correct');
+      else { inp.classList.add('wrong'); inp.value = inp.value + ' → ' + inp.dataset.answer; }
+    });
+  }
+
+  /* ============ mock2 · MCQ wiring (scoped to #mock2 only) ============ */
+  document.querySelectorAll('#mock2 .mcq-row').forEach(row => {
+    const correct = row.dataset.correct;
+    row.querySelectorAll('.mcq-opts button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (row.classList.contains('revealed')) return;
+        row.classList.add('revealed');
+        row.querySelectorAll('.mcq-opts button').forEach(b => {
+          if (b.dataset.id === correct) b.classList.add('correct');
+          else if (b === btn) b.classList.add('wrong');
+        });
+      });
+    });
+  });
+
+  /* ============ mock2 · word counts ============ */
+  (function m2WireWC(){
+    const w = (inputId, countId, min, max) => {
+      const input = document.getElementById(inputId), count = document.getElementById(countId);
+      if (!input || !count) return;
+      input.addEventListener('input', () => {
+        const words = input.value.trim().split(/\s+/).filter(Boolean).length;
+        count.textContent = words + ' words';
+        count.classList.remove('ok','over');
+        if (max && words > max) count.classList.add('over');
+        else if (min && words >= min) count.classList.add('ok');
+      });
+    };
+    w('m2-essay-email','m2-wc-email',100,150);
+    w('m2-essay-disc','m2-wc-disc',100,0);
+  })();
+
+  /* ============ mock2 · Build a Sentence ============ */
+  const m2BasItems = [
+    { ctx:'A new student greets a librarian at the humanities desk.', sp:'Librarian', sl:'Is this your first visit to the rare-books room?', rsp:'Varya', prefix:'Yes,', suffix:'.', chunks:['I','came','to','look at','a seventeenth-century','treatise','on','perspective'], order:['I','came','to','look at','a seventeenth-century','treatise','on','perspective'], expl:'Past simple + infinitive of purpose: "came to look at" — the purpose clause follows the verb of motion.' },
+    { ctx:'Two MA students discuss an exhibition.', sp:'Aarav', sl:'Did you make it to the Caravaggio show last week?', rsp:'Varya', prefix:'I did,', suffix:'.', chunks:['but','honestly','I','disappointed','was','by the lighting','a little'], order:['but','honestly','I','was','a little','disappointed','by the lighting'], expl:'Adverb "a little" sits between the verb and the past participle — standard passive construction.' },
+    { ctx:'A graduate student talks with her supervisor.', sp:'Supervisor', sl:'When will your writing sample be ready?', rsp:'Varya', prefix:'I should', suffix:'.', chunks:['you','a','send','draft','be able to','by Friday','give','first'], order:['be able to','send','you','a','first','draft','by Friday'], extra:'give', expl:'Modal + be able to + infinitive. "Give" is a distractor; "send" is the intended verb.' },
+    { ctx:'A classmate asks for advice before a conference.', sp:'Mikhail', sl:'How should I open a Q&A if I\'m nervous?', rsp:'Varya', prefix:'You could', suffix:'.', chunks:['one','question','that','pick','a','already','you\'ve','anticipated'], order:['pick','a','question','that','you\'ve','already','anticipated'], extra:'one', expl:'Relative clause with "that" + present perfect ("you\'ve anticipated"). "One" is a distractor.' },
+    { ctx:'An MA applicant speaks with a university representative.', sp:'Representative', sl:'What draws you to our Archaeology programme?', rsp:'Varya', prefix:'I was', suffix:'.', chunks:['labs','your','particularly','conservation','by','attracted'], order:['particularly','attracted','by','your','conservation','labs'], expl:'Passive voice with adverb before participle; preposition "by" introduces the agent.' },
+    { ctx:'A visitor asks for directions in the humanities building.', sp:'Visitor', sl:'Excuse me, I\'m looking for Fine Arts 220.', rsp:'Varya', prefix:'It\'s on', suffix:'.', chunks:['stairs','the','straight','at the top of','second floor,','the'], order:['the','second floor,','straight','at the top of','the','stairs'], expl:'Place phrase + directional phrase. "The second floor" then "at the top of the stairs."' },
+    { ctx:'A student explains her research direction to a classmate.', sp:'Classmate', sl:'What\'s your writing sample about?', rsp:'Varya', prefix:'It looks at', suffix:'.', chunks:['medieval','how','panel','painters','pigments','sourced','their'], order:['how','medieval','panel','painters','sourced','their','pigments'], expl:'Embedded wh-clause after "looks at" — statement word order, no inversion.' },
+    { ctx:'A friend asks why Varya is choosing between two programmes.', sp:'Priya', sl:'Why is UCL on your shortlist?', rsp:'Varya', prefix:'Because', suffix:'.', chunks:['their','is','archive','walking distance','a','from','Warburg','away'], order:['their','archive','is','a','walking distance','away','from','Warburg'], extra:'walking', expl:'"A walking distance away from" — fixed distance phrase. "Walking" alone is the distractor; "walking distance" together is the correct fragment.' },
+    { ctx:'A classmate expresses doubt about an attribution.', sp:'Jaden', sl:'That reattribution to the studio seems rushed.', rsp:'Varya', prefix:'I would', suffix:'.', chunks:['the','before','any','agree','wait','for','infrared','results'], order:['wait','for','the','infrared','results','before','any','agree'], extra:'agree', expl:'Trick: "agree" belongs OUT of the sentence — correct version: "wait for the infrared results before any agreement." Here keep the chunks you need in order; pulling "agree" leaves the clean sentence.' },
+    { ctx:'A conservator asks Varya to help on-site.', sp:'Conservator', sl:'Could you take notes while I clean this panel?', rsp:'Varya', prefix:'Of course,', suffix:'.', chunks:['I','my','out','take','let','me','notebook'], order:['let','me','take','my','notebook','out'], extra:'I', expl:'Causative "let me + base verb" + object + prepositional particle. "I" is a distractor — the response starts after "let."' },
+  ];
+  const m2BasContainer = document.getElementById('m2-bas-container');
+  m2BasItems.forEach((it,i) => {
+    const d = document.createElement('div');
+    d.className = 'm-bas-item';
+    d.innerHTML = `
+      <div class="m-bas-ctx">#${i+1} · ${it.ctx}</div>
+      <div class="m-bas-speaker"><div class="who">${it.sp}</div><div class="line">${it.sl}</div></div>
+      <div class="m-bas-speaker"><div class="who">${it.rsp}</div><div class="line"><span class="prefix">${it.prefix}</span> <span class="build-slot"></span> <span class="suffix">${it.suffix}</span></div></div>
+      <div class="m-bas-chunks"></div>
+      <div class="m-bas-feedback"></div>
+      <button class="btn-check" data-check="${i}" style="margin-right:6px">Check sentence</button>
+      <button class="btn-reveal" data-reveal="${i}">👁 Reveal correct order</button>
+    `;
+    m2BasContainer.appendChild(d);
+    const chunksBox = d.querySelector('.m-bas-chunks');
+    const buildSlot = d.querySelector('.build-slot');
+    const chunks = [...it.chunks].sort(() => Math.random() - 0.5);
+    chunks.forEach(c => {
+      const b = document.createElement('span');
+      b.className = 'm-bas-chunk';
+      b.textContent = c;
+      b.addEventListener('click', () => {
+        if (b.classList.contains('used')) return;
+        b.classList.add('used');
+        const a = document.createElement('span');
+        a.className = 'm-answer-chunk';
+        a.textContent = c;
+        a.dataset.chunk = c;
+        a.addEventListener('click', () => { b.classList.remove('used'); a.remove(); });
+        buildSlot.appendChild(a);
+      });
+      chunksBox.appendChild(b);
+    });
+    d.querySelector('[data-check]').addEventListener('click', () => {
+      const built = [...buildSlot.querySelectorAll('.m-answer-chunk')].map(x => x.dataset.chunk);
+      const want = it.order;
+      const fb = d.querySelector('.m-bas-feedback');
+      if (built.length === want.length && built.every((v,ix) => v === want[ix])) {
+        fb.className = 'm-bas-feedback ok';
+        fb.innerHTML = `✓ <strong>${it.prefix} ${it.order.join(' ')}${it.suffix}</strong> — ${it.expl}`;
+      } else {
+        fb.className = 'm-bas-feedback err';
+        fb.innerHTML = `✗ Not quite. Correct: <strong>${it.prefix} ${it.order.join(' ')}${it.suffix}</strong>. ${it.expl}`;
+      }
+    });
+    d.querySelector('[data-reveal]').addEventListener('click', () => {
+      const fb = d.querySelector('.m-bas-feedback');
+      fb.className = 'm-bas-feedback ok';
+      fb.innerHTML = `✓ <strong>${it.prefix} ${it.order.join(' ')}${it.suffix}</strong> — ${it.expl}`;
+    });
+  });
+
+  /* ============ mock2 · Listen and Repeat ============ */
+  const m2LrItems = [
+    { scene:'Welcome desk', text:'Welcome to the archaeological field school.', secs:8, audio:'./assets/audio/m2-lr1.mp3' },
+    { scene:'Kit briefing', text:'Please wear sturdy boots and a wide-brimmed hat on site.', secs:10, audio:'./assets/audio/m2-lr2.mp3' },
+    { scene:'Photography rule', text:'Every find must be photographed before it is lifted from the trench.', secs:10, audio:'./assets/audio/m2-lr3.mp3' },
+    { scene:'Context tags', text:'Context tags are written in soft pencil, never in pen.', secs:10, audio:'./assets/audio/m2-lr4.mp3' },
+    { scene:'Finds packing', text:'Pottery sherds go in a cloth bag, and metal objects go in a rigid container.', secs:12, audio:'./assets/audio/m2-lr5.mp3' },
+    { scene:'Organic finds', text:'If you find anything that looks organic, call a supervisor and do not touch it.', secs:12, audio:'./assets/audio/m2-lr6.mp3' },
+    { scene:'End of day', text:'At the end of each day, the finds register is checked against the trench log by two independent readers.', secs:14, audio:'./assets/audio/m2-lr7.mp3' },
+  ];
+  const m2LrContainer = document.getElementById('m2-lr-container');
+  m2LrItems.forEach((it,i) => {
+    const d = document.createElement('div');
+    d.className = 'm-lr-item';
+    d.innerHTML = `
+      <div class="m-lr-scene">Scene ${i+1} · ${it.scene} · response time: <span class="m-lr-time">${it.secs}s</span></div>
+      <audio controls src="${it.audio}" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+      <button class="btn-reveal" data-reveal-lr>👁 Reveal target sentence (after you speak)</button>
+      <div class="m-lr-sentence">🔊 ${it.text}</div>
+    `;
+    m2LrContainer.appendChild(d);
+    d.querySelector('[data-reveal-lr]').addEventListener('click', () => d.classList.toggle('revealed'));
+  });
+
+  /* ============ mock2 · Interview ============ */
+  const m2IntItems = [
+    { type:'Personal recall', audio:'./assets/audio/m2-int1.mp3',
+      q:'Describe a museum or exhibition that left a strong impression on you. What was it about, and why did it affect you?',
+      band5:'Pick ONE show in the first 3 seconds — name it + year + city. Vague "a museum in my country" is a band-6 ceiling. Describe one specific object (medium, scale, mood) and one specific response it produced in you ("I stopped in front of X for five minutes"). Close with why — not with generic "it was interesting." Candidates for Varya: the Hermitage reinstallation of the Scythian gold (2024), the Bosch show at the Prado, a local regional museum on an atypical theme. Use "stopped me in my tracks," "a room-sized apology for X."' },
+    { type:'Policy / preference', audio:'./assets/audio/m2-int2.mp3',
+      q:'Some universities require every student to spend one semester studying abroad. Do you think this is a good policy, or do you think it should remain optional?',
+      band5:'Commit to one side in sentence one. Band-5 pattern: "Required — but only under condition X." Then give ONE concrete reason (immersion in a second academic culture, language depth, independence) and ONE concrete problem the condition solves (childcare, financial gap, visa barriers). Close by naming the condition that bridges your two halves. Avoid pure "it depends."' },
+    { type:'Study strategy', audio:'./assets/audio/m2-int3.mp3',
+      q:'When you read a difficult academic text in a foreign language, do you prefer to look up every unknown word, or to read first and guess from context? Why?',
+      band5:'Pick one strategy, defend it, concede the other. Band-5 shape: strategy → cognitive reason (comprehension-first preserves argument flow; vocabulary-first builds glossary density) → when you switch (Q&A prep vs long-form reading). Use "take in the argument first," "unfamiliar terrain," "a working glossary."' },
+    { type:'Opinion / history', audio:'./assets/audio/m2-int4.mp3',
+      q:'Some people say that studying the past helps us make better decisions in the present. Others say that history is interesting but has limited practical value. What is your view?',
+      band5:'Band-5 move: both-and, with a sharper edge. Acknowledge that history rarely gives us rules, then argue it gives us a repertoire of patterns — crises, institutional failures, unintended consequences — which decision-makers draw on even when they don\'t cite them. Use ONE concrete example (post-WWII reconstruction informing modern humanitarian policy, archaeology of climate collapse informing modern resilience policy). Idiom: "history doesn\'t repeat itself, but it often rhymes."' },
+  ];
+  const m2IntContainer = document.getElementById('m2-int-container');
+  m2IntItems.forEach((it,i) => {
+    const d = document.createElement('div');
+    d.className = 'm-lr-item';
+    d.innerHTML = `
+      <div class="m-lr-scene">Interview ${i+1} · ${it.type} · 45s</div>
+      <audio controls src="${it.audio}" preload="none" style="width:100%;margin:6px 0 10px"></audio>
+      <p style="margin:10px 0;font-size:1rem;color:var(--text);line-height:1.55">🎙 <em>${it.q}</em></p>
+      <button class="btn-reveal" data-reveal-int>👁 Reveal Band 5 approach (after you answer)</button>
+      <div class="m-lr-sentence" style="font-style:normal;font-weight:400;font-size:.94rem">${it.band5}</div>
+    `;
+    m2IntContainer.appendChild(d);
+    d.querySelector('[data-reveal-int]').addEventListener('click', () => d.classList.toggle('revealed'));
+  });
+
+  /* ============ mock2 · Band compute ============ */
+  function m2ComputeBands(){
+    // Reading = 10 MCQ (Q1-Q7 daily life + Q8-Q17 academic) + 20 CTW gaps
+    const readRows = [...document.querySelectorAll('#mock2 .mcq-row')].slice(0, 17);
+    const readRight = readRows.filter(r => r.classList.contains('revealed') && !r.querySelector('.mcq-opts button.wrong')).length;
+    const ctwRight = [...document.querySelectorAll('#m2-ctw1 input, #m2-ctw2 input')].filter(i => i.classList.contains('correct')).length;
+    const readPct = (readRight + ctwRight) / (17 + 20);
+    // Listening = 9 MCQ (Q18-Q26)
+    const listRows = [...document.querySelectorAll('#mock2 .mcq-row')].slice(17, 17 + 9);
+    const listRight = listRows.filter(r => r.classList.contains('revealed') && !r.querySelector('.mcq-opts button.wrong')).length;
+    const listPct = listRight / Math.max(listRows.length, 1);
+
+    function toBand(pct){
+      if (pct >= 0.90) return 6;
+      if (pct >= 0.78) return 5;
+      if (pct >= 0.62) return 4;
+      if (pct >= 0.46) return 3;
+      if (pct >= 0.28) return 2;
+      return 1;
+    }
+    document.getElementById('m2-b-read').textContent = toBand(readPct);
+    document.getElementById('m2-b-list').textContent = toBand(listPct);
+    const avg = Math.round((toBand(readPct) + toBand(listPct)) / 2);
+    document.getElementById('m2-b-tot').textContent = avg;
+  }
+</script>
+
+
+
+</div><!-- /pane tofl -->
+
 <footer class="section" style="padding-top:20px;padding-bottom:40px;text-align:center;color:var(--faint);font-size:.82rem">
   LinguaBoost Lab · L16 · Varya · built 2026-11-27 · expanded 2026-11-30 · 33 sections · <a href="/lingua-boost-lab/" style="color:var(--accent-2);text-decoration:underline">Lab home</a>
 </footer>
@@ -2249,5 +3138,92 @@ function revealAllVocabWorkout(){
 }
 shuffleVocabWorkout();
 </script>
+
+<!-- ========== LAB_VOCAB — hover translations for lab-vocab-builder.js ========== -->
+<script>
+window.LAB_VOCAB = [
+  /* --- University & TOEFL general --- */
+  {w:"faculty", ipa:"ˈfæk(ə)lti", ru:"преподавательский состав; факультет", ex:"The faculty of law has 40 professors."},
+  {w:"syllabus", ipa:"ˈsɪləbəs", ru:"учебный план курса", ex:"Check the syllabus for the assignment deadlines."},
+  {w:"curriculum", ipa:"kəˈrɪkjələm", ru:"программа обучения", ex:"The curriculum was revised last year."},
+  {w:"elective", ipa:"ɪˈlektɪv", ru:"выборный предмет", ex:"I chose an elective in Byzantine art history."},
+  {w:"prerequisite", ipa:"priːˈrekwəzɪt", ru:"обязательный предмет-предусловие", ex:"Statistics is a prerequisite for this course."},
+  {w:"tuition", ipa:"tjuˈɪʃ(ə)n", ru:"плата за обучение", ex:"Tuition fees rose by 3% this year."},
+  {w:"GPA", ipa:"ˌdʒiː piː ˈeɪ", ru:"средний балл (grade point average)", ex:"Scholarships usually require a 3.5 GPA."},
+  {w:"plagiarism", ipa:"ˈpleɪdʒərɪz(ə)m", ru:"плагиат", ex:"The university has a strict plagiarism policy."},
+  {w:"thesis", ipa:"ˈθiːsɪs", ru:"диссертация, диплом", ex:"She is writing her MA thesis on Caravaggio."},
+  {w:"dissertation", ipa:"ˌdɪsəˈteɪʃ(ə)n", ru:"диссертация, итоговая работа", ex:"The dissertation defence is in June."},
+  {w:"scholarship", ipa:"ˈskɒləʃɪp", ru:"стипендия", ex:"He received a full scholarship from Yale."},
+  {w:"internship", ipa:"ˈɪntɜːnʃɪp", ru:"стажировка", ex:"I did a summer internship at the Louvre."},
+  {w:"accreditation", ipa:"əˌkredɪˈteɪʃ(ə)n", ru:"аккредитация", ex:"The programme received full accreditation."},
+  {w:"undergraduate", ipa:"ˌʌndəˈɡrædʒuət", ru:"студент бакалавриата", ex:"Most undergraduates live in dormitories."},
+  {w:"postgraduate", ipa:"ˌpəʊs(t)ˈɡrædʒuət", ru:"магистрант, аспирант", ex:"Postgraduate funding is highly competitive."},
+  /* --- Academic & research vocabulary --- */
+  {w:"peer review", ipa:"pɪə rɪˈvjuː", ru:"рецензирование коллегами", ex:"The paper is still in peer review."},
+  {w:"methodology", ipa:"ˌmeθəˈdɒlədʒi", ru:"методология исследования", ex:"Her methodology combines archival and digital tools."},
+  {w:"hypothesis", ipa:"haɪˈpɒθəsɪs", ru:"гипотеза", ex:"The team tested a bold hypothesis."},
+  {w:"consolidate", ipa:"kənˈsɒlɪdeɪt", ru:"закреплять, укреплять (память, знания)", ex:"Deep sleep helps consolidate declarative memories."},
+  {w:"inference", ipa:"ˈɪnf(ə)rəns", ru:"вывод, заключение", ex:"The inference question is the hardest in TOEFL reading."},
+  /* --- Mock #2 academic terms --- */
+  {w:"pigment", ipa:"ˈpɪɡmənt", ru:"пигмент, краска", ex:"Red pigment was made from heated yellow ochre."},
+  {w:"ochre", ipa:"ˈəʊkə", ru:"охра, земляная краска", ex:"Palaeolithic artists ground ochre on flat stones."},
+  {w:"binder", ipa:"ˈbaɪndə", ru:"связующее вещество (в краске)", ex:"Fat and marrow served as binders for cave paint."},
+  {w:"translucent", ipa:"trænzˈluːs(ə)nt", ru:"полупрозрачный", ex:"The glaze produces a translucent effect over the rock."},
+  {w:"cuneiform", ipa:"ˈkjuːnɪfɔːm", ru:"клинопись", ex:"Cuneiform was invented to track accounts."},
+  {w:"stylus", ipa:"ˈstaɪləs", ru:"стилус (для письма по глине)", ex:"Clerks used a reed stylus on wet clay."},
+  {w:"pictogram", ipa:"ˈpɪktəɡræm", ru:"пиктограмма", ex:"Early signs were pictograms of animals and grain."},
+  {w:"token", ipa:"ˈtəʊk(ə)n", ru:"жетон, знак", ex:"Clay tokens represented traded goods."},
+  {w:"autonomous", ipa:"ɔːˈtɒnəməs", ru:"самостоятельный, автономный", ex:"Hodder describes Çatalhöyük as a cluster of autonomous households."},
+  {w:"hierarchy", ipa:"ˈhaɪərɑːki", ru:"иерархия, расслоение", ex:"Signs of social hierarchy are almost absent at the site."},
+  {w:"palaeography", ipa:"ˌpælɪˈɒɡrəfi", ru:"палеография (изучение древних почерков)", ex:"The palaeography seminar meets on Mondays at five."},
+  {w:"catalogue", ipa:"ˈkæt(ə)lɒɡ", ru:"каталог, составлять каталог", ex:"Two catalogue cards are missing from the archive."},
+  {w:"trench", ipa:"trentʃ", ru:"раскоп, траншея", ex:"Every find must be photographed before it is lifted from the trench."},
+  {w:"sherd", ipa:"ʃɜːd", ru:"черепок (керамики)", ex:"Pottery sherds go in a cloth bag, not a rigid container."},
+  {w:"loess", ipa:"ˈləʊes", ru:"лёсс (осадочная порода)", ex:"The Loess Plateau is covered in windblown sediment."}
+];
+</script>
+
+<!-- ========== Tab-bar switching (Урок / ТОФЛ) ========== -->
+<script>
+(function(){
+  function switchPane(name){
+    document.querySelectorAll('#lesson-tabs .ltab').forEach(b => {
+      const on = b.dataset.pane === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.lab-pane').forEach(p => {
+      p.classList.toggle('is-active', p.dataset.pane === name);
+    });
+    // Auto-open mock2 body when ТОФЛ pane is activated (removes need for inner collapse click)
+    if (name === 'tofl') {
+      const root = document.getElementById('mock2-root');
+      if (root) root.classList.add('open');
+    }
+    try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch(_) { window.scrollTo(0,0); }
+    try { localStorage.setItem('v16-pane', name); } catch(_){}
+  }
+  document.querySelectorAll('#lesson-tabs .ltab').forEach(b => {
+    b.addEventListener('click', () => switchPane(b.dataset.pane));
+  });
+  try {
+    const last = localStorage.getItem('v16-pane');
+    if (last === 'tofl') switchPane('tofl');
+  } catch(_){}
+  if (location.hash === '#mock2' || location.hash.startsWith('#m0') || location.hash.startsWith('#m1')) {
+    switchPane('tofl');
+  }
+})();
+</script>
+
+<!-- ========== Lab pack · standard premium footer (canon script set) ========== -->
+<script src="/lingua-boost-lab/assets/lab-ai-feedback.js?v=6" defer></script>
+<link rel="stylesheet" href="/lingua-boost-lab/assets/mobile-compact.css?v=1">
+<script src="/lingua-boost-lab/assets/mobile-compact.js?v=1" defer></script>
+<script src="/lingua-boost-lab/assets/lab-tabs.js?v=12" defer></script>
+<script src="/lingua-boost-lab/assets/lab-vocab-builder.js?v=54" defer></script>
+<script src="/lingua-boost-lab/assets/lab-coach-persist.js?v=1" defer></script>
+<script src="/lingua-boost-lab/assets/lab-clean-bottom-dock.js?v=1" defer></script>
+
 </body>
 </html>
