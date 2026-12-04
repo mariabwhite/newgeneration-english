@@ -715,9 +715,226 @@ footer{
 .word-count-bar progress::-webkit-progress-value{background: var(--sky); border-radius: 6px}
 .word-count-bar progress[value="200"]::-webkit-progress-value{background: var(--ok)}
 
+/* ─── Tab bar (2-tab · paper + writing) ──────────────────────── */
+.tab-bar{
+  width: min(1240px, calc(100% - clamp(32px, 6vw, 56px)));
+  max-width: 1240px;
+  margin: 24px auto 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 10px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  position: sticky;
+  top: 60px;
+  z-index: 40;
+}
+.tab-btn{
+  background: var(--card);
+  border: 2px solid var(--line-2);
+  border-radius: 14px;
+  padding: 11px 22px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: .98rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab-btn:hover{border-color: var(--sky); color: var(--sky-dark); transform: translateY(-1px)}
+.tab-btn.active{
+  background: linear-gradient(135deg, var(--sky-dark), var(--sky), var(--coral));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(124,58,237,.4);
+}
+.tab-panel{display: none}
+.tab-panel.active{display: block}
+
+/* ─── Writing tab · intro, day cards, theory, wtask ─────────── */
+.writing-intro{
+  width: min(1240px, calc(100% - clamp(32px, 6vw, 56px)));
+  max-width: 1240px;
+  margin: 10px auto 24px;
+  background: linear-gradient(135deg, var(--sky-soft), var(--coral-soft));
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 22px 26px;
+}
+.writing-intro .writing-hero-figure{
+  margin: -22px -26px 18px;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+.writing-intro .writing-hero-figure img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.writing-intro h2{
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--sky-dark);
+  margin-bottom: 10px;
+}
+.writing-intro p{color: var(--ink); font-size: 1rem; line-height: 1.7}
+.day-card{
+  width: min(1240px, calc(100% - clamp(32px, 6vw, 56px)));
+  max-width: 1240px;
+  margin: 22px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--sky);
+  border-radius: 6px;
+  padding: 20px 26px;
+}
+.day-card > header{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line-2);
+  flex-wrap: wrap;
+}
+.day-card > header .day-num{
+  display: inline-grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky-dark), var(--sky));
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.day-card > header h2{
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 1.2rem;
+  margin: 0;
+}
+.day-card > header .day-sub{
+  font-family: var(--mono);
+  font-size: .76rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+.theory{
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: .96rem;
+  line-height: 1.65;
+}
+.theory h4{
+  font-family: var(--display);
+  font-size: 1.02rem;
+  color: var(--sky-dark);
+  margin-bottom: 8px;
+}
+.theory table{
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: .9rem;
+}
+.theory th, .theory td{
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.theory th{
+  background: var(--sky-soft);
+  color: var(--sky-dark);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.theory code{
+  background: var(--sky-soft);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: .88em;
+  color: var(--sky-dark);
+}
+.wtask{
+  background: var(--card-2);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.wtask > h3{
+  font-family: var(--display);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--sky-dark);
+  margin-bottom: 6px;
+}
+.wtask > p.task-hint{
+  color: var(--muted);
+  font-size: .92rem;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+.rubric{
+  width: min(1240px, calc(100% - clamp(32px, 6vw, 56px)));
+  max-width: 1240px;
+  margin: 24px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px 24px;
+}
+.rubric h3{
+  font-family: var(--display);
+  color: var(--sky-dark);
+  margin-bottom: 10px;
+}
+.rubric table{width: 100%; border-collapse: collapse; font-size: .92rem}
+.rubric th, .rubric td{
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.rubric th{
+  background: var(--sky-soft);
+  color: var(--sky-dark);
+  font-family: var(--display);
+  font-weight: 700;
+}
+.checklist{
+  margin: 12px 0 0;
+  padding-left: 22px;
+  font-size: .94rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.checklist li::marker{color: var(--sky)}
+
 @media (max-width: 720px){
   .gap{flex-wrap: wrap}
   .cloze{font-size: .98rem; line-height: 1.95; padding: 16px 18px}
+  .tab-btn{padding: 9px 14px; font-size: .88rem}
+  .tab-bar{position: relative; top: 0}
+  .theory table, .rubric table{font-size: .82rem}
 }
 </style>
 </head>
@@ -741,6 +958,14 @@ footer{
     </div>
   </div>
 </section>
+
+<!-- ═══ TAB BAR · 2 tabs (Olympiad Paper · Academic Writing Wk 1) ═══ -->
+<nav class="tab-bar">
+  <button class="tab-btn active" data-tab="paper">🏆 Olympiad Paper</button>
+  <button class="tab-btn" data-tab="writing">✍ Academic Writing · Week 1</button>
+</nav>
+
+<div id="tab-paper" class="tab-panel active">
 
 <!-- ═══ MISSION 01 · BATH MATCHING ═══ -->
 <section class="section sec" id="s1">
@@ -1450,8 +1675,864 @@ footer{
   <span id="total-score">— / 145</span>
 </section>
 
+</div><!-- /tab-paper -->
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     WRITING TAB · Academic Writing · Week 1
+     From sentences to structured thinking · B1-B2+ · 5 days
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="tab-writing" class="tab-panel">
+
+<div class="writing-intro">
+  <figure class="writing-hero-figure"><img src="img/writing-hero.png" alt=""></figure>
+  <h2>✍ Academic Writing · Week 1</h2>
+  <p><b>From sentences to structured thinking.</b> Five short days (45-60 min each). By the end of this week you will be able to combine clauses accurately, avoid run-on sentences, pick an appropriate register, analyse context, audience, purpose and tone, and plan an organised text.</p>
+</div>
+
+<!-- ═══ DAY 1 · Combining sentences (Part 1) ═══ -->
+<article class="day-card" id="wd1">
+  <header><span class="day-num">1</span><h2>Combining sentences · Part 1</h2><span class="day-sub">simple · compound · FANBOYS · commas</span></header>
+
+  <div class="theory">
+    <h4>1 · Simple vs compound</h4>
+    <p>A <b>simple sentence</b> has one independent clause. It may have a compound subject or predicate: <i>Mia and Leo read and discuss articles.</i> A <b>compound sentence</b> has at least two independent clauses: <i>Mia reads articles, <b>and</b> Leo discusses them.</i> An <b>independent clause</b> has a subject and a finite verb and can stand alone. A <b>dependent clause</b> normally cannot.</p>
+  </div>
+
+  <div class="theory">
+    <h4>2 · FANBOYS · coordinating conjunctions</h4>
+    <table>
+      <tr><th>Conj.</th><th>Function</th><th>Example</th></tr>
+      <tr><td><b>for</b></td><td>reason (rather formal)</td><td>We stayed indoors, for the weather was severe.</td></tr>
+      <tr><td><b>and</b></td><td>addition</td><td>The students gathered data, and their teacher checked it.</td></tr>
+      <tr><td><b>nor</b></td><td>negative alternative</td><td>She did not complain, nor did she ask for help.</td></tr>
+      <tr><td><b>but</b></td><td>contrast</td><td>The experiment was difficult, but we completed it.</td></tr>
+      <tr><td><b>or</b></td><td>alternative</td><td>You can revise the draft, or you can submit it now.</td></tr>
+      <tr><td><b>yet</b></td><td>unexpected contrast</td><td>The task was challenging, yet everyone finished it.</td></tr>
+      <tr><td><b>so</b></td><td>result</td><td>The library was closed, so we worked online.</td></tr>
+    </table>
+    <p>Coordinators also connect equal units: <i>books <b>and</b> articles</i>; <i>reading <b>and</b> taking notes</i>. <i>Neither ... nor</i> is a correlative pair: <i>Neither the teacher nor the students knew the answer.</i> A standalone <i>nor</i> introducing a negative clause often requires inversion.</p>
+  </div>
+
+  <div class="theory">
+    <h4>3 · Punctuation rule</h4>
+    <p>Use a comma before a coordinating conjunction joining <b>two independent clauses</b>. In very short, closely related clauses, some styles allow omission. Do <b>not</b> insert a comma before a conjunction joining words, phrases, or two predicates with the same subject. Starting a sentence with <i>And</i> or <i>But</i> is grammatical; avoid overusing it in formal writing.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 1 · Identify the structure</h3>
+    <p class="task-hint">Mark each sentence <code>S</code> (simple), <code>C</code> (compound) or <code>D</code> (dependent fragment).</p>
+    <div class="dd-list" data-drill="w-d1-t1">
+      <div class="dd" data-a="S"><span class="gap-num">1.</span> The students collected data and analysed the results. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="C"><span class="gap-num">2.</span> The library was quiet, but the corridor was noisy. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="D"><span class="gap-num">3.</span> Because the deadline was approaching. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="S"><span class="gap-num">4.</span> Mia and her classmates prepared a presentation. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="C"><span class="gap-num">5.</span> The weather improved, so we went outside. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="D"><span class="gap-num">6.</span> Although the instructions seemed clear. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="S"><span class="gap-num">7.</span> The author presents two arguments and gives examples. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+      <div class="dd" data-a="C"><span class="gap-num">8.</span> We can work alone, or we can collaborate. <select class="dd-sel"><option></option><option>S</option><option>C</option><option>D</option></select></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 2 · Choose the best coordinator</h3>
+    <p class="task-hint">Use <b>for · and · nor · but · or · yet · so</b> — one per gap (seven items, seven coordinators).</p>
+    <div class="gap-list" data-drill="w-d1-t2">
+      <div class="gap" data-a="so"><span class="gap-num">1.</span><span class="gap-txt">The evidence was limited, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> the researchers avoided a firm conclusion.</span></div>
+      <div class="gap" data-a="or"><span class="gap-num">2.</span><span class="gap-txt">You may choose a written report, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> you may prepare a poster.</span></div>
+      <div class="gap" data-a="yet|but"><span class="gap-num">3.</span><span class="gap-txt">The book is short, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> it contains a surprisingly complex argument.</span></div>
+      <div class="gap" data-a="and"><span class="gap-num">4.</span><span class="gap-txt">The team checked the figures, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> the editor reviewed the text.</span></div>
+      <div class="gap" data-a="nor"><span class="gap-num">5.</span><span class="gap-txt">He did not attend, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> did he send an explanation.</span></div>
+      <div class="gap" data-a="but|yet"><span class="gap-num">6.</span><span class="gap-txt">The room was small, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> it was comfortable.</span></div>
+      <div class="gap" data-a="for"><span class="gap-num">7.</span><span class="gap-txt">We should leave early, <input class="gap-inp" type="text" placeholder="___" spellcheck="false" autocapitalize="off" autocomplete="off"> the roads may be busy.</span></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 3 · Combine the sentences</h3>
+    <p class="task-hint">Use the coordinator in brackets. Keep the meaning. Press <b>Show model answers</b> after you commit.</p>
+    <div class="open-list" data-drill="w-d1-t3">
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">1</span>Maya likes science. She also enjoys history. <span class="oq-pts">· (and)</span></h4>
+        <label>Your combined sentence<textarea rows="2" placeholder="Maya …"></textarea></label>
+        <div class="model"><b>Model:</b> Maya likes science, and she also enjoys history.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">2</span>The test was difficult. Most students passed. <span class="oq-pts">· (yet)</span></h4>
+        <label>Your combined sentence<textarea rows="2" placeholder="The test …"></textarea></label>
+        <div class="model"><b>Model:</b> The test was difficult, yet most students passed.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">3</span>The bus was late. We walked to school. <span class="oq-pts">· (so)</span></h4>
+        <label>Your combined sentence<textarea rows="2" placeholder="The bus …"></textarea></label>
+        <div class="model"><b>Model:</b> The bus was late, so we walked to school.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">4</span>Tom can study now. He can study after dinner. <span class="oq-pts">· (or)</span></h4>
+        <label>Your combined sentence<textarea rows="2" placeholder="Tom …"></textarea></label>
+        <div class="model"><b>Model:</b> Tom can study now, or he can study after dinner.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">5</span>The report is clear. It lacks examples. <span class="oq-pts">· (but)</span></h4>
+        <label>Your combined sentence<textarea rows="2" placeholder="The report …"></textarea></label>
+        <div class="model"><b>Model:</b> The report is clear, but it lacks examples.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">6</span>She did not reply. She did not call. <span class="oq-pts">· (nor)</span></h4>
+        <label>Your combined sentence<textarea rows="2" placeholder="She …"></textarea></label>
+        <div class="model"><b>Model:</b> She did not reply, nor did she call.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 4 · Comma detective</h3>
+    <p class="task-hint">Rewrite each sentence so that the comma rule is correct. Commit, then peek at the model.</p>
+    <div class="open-list" data-drill="w-d1-t4">
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">1</span>The class was tired but the teacher continued.</h4>
+        <label>Rewrite<textarea rows="2" placeholder="Add or remove commas …"></textarea></label>
+        <div class="model"><b>Model:</b> The class was tired<b>,</b> but the teacher continued.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">2</span>We collected samples, and recorded the results.</h4>
+        <label>Rewrite<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> We collected samples and recorded the results. <i>(Same subject + two predicates — no comma.)</i></div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">3</span>The essay was short yet it was persuasive.</h4>
+        <label>Rewrite<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> The essay was short<b>,</b> yet it was persuasive.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">4</span>The students discussed the topic and shared their ideas.</h4>
+        <label>Rewrite<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> The students discussed the topic and shared their ideas. <i>(Correct — same subject, no comma.)</i></div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">5</span>I wanted to join the club so I wrote an email.</h4>
+        <label>Rewrite<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> I wanted to join the club<b>,</b> so I wrote an email.</div>
+      </article>
+      <article class="open-q" data-pts="1">
+        <h4><span class="oq-num">6</span>Neither Anna, nor Ben attended the meeting.</h4>
+        <label>Rewrite<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> Neither Anna nor Ben attended the meeting. <i>(No comma between the pair of <b>neither … nor</b>.)</i></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="theory">
+    <h4>4 · Conjunctive adverbs</h4>
+    <p>These expressions connect meanings — they do <b>not</b> grammatically join clauses. Use a semicolon or full stop between the two independent clauses, then usually a comma after the initial linker: <i>The results were promising<b>;</b> however, more research is needed.</i> / <i>The results were promising. However, more research is needed.</i> Do <b>not</b> use a comma alone.</p>
+    <table>
+      <tr><th>Relationship</th><th>Linkers</th></tr>
+      <tr><td>Addition</td><td>moreover, furthermore, in addition, also</td></tr>
+      <tr><td>Contrast</td><td>however, nevertheless, nonetheless, on the other hand</td></tr>
+      <tr><td>Result</td><td>therefore, thus, consequently</td></tr>
+      <tr><td>Illustration</td><td>for example, for instance, in fact</td></tr>
+      <tr><td>Sequence</td><td>meanwhile, subsequently, finally</td></tr>
+      <tr><td>Summary</td><td>in conclusion, overall</td></tr>
+    </table>
+    <p>Short linkers like <i>then</i> or <i>also</i> do not automatically take commas. A medial parenthetical <i>however</i> is set off by commas: <i>The conclusion, however, was unclear.</i></p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 5 · Link the ideas</h3>
+    <p class="task-hint">Fill the gap with a linker that matches the relationship in brackets.</p>
+    <div class="gap-list" data-drill="w-d1-t5">
+      <div class="gap" data-a="moreover|furthermore|in addition|also"><span class="gap-num">1.</span><span class="gap-txt">The school has a large library. <input class="gap-inp" type="text" placeholder="___ (addition)" spellcheck="false" autocapitalize="off" autocomplete="off">, it offers online resources.</span></div>
+      <div class="gap" data-a="however|nevertheless|nonetheless"><span class="gap-num">2.</span><span class="gap-txt">The project was expensive. <input class="gap-inp" type="text" placeholder="___ (contrast)" spellcheck="false" autocapitalize="off" autocomplete="off">, it was successful.</span></div>
+      <div class="gap" data-a="therefore|thus|consequently"><span class="gap-num">3.</span><span class="gap-txt">The train was cancelled. <input class="gap-inp" type="text" placeholder="___ (result)" spellcheck="false" autocapitalize="off" autocomplete="off">, we took a bus.</span></div>
+      <div class="gap" data-a="for example|for instance"><span class="gap-num">4.</span><span class="gap-txt">Many activities are available. <input class="gap-inp" type="text" placeholder="___ (illustration)" spellcheck="false" autocapitalize="off" autocomplete="off">, students can join the debate club.</span></div>
+      <div class="gap" data-a="on the other hand|however|in contrast"><span class="gap-num">5.</span><span class="gap-txt">One group supports the proposal. <input class="gap-inp" type="text" placeholder="___ (contrast)" spellcheck="false" autocapitalize="off" autocomplete="off">, another group opposes it.</span></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 6 · Repair the paragraph</h3>
+    <p class="task-hint">Rewrite the paragraph so that every comma, coordinator and linker is correct. Peek at the model when you are done.</p>
+    <div class="open-list" data-drill="w-d1-t6">
+      <article class="open-q" data-pts="4">
+        <h4><span class="oq-num">!</span>Everyone was busy, so I went to the cinema alone. It was raining, I decided to take a taxi. The driver was friendly, and talkative. We arrived late however the film had only just started. I bought a ticket, and entered the cinema.</h4>
+        <label>Your repaired paragraph<textarea rows="6"></textarea></label>
+        <div class="model"><b>Model:</b> Everyone was busy, so I went to the cinema alone. It was raining, <b>so</b> I decided to take a taxi. The driver was friendly and talkative. We arrived late<b>;</b> however, the film had only just started. I bought a ticket and entered the cinema.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 7 · Mini-writing · 80-100 words</h3>
+    <p class="task-hint">Write about a school project. Use at least <b>two different coordinators</b> and <b>two conjunctive adverbs</b>. Underline independent clauses, then check commas and sentence boundaries.</p>
+    <textarea class="writing-long" placeholder="My school project was …"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 100</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+  </div>
+</article>
+
+<!-- ═══ DAY 2 · Combining sentences (Part 2) ═══ -->
+<article class="day-card" id="wd2">
+  <header><span class="day-num">2</span><h2>Combining sentences · Part 2</h2><span class="day-sub">subordinators · fragments · comma splices · run-ons</span></header>
+
+  <div class="theory">
+    <h4>1 · Complex sentences</h4>
+    <p>A <b>complex sentence</b> has an independent clause and at least one <b>dependent clause</b>. Subordinators express time, cause, condition, contrast, purpose or place. They show a logical relationship rather than making one idea inherently more important.</p>
+  </div>
+
+  <div class="theory">
+    <h4>2 · Subordinating conjunctions</h4>
+    <table>
+      <tr><th>Function</th><th>Examples</th></tr>
+      <tr><td>Time</td><td>after, before, when, while, until, as soon as, once, whenever, by the time, every time</td></tr>
+      <tr><td>Reason</td><td>because, since, as, now that</td></tr>
+      <tr><td>Condition</td><td>if, unless, even if, in case, whether or not</td></tr>
+      <tr><td>Concession</td><td>although, even though, while</td></tr>
+      <tr><td>Purpose</td><td>so that</td></tr>
+      <tr><td>Place</td><td>where, wherever</td></tr>
+      <tr><td>Comparison</td><td>than, as (in appropriate structures)</td></tr>
+    </table>
+    <p>If the adverbial clause comes <b>first</b>, use a comma: <i>Although the task was difficult, we finished it.</i> If it follows the main clause, a comma is usually unnecessary: <i>We finished it although the task was difficult.</i> Do <b>not</b> write <i>although … but …</i> or <i>because … so …</i> to join the same two clauses in standard English.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 1 · Clause detective</h3>
+    <p class="task-hint">Underline the main clause in your mind, then write <b>only the subordinator</b> in the gap.</p>
+    <div class="gap-list" data-drill="w-d2-t1">
+      <div class="gap" data-a="when"><span class="gap-num">1.</span><span class="gap-txt"><input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the bell rang, the students left.</span></div>
+      <div class="gap" data-a="because"><span class="gap-num">2.</span><span class="gap-txt">We stayed inside <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the roads were icy.</span></div>
+      <div class="gap" data-a="although"><span class="gap-num">3.</span><span class="gap-txt"><input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the instructions were complicated, I understood them.</span></div>
+      <div class="gap" data-a="if"><span class="gap-num">4.</span><span class="gap-txt">You can borrow the book <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> you return it on Monday.</span></div>
+      <div class="gap" data-a="until"><span class="gap-num">5.</span><span class="gap-txt">We will wait <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the teacher arrives.</span></div>
+      <div class="gap" data-a="so that"><span class="gap-num">6.</span><span class="gap-txt">I took notes <input class="gap-inp" type="text" placeholder="subordinator (2 words)" spellcheck="false" autocapitalize="off" autocomplete="off"> I could revise later.</span></div>
+      <div class="gap" data-a="wherever"><span class="gap-num">7.</span><span class="gap-txt"><input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the team travels, it records its observations.</span></div>
+      <div class="gap" data-a="while"><span class="gap-num">8.</span><span class="gap-txt"><input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> Max was reading, Julia was preparing the slides.</span></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 2 · Choose the relationship</h3>
+    <p class="task-hint">Pick the function the subordinator expresses.</p>
+    <div class="dd-list" data-drill="w-d2-t2">
+      <div class="dd" data-a="concession"><span class="gap-num">1.</span> Even though the results were unexpected, we published them. <select class="dd-sel"><option></option><option>time</option><option>reason</option><option>condition</option><option>concession</option><option>purpose</option><option>place</option></select></div>
+      <div class="dd" data-a="time"><span class="gap-num">2.</span> I will join you as soon as I finish my homework. <select class="dd-sel"><option></option><option>time</option><option>reason</option><option>condition</option><option>concession</option><option>purpose</option><option>place</option></select></div>
+      <div class="dd" data-a="condition"><span class="gap-num">3.</span> Keep a copy in case the original file is lost. <select class="dd-sel"><option></option><option>time</option><option>reason</option><option>condition</option><option>concession</option><option>purpose</option><option>place</option></select></div>
+      <div class="dd" data-a="purpose"><span class="gap-num">4.</span> We repeated the experiment so that we could verify the result. <select class="dd-sel"><option></option><option>time</option><option>reason</option><option>condition</option><option>concession</option><option>purpose</option><option>place</option></select></div>
+      <div class="dd" data-a="place"><span class="gap-num">5.</span> The plants grew where the soil remained moist. <select class="dd-sel"><option></option><option>time</option><option>reason</option><option>condition</option><option>concession</option><option>purpose</option><option>place</option></select></div>
+      <div class="dd" data-a="reason"><span class="gap-num">6.</span> Since the room was occupied, we met outside. <select class="dd-sel"><option></option><option>time</option><option>reason</option><option>condition</option><option>concession</option><option>purpose</option><option>place</option></select></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 3 · Complete the sentence</h3>
+    <p class="task-hint">Use <b>although · unless · because · while · until · so that · as soon as · in case</b> — each once.</p>
+    <div class="gap-list" data-drill="w-d2-t3">
+      <div class="gap" data-a="in case"><span class="gap-num">1.</span><span class="gap-txt">I saved a copy <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the computer crashed.</span></div>
+      <div class="gap" data-a="until"><span class="gap-num">2.</span><span class="gap-txt">We cannot begin <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> everyone is ready.</span></div>
+      <div class="gap" data-a="although"><span class="gap-num">3.</span><span class="gap-txt"><input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the survey was small, its results were useful.</span></div>
+      <div class="gap" data-a="while"><span class="gap-num">4.</span><span class="gap-txt">The team worked quietly <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> the teacher was speaking.</span></div>
+      <div class="gap" data-a="as soon as"><span class="gap-num">5.</span><span class="gap-txt">I will email you <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> I receive your message.</span></div>
+      <div class="gap" data-a="because"><span class="gap-num">6.</span><span class="gap-txt">We used a dictionary <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> we did not understand the terms.</span></div>
+      <div class="gap" data-a="so that"><span class="gap-num">7.</span><span class="gap-txt">Write clearly <input class="gap-inp" type="text" placeholder="subordinator (2 words)" spellcheck="false" autocapitalize="off" autocomplete="off"> readers can follow your argument.</span></div>
+      <div class="gap" data-a="unless"><span class="gap-num">8.</span><span class="gap-txt">You cannot enter <input class="gap-inp" type="text" placeholder="subordinator" spellcheck="false" autocapitalize="off" autocomplete="off"> you have permission.</span></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 4 · Sentence boundaries</h3>
+    <p class="task-hint">Label each item: <code>F</code> fragment · <code>CS</code> comma splice · <code>RO</code> run-on · <code>OK</code> fine.</p>
+    <div class="dd-list" data-drill="w-d2-t4">
+      <div class="dd" data-a="F"><span class="gap-num">1.</span> Although I enjoyed the book. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="RO"><span class="gap-num">2.</span> The teacher arrived the class began. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="CS"><span class="gap-num">3.</span> The results were interesting, the sample was small. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="OK"><span class="gap-num">4.</span> We stayed because it was raining. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="OK"><span class="gap-num">5.</span> Since the meeting was cancelled, we returned home. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="RO"><span class="gap-num">6.</span> The article is useful it lacks examples. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="OK"><span class="gap-num">7.</span> We collected data, and we analysed it. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+      <div class="dd" data-a="F"><span class="gap-num">8.</span> While the group was discussing the problem. <select class="dd-sel"><option></option><option>F</option><option>CS</option><option>RO</option><option>OK</option></select></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 5 · Repair and transform</h3>
+    <p class="task-hint">Repair items 1, 2, 3, 6 and 8 from Task 4, then combine the pairs below using the subordinator in brackets.</p>
+    <div class="open-list" data-drill="w-d2-t5">
+      <article class="open-q">
+        <h4><span class="oq-num">1</span>The library was closed. We worked at home. <span class="oq-pts">· (because)</span></h4>
+        <label>Combined<textarea rows="2" placeholder="We worked at home because …"></textarea></label>
+        <div class="model"><b>Model:</b> We worked at home because the library was closed.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">2</span>The experiment failed. We learned something valuable. <span class="oq-pts">· (although)</span></h4>
+        <label>Combined<textarea rows="2" placeholder="Although …"></textarea></label>
+        <div class="model"><b>Model:</b> Although the experiment failed, we learned something valuable.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">3</span>You must submit the form. You cannot join the course otherwise. <span class="oq-pts">· (unless)</span></h4>
+        <label>Combined<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> You cannot join the course unless you submit the form.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">4</span>I set an alarm. I wanted to wake up early. <span class="oq-pts">· (so that)</span></h4>
+        <label>Combined<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> I set an alarm so that I could wake up early.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">5</span>We finished the survey. We analysed the answers. <span class="oq-pts">· (after)</span></h4>
+        <label>Combined<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> After we finished the survey, we analysed the answers.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 6 · Editing lab</h3>
+    <p class="task-hint">Rewrite the paragraph as <b>4-5 accurate sentences</b>.</p>
+    <div class="open-list" data-drill="w-d2-t6">
+      <article class="open-q">
+        <h4><span class="oq-num">!</span>Although school clubs are useful. Some students have limited time, they cannot attend every meeting. Because homework takes several hours so they prefer shorter activities. The debate club meets on Fridays it is popular with older students.</h4>
+        <label>Rewritten paragraph<textarea rows="6"></textarea></label>
+        <div class="model"><b>Model:</b> Although school clubs are useful, some students have limited time. They cannot attend every meeting. Because homework takes several hours, they prefer shorter activities. The debate club meets on Fridays, and it is popular with older students.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 7 · Writing · 90-120 words</h3>
+    <p class="task-hint"><b>Should schools offer more extracurricular activities?</b> Use at least one reason, one concession, one condition and one purpose clause.</p>
+    <textarea class="writing-long" placeholder="Extracurricular activities …"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 120</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+  </div>
+</article>
+
+<!-- ═══ DAY 3 · Formal vs informal ═══ -->
+<article class="day-card" id="wd3">
+  <header><span class="day-num">3</span><h2>Formal and informal writing</h2><span class="day-sub">register · vocabulary · greetings · contractions</span></header>
+
+  <div class="theory">
+    <h4>1 · Two messages, same information</h4>
+    <p><b>A.</b> Hi Sam! I can't make it to the meeting tomorrow. Something's come up. Can we move it to Friday? Thanks!</p>
+    <p><b>B.</b> Dear Ms Green, I am writing to request a change to the scheduled meeting. I am unable to attend tomorrow due to a prior commitment. Would it be possible to reschedule it for Friday? Kind regards, Alex.</p>
+    <p>Both are correct for different readers and purposes. Formal writing tends to avoid slang and casual contractions, favours precision, and uses a respectful tone. First person is acceptable in opinion essays, research reports and professional emails. Active and passive voice are both legitimate. Formal does not mean longer, harder or less natural.</p>
+  </div>
+
+  <div class="theory">
+    <h4>2 · Register bank</h4>
+    <table>
+      <tr><th>Informal / everyday</th><th>Formal option (context matters)</th></tr>
+      <tr><td>find out</td><td>discover, determine</td></tr>
+      <tr><td>go up / go down</td><td>increase / decrease</td></tr>
+      <tr><td>look at</td><td>examine</td></tr>
+      <tr><td>set up</td><td>establish</td></tr>
+      <tr><td>put off</td><td>postpone</td></tr>
+      <tr><td>make up (invent)</td><td>fabricate</td></tr>
+      <tr><td>stand for</td><td>represent</td></tr>
+      <tr><td>leave out</td><td>omit</td></tr>
+      <tr><td>go against</td><td>oppose</td></tr>
+      <tr><td>point out</td><td>indicate, highlight</td></tr>
+      <tr><td>get in touch with</td><td>contact</td></tr>
+      <tr><td>help</td><td>assist</td></tr>
+      <tr><td>tell</td><td>inform</td></tr>
+      <tr><td>go on</td><td>continue</td></tr>
+      <tr><td>think about</td><td>consider</td></tr>
+      <tr><td>deal with</td><td>address, handle</td></tr>
+      <tr><td>start</td><td>begin, commence</td></tr>
+      <tr><td>keep</td><td>retain</td></tr>
+      <tr><td>get</td><td>receive, obtain</td></tr>
+      <tr><td>need</td><td>require</td></tr>
+      <tr><td>seem</td><td>appear</td></tr>
+      <tr><td>show up</td><td>arrive</td></tr>
+      <tr><td>buy</td><td>purchase</td></tr>
+      <tr><td>choose</td><td>select</td></tr>
+      <tr><td>sorry</td><td>I apologise / Please accept my apologies</td></tr>
+      <tr><td>kids / teens</td><td>children / teenagers</td></tr>
+      <tr><td>lots of</td><td>many / much / a large number of</td></tr>
+      <tr><td>really big</td><td>large, substantial</td></tr>
+      <tr><td>cheap</td><td>inexpensive</td></tr>
+      <tr><td>smart</td><td>intelligent</td></tr>
+      <tr><td>loaded</td><td>wealthy</td></tr>
+      <tr><td>ad / photo / TV</td><td>advertisement / photograph / television</td></tr>
+      <tr><td>ASAP</td><td>as soon as possible</td></tr>
+    </table>
+    <p><i>help, start, buy, think</i> are not automatically wrong in formal contexts. Pick the word that expresses the exact meaning; <i>very</i> and <i>definitely</i> are not synonyms, <i>house</i> and <i>residence</i> are not interchangeable in every context.</p>
+  </div>
+
+  <div class="theory">
+    <h4>3 · Transitions and letter language</h4>
+    <table>
+      <tr><th>Casual</th><th>More formal alternative</th></tr>
+      <tr><td>But</td><td>However</td></tr>
+      <tr><td>Also</td><td>Moreover / In addition</td></tr>
+      <tr><td>So</td><td>Therefore / Consequently</td></tr>
+      <tr><td>Anyway</td><td>Nevertheless (only for contrast)</td></tr>
+      <tr><td>To sum up</td><td>In conclusion</td></tr>
+      <tr><td>Hi Alex</td><td>Dear Alex / Dear Ms Smith</td></tr>
+      <tr><td>Just wanted to let you know…</td><td>I am writing to inform you…</td></tr>
+      <tr><td>Sorry for…</td><td>Please accept my apologies for…</td></tr>
+      <tr><td>Can you tell me…?</td><td>Could you please provide information about…?</td></tr>
+      <tr><td>Hope to hear from you soon</td><td>I look forward to hearing from you</td></tr>
+      <tr><td>Cheers / Love</td><td>Kind regards / Best regards</td></tr>
+    </table>
+    <p>British convention: <i>Yours sincerely</i> when the recipient is named; <i>Yours faithfully</i> after <i>Dear Sir or Madam</i>, though modern email often uses <i>Kind regards</i>.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 1 · Register recognition</h3>
+    <p class="task-hint">Mark each sentence <b>informal</b>, <b>neutral</b> or <b>formal</b>.</p>
+    <div class="dd-list" data-drill="w-d3-t1">
+      <div class="dd" data-a="informal"><span class="gap-num">1.</span> Hey, can you send me the notes? <select class="dd-sel"><option></option><option>informal</option><option>neutral</option><option>formal</option></select></div>
+      <div class="dd" data-a="formal"><span class="gap-num">2.</span> The findings indicate a significant increase. <select class="dd-sel"><option></option><option>informal</option><option>neutral</option><option>formal</option></select></div>
+      <div class="dd" data-a="formal|neutral"><span class="gap-num">3.</span> Please send the completed form by Friday. <select class="dd-sel"><option></option><option>informal</option><option>neutral</option><option>formal</option></select></div>
+      <div class="dd" data-a="informal"><span class="gap-num">4.</span> I reckon the results are pretty good. <select class="dd-sel"><option></option><option>informal</option><option>neutral</option><option>formal</option></select></div>
+      <div class="dd" data-a="formal"><span class="gap-num">5.</span> We apologise for the inconvenience. <select class="dd-sel"><option></option><option>informal</option><option>neutral</option><option>formal</option></select></div>
+      <div class="dd" data-a="neutral"><span class="gap-num">6.</span> The students completed the activity. <select class="dd-sel"><option></option><option>informal</option><option>neutral</option><option>formal</option></select></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 2 · Vocabulary transformation</h3>
+    <p class="task-hint">Rewrite the underlined everyday expression using a more formal word.</p>
+    <div class="gap-list" data-drill="w-d3-t2">
+      <div class="gap" data-a="determined|discovered"><span class="gap-num">1.</span><span class="gap-txt">We <u>found out</u> why the experiment failed. → We <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off"> why the experiment failed.</span></div>
+      <div class="gap" data-a="increased"><span class="gap-num">2.</span><span class="gap-txt">The number of students <u>went up</u>. → The number of students <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off">.</span></div>
+      <div class="gap" data-a="postponed"><span class="gap-num">3.</span><span class="gap-txt">The meeting was <u>put off</u>. → The meeting was <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off">.</span></div>
+      <div class="gap" data-a="contact"><span class="gap-num">4.</span><span class="gap-txt">Please <u>get in touch with</u> the organiser. → Please <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off"> the organiser.</span></div>
+      <div class="gap" data-a="omitted"><span class="gap-num">5.</span><span class="gap-txt">The report <u>left out</u> two important details. → The report <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off"> two important details.</span></div>
+      <div class="gap" data-a="many"><span class="gap-num">6.</span><span class="gap-txt"><u>Lots of</u> teenagers use educational apps. → <input class="gap-inp" type="text" placeholder="formal quantifier" spellcheck="false" autocapitalize="off" autocomplete="off"> teenagers use educational apps.</span></div>
+      <div class="gap" data-a="established"><span class="gap-num">7.</span><span class="gap-txt">The school <u>set up</u> a new club. → The school <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off"> a new club.</span></div>
+      <div class="gap" data-a="examine"><span class="gap-num">8.</span><span class="gap-txt">We need to <u>look at</u> these results. → We need to <input class="gap-inp" type="text" placeholder="formal verb" spellcheck="false" autocapitalize="off" autocomplete="off"> these results.</span></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 3 · Contractions and voice</h3>
+    <p class="task-hint">Expand each contraction, then decide what the active and passive versions focus on.</p>
+    <div class="open-list" data-drill="w-d3-t3">
+      <article class="open-q">
+        <h4><span class="oq-num">1</span>Rewrite without contractions.</h4>
+        <label>I can't attend. / We haven't received the results. / They shouldn't ignore the problem. / It's difficult to compare the figures.<textarea rows="4"></textarea></label>
+        <div class="model"><b>Model:</b> I <b>cannot</b> attend. · We <b>have not</b> received the results. · They <b>should not</b> ignore the problem. · <b>It is</b> difficult to compare the figures.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">2</span>Which sentence focuses on the actor? Which focuses on the process?</h4>
+        <label>(1) The researchers collected the samples. (2) The samples were collected yesterday.<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> (1) Active — focus on the <b>researchers</b> (the actor / agent). (2) Passive — focus on the <b>samples</b> and the <b>process</b> of collection; the agent is backgrounded or irrelevant.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 4 · Editing lab · polite email</h3>
+    <p class="task-hint">Rewrite the message as a polite email to a course coordinator.</p>
+    <div class="theory" style="background:var(--card-2);border-style:dashed">
+      <i>Hey there! I wanna find out about your course. I've got loads of questions and I can't find the answers online. Can you send me the details ASAP? Cheers, Max.</i>
+    </div>
+    <textarea class="writing-long" placeholder="Dear Course Coordinator, …" style="min-height:220px"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 70</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+    <div class="open-list" data-drill="w-d3-t4" style="margin-top:12px">
+      <article class="open-q">
+        <h4><span class="oq-num">🔑</span>Model version</h4>
+        <label>Reveal model after you commit<textarea rows="1" placeholder="(write above, this box is just for the model)"></textarea></label>
+        <div class="model"><b>Model:</b> Dear Course Coordinator,<br>I am writing to request information about your course. I have several questions and have been unable to locate the answers online. Could you please send me the relevant details?<br>Thank you for your assistance.<br>Kind regards, Max.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 5 · Same message, different audience</h3>
+    <p class="task-hint">Write <b>two messages (60-80 words each)</b>: one to a close friend, one to a teacher. You cannot attend a school event. Explain the reason, apologise and suggest an alternative.</p>
+    <label style="font-family:var(--display);font-weight:700;color:var(--sky-dark);display:block;margin:10px 0 4px">① To a close friend</label>
+    <textarea class="writing-long" placeholder="Hi Emma! …" style="min-height:180px"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 80</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+    <label style="font-family:var(--display);font-weight:700;color:var(--sky-dark);display:block;margin:14px 0 4px">② To a teacher</label>
+    <textarea class="writing-long" placeholder="Dear Ms Green, …" style="min-height:180px"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 80</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+  </div>
+</article>
+
+<!-- ═══ DAY 4 · Context, Audience, Purpose, Tone ═══ -->
+<article class="day-card" id="wd4">
+  <header><span class="day-num">4</span><h2>Context, Audience, Purpose and Tone</h2><span class="day-sub">CAPT · text types · commas</span></header>
+
+  <div class="theory">
+    <h4>1 · CAPT framework</h4>
+    <p><b>Context</b> — what situation prompted the text? <b>Audience</b> — who will read it, and what do they know or need? <b>Purpose</b> — what should the text achieve? <b>Tone</b> — what attitude and level of formality are appropriate?</p>
+  </div>
+
+  <div class="theory">
+    <h4>2 · Four text types</h4>
+    <table>
+      <tr><th>Type</th><th>Purpose</th><th>Typical features</th></tr>
+      <tr><td>Descriptive</td><td>Help readers imagine something</td><td>Sensory details, precise adjectives, comparisons</td></tr>
+      <tr><td>Informative</td><td>Explain or report facts</td><td>Clear organisation, accurate facts, definitions</td></tr>
+      <tr><td>Instructive</td><td>Explain how to do something</td><td>Steps, imperatives, sequence markers, warnings</td></tr>
+      <tr><td>Persuasive</td><td>Influence a decision or belief</td><td>Claim, reasons, evidence, counter-argument, call to action</td></tr>
+    </table>
+    <p>Academic persuasion relies on reasoning and evidence — not emotional language, capitals or exclamation marks.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 1 · Identify the text type</h3>
+    <p class="task-hint">Match each sentence to descriptive, informative, instructive or persuasive.</p>
+    <div class="dd-list" data-drill="w-d4-t1">
+      <div class="dd" data-a="descriptive"><span class="gap-num">A.</span> The library smelled of old paper, and sunlight crossed the wooden desks. <select class="dd-sel"><option></option><option>descriptive</option><option>informative</option><option>instructive</option><option>persuasive</option></select></div>
+      <div class="dd" data-a="informative"><span class="gap-num">B.</span> The school library contains three study rooms and opens at 8 a.m. <select class="dd-sel"><option></option><option>descriptive</option><option>informative</option><option>instructive</option><option>persuasive</option></select></div>
+      <div class="dd" data-a="instructive"><span class="gap-num">C.</span> Open the catalogue, enter the title and record the shelf number. <select class="dd-sel"><option></option><option>descriptive</option><option>informative</option><option>instructive</option><option>persuasive</option></select></div>
+      <div class="dd" data-a="persuasive"><span class="gap-num">D.</span> Our school should extend library hours because many students need a quiet place to study. <select class="dd-sel"><option></option><option>descriptive</option><option>informative</option><option>instructive</option><option>persuasive</option></select></div>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 2 · CAPT detective</h3>
+    <p class="task-hint">For each situation, fill in Context · Audience · Purpose · Tone · suitable genre.</p>
+    <div class="open-list" data-drill="w-d4-t2">
+      <article class="open-q">
+        <h4><span class="oq-num">1</span>Request an extension from a teacher.</h4>
+        <label>C / A / P / T / genre<textarea rows="3" placeholder="Context: …&#10;Audience: …&#10;Purpose: …&#10;Tone: …&#10;Genre: …"></textarea></label>
+        <div class="model"><b>Model:</b> <b>C</b> missed deadline due to legitimate reason. <b>A</b> specific teacher with authority to decide. <b>P</b> request more time, explain, apologise. <b>T</b> formal, respectful, concise. <b>Genre</b> formal request email.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">2</span>Explain a science project to younger students.</h4>
+        <label>C / A / P / T / genre<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> <b>C</b> lower-grade assembly / class visit. <b>A</b> younger pupils (limited vocabulary). <b>P</b> inform + spark curiosity. <b>T</b> friendly, clear, enthusiastic. <b>Genre</b> short illustrated explanation / mini-talk.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">3</span>Persuade school leaders to create a reading club.</h4>
+        <label>C / A / P / T / genre<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> <b>C</b> proposal to decision-makers. <b>A</b> head teacher / board. <b>P</b> persuade — show benefit and feasibility. <b>T</b> formal, confident, evidence-based. <b>Genre</b> short proposal / persuasive memo.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">4</span>Describe your favourite city to a friend.</h4>
+        <label>C / A / P / T / genre<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> <b>C</b> personal chat. <b>A</b> close friend. <b>P</b> share impressions, make them want to visit. <b>T</b> informal, warm, vivid. <b>Genre</b> informal description / personal message.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">5</span>Give instructions to new library volunteers.</h4>
+        <label>C / A / P / T / genre<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> <b>C</b> induction of new helpers. <b>A</b> adults / older teens, no prior knowledge. <b>P</b> teach a specific procedure. <b>T</b> neutral, clear, step-by-step. <b>Genre</b> short instructions / checklist.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">6</span>Report survey results to a school magazine.</h4>
+        <label>C / A / P / T / genre<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> <b>C</b> short school-magazine article. <b>A</b> mixed school community. <b>P</b> inform objectively. <b>T</b> neutral, factual, lightly engaging headline. <b>Genre</b> brief news-style report.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 3 · One fact · four texts</h3>
+    <p class="task-hint">Fact: <i>a school garden opened last month and is maintained by 20 students.</i> Write one sentence of each type. Do not invent statistics.</p>
+    <div class="open-list" data-drill="w-d4-t3">
+      <article class="open-q">
+        <h4><span class="oq-num">D</span>Descriptive sentence</h4>
+        <label>One sensory, specific sentence<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> The garden's bright green leaves soften the grey courtyard, and the wet soil smells of early autumn.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">I</span>Informative sentence</h4>
+        <label>One factual sentence<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> The school garden opened last month and is maintained by twenty students.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">In</span>Two instructions for visitors</h4>
+        <label>Two imperatives<textarea rows="3"></textarea></label>
+        <div class="model"><b>Model:</b> Please stay on the path. Return the tools to the shed after use.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">P</span>Persuasive sentence</h4>
+        <label>One persuasive sentence<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> Join the garden project this term — our shared green space needs more hands and more fresh ideas.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="theory">
+    <h4>3 · Comma workshop</h4>
+    <p>Use commas: after an introductory dependent clause · between items in a list · before a coordinator joining two independent clauses · around non-defining relative clauses or parenthetical information. The Oxford comma is style-dependent. Do <b>not</b> separate a subject from its verb or a verb from its object with an unnecessary comma.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 4 · Comma quiz</h3>
+    <p class="task-hint">Rewrite each sentence with correct punctuation.</p>
+    <div class="open-list" data-drill="w-d4-t4">
+      <article class="open-q">
+        <h4><span class="oq-num">1</span>When the lesson ended we left.</h4>
+        <label>Rewrite<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> When the lesson ended<b>,</b> we left.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">2</span>The club offers music drama and art.</h4>
+        <label>Rewrite<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> The club offers music<b>,</b> drama<b>,</b> and art. <i>(Oxford comma optional before <b>and</b>.)</i></div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">3</span>The teacher who joined the school last year is leading the project.</h4>
+        <label>Rewrite (the clause identifies <i>which</i> teacher)<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> The teacher who joined the school last year is leading the project. <i>(No commas — defining relative clause.)</i></div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">4</span>Ms Green who joined last year is leading the project.</h4>
+        <label>Rewrite (extra information)<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> Ms Green<b>,</b> who joined last year<b>,</b> is leading the project.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">5</span>Our school library, opens at eight.</h4>
+        <label>Rewrite<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> Our school library opens at eight. <i>(No comma between subject and verb.)</i></div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">6</span>I enjoyed the book but my friend preferred the film.</h4>
+        <label>Rewrite<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> I enjoyed the book<b>,</b> but my friend preferred the film.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">7</span>The results however were unexpected.</h4>
+        <label>Rewrite<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> The results<b>,</b> however<b>,</b> were unexpected.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">8</span>After collecting the data, we analysed it and wrote a report.</h4>
+        <label>Rewrite<textarea rows="1"></textarea></label>
+        <div class="model"><b>Model:</b> After collecting the data, we analysed it and wrote a report. <i>(Already correct.)</i></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 5 · Write for the reader · 100-130 words</h3>
+    <p class="task-hint">Pick <b>one audience</b>. Before writing, complete CAPT. After writing, highlight three choices that suit your audience.</p>
+    <div class="prompt-pick" data-drill="w-d4-t5">
+      <p>Choose your audience and open the matching CAPT scaffold:</p>
+      <div class="prompt-opts">
+        <label class="prompt-opt"><input type="radio" name="w-d4-t5" value="leaders"><b>School leaders</b> — write a short proposal to reduce waste at school.</label>
+        <label class="prompt-opt"><input type="radio" name="w-d4-t5" value="peers"><b>Classmates</b> — write a persuasive note urging peers to join a weekly recycling drive.</label>
+        <label class="prompt-opt"><input type="radio" name="w-d4-t5" value="kids"><b>Younger students</b> — write a friendly explanation of three simple rules for cutting waste in class.</label>
+      </div>
+      <details class="scaffold" data-for="leaders"><summary>CAPT · for school leaders</summary>
+        <label>Context — what event or data prompts this proposal?<textarea rows="2"></textarea></label>
+        <label>Audience — what do leaders care about (budget, image, safety)?<textarea rows="2"></textarea></label>
+        <label>Purpose — one concrete decision you want them to make.<textarea rows="2"></textarea></label>
+        <label>Tone — three words describing the tone (e.g., formal, confident, concise).<textarea rows="2"></textarea></label>
+      </details>
+      <details class="scaffold" data-for="peers"><summary>CAPT · for classmates</summary>
+        <label>Context — where and when will they read this (chat, poster, group email)?<textarea rows="2"></textarea></label>
+        <label>Audience — what motivates teenagers (fun, status, fairness)?<textarea rows="2"></textarea></label>
+        <label>Purpose — the specific action you want from them.<textarea rows="2"></textarea></label>
+        <label>Tone — three words (e.g., warm, direct, energetic).<textarea rows="2"></textarea></label>
+      </details>
+      <details class="scaffold" data-for="kids"><summary>CAPT · for younger students</summary>
+        <label>Context — a classroom moment / assembly / handout?<textarea rows="2"></textarea></label>
+        <label>Audience — what vocabulary do they already know?<textarea rows="2"></textarea></label>
+        <label>Purpose — three simple rules they can remember.<textarea rows="2"></textarea></label>
+        <label>Tone — three words (e.g., friendly, clear, encouraging).<textarea rows="2"></textarea></label>
+      </details>
+      <label style="font-family:var(--display);font-weight:700;color:var(--sky-dark);display:block;margin:14px 0 6px">✍ Final draft · 100-130 words</label>
+      <textarea class="writing-long" placeholder="Pick an audience above, open the scaffold, then draft here…"></textarea>
+      <div class="word-count-bar">
+        <span>Words:</span>
+        <span class="wc-num">0</span>
+        <span>/ 130</span>
+        <progress class="wc-prog" value="0" max="200"></progress>
+        <span class="wc-note"></span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ═══ DAY 5 · Pre-writing techniques ═══ -->
+<article class="day-card" id="wd5">
+  <header><span class="day-num">5</span><h2>Pre-writing techniques</h2><span class="day-sub">freewriting · mind-map · outline · final project</span></header>
+
+  <div class="theory">
+    <h4>1 · Writing is a process</h4>
+    <p>Pre-writing helps you generate, select and organise ideas before drafting. A useful sequence: understand the task → brainstorm → choose relevant ideas → outline → draft → revise → edit. The techniques are flexible, not compulsory in a fixed order.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 1 · Freewriting sprint · 5 minutes</h3>
+    <p class="task-hint">Pick one topic: <b>education · weather · sports · hobbies · technology</b>. Write continuously for five minutes — do not edit, do not worry about spelling. After the timer, underline useful ideas, cross out one irrelevant idea, and write one open question.</p>
+    <textarea class="writing-long" placeholder="(Set a 5-minute timer and start.)" style="min-height:260px"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 150</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+    <div class="open-list" data-drill="w-d5-t1b" style="margin-top:10px">
+      <article class="open-q">
+        <h4><span class="oq-num">!</span>Three useful ideas · one crossed-out · one open question</h4>
+        <label>Three useful ideas (comma-separated)<textarea rows="2"></textarea></label>
+        <label>One idea to cross out, and why<textarea rows="2"></textarea></label>
+        <label>One open question you still need to answer<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> Treat this as a sorting step — keep only ideas that fit <i>one</i> clear purpose. Cross out whatever drifts into a different topic. The open question is usually what the reader will still wonder after your first draft.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="theory">
+    <h4>2 · Mind-mapping</h4>
+    <p>Write the topic in the centre. Add main branches for categories, and sub-branches for reasons, examples and objections. Use the map to spot missing evidence and overlapping points. Example topic: <i>Should schools offer more outdoor learning?</i> Branches: <b>learning</b> (practical experience, curiosity); <b>health</b> (fresh air, movement); <b>limits</b> (weather, accessibility); <b>solutions</b> (flexible timetable, indoor alternatives).</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 2 · Mind map</h3>
+    <p class="task-hint">Pick a topic. Add at least three branches, two examples and one counter-argument. Mark the strongest idea with a star ★.</p>
+    <div class="prompt-pick" data-drill="w-d5-t2">
+      <p>Choose a topic:</p>
+      <div class="prompt-opts">
+        <label class="prompt-opt"><input type="radio" name="w-d5-t2" value="games"><b>Topic A.</b> Are active video games a useful way to stay physically active?</label>
+        <label class="prompt-opt"><input type="radio" name="w-d5-t2" value="reality"><b>Topic B.</b> Are reality TV shows a worthwhile way to spend free time?</label>
+        <label class="prompt-opt"><input type="radio" name="w-d5-t2" value="phones"><b>Topic C.</b> Should schools limit smartphone use?</label>
+      </div>
+      <details class="scaffold" data-for="games"><summary>Branches scaffold · active video games</summary>
+        <label>Branch 1 — benefits for health (two examples)<textarea rows="3"></textarea></label>
+        <label>Branch 2 — limits / risks (two examples)<textarea rows="3"></textarea></label>
+        <label>Branch 3 — who it works best for (two examples)<textarea rows="3"></textarea></label>
+        <label>Counter-argument (one)<textarea rows="2"></textarea></label>
+        <label>★ Strongest idea<textarea rows="1"></textarea></label>
+      </details>
+      <details class="scaffold" data-for="reality"><summary>Branches scaffold · reality TV</summary>
+        <label>Branch 1 — reasons people watch (two examples)<textarea rows="3"></textarea></label>
+        <label>Branch 2 — social / psychological effects (two examples)<textarea rows="3"></textarea></label>
+        <label>Branch 3 — alternatives (two examples)<textarea rows="3"></textarea></label>
+        <label>Counter-argument (one)<textarea rows="2"></textarea></label>
+        <label>★ Strongest idea<textarea rows="1"></textarea></label>
+      </details>
+      <details class="scaffold" data-for="phones"><summary>Branches scaffold · smartphones at school</summary>
+        <label>Branch 1 — reasons to limit (two examples)<textarea rows="3"></textarea></label>
+        <label>Branch 2 — reasons to allow (two examples)<textarea rows="3"></textarea></label>
+        <label>Branch 3 — compromise ideas (two examples)<textarea rows="3"></textarea></label>
+        <label>Counter-argument (one)<textarea rows="2"></textarea></label>
+        <label>★ Strongest idea<textarea rows="1"></textarea></label>
+      </details>
+    </div>
+  </div>
+
+  <div class="theory">
+    <h4>3 · Outlining</h4>
+    <p>An outline arranges selected ideas in a logical order. For a short argument: <b>introduction</b> (topic and position) · <b>body 1</b> (reason + explanation + example) · <b>body 2</b> (different reason OR counter-argument and response) · <b>conclusion</b> (restated position). Give each paragraph <b>one central idea</b>.</p>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 3 · Build an outline</h3>
+    <p class="task-hint">Topic: <i>Should schools offer more outdoor learning?</i></p>
+    <div class="open-list" data-drill="w-d5-t3">
+      <article class="open-q">
+        <h4><span class="oq-num">T</span>Thesis</h4>
+        <label>One-sentence position<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> Schools should offer more outdoor learning when activities are accessible and connected to the curriculum.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">B1</span>Body 1 · claim · explanation · example</h4>
+        <label>Three bullet points<textarea rows="4"></textarea></label>
+        <div class="model"><b>Model:</b> <b>Claim</b> outdoor lessons give practical learning. <b>Explain</b> students observe plants and processes instead of only reading about them. <b>Example</b> a biology lesson held in the school garden.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">B2</span>Body 2 · counter-argument + response</h4>
+        <label>Two bullet points<textarea rows="4"></textarea></label>
+        <div class="model"><b>Model:</b> <b>Counter</b> weather and accessibility can limit participation. <b>Response</b> schools can provide indoor alternatives and accessible routes, so the plan still works for everyone.</div>
+      </article>
+      <article class="open-q">
+        <h4><span class="oq-num">C</span>Conclusion</h4>
+        <label>One sentence that restates the position<textarea rows="2"></textarea></label>
+        <div class="model"><b>Model:</b> Outdoor learning can complement classroom work if it is carefully planned.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 4 · From ideas to a paragraph · 80-100 words</h3>
+    <p class="task-hint">Use the outline above. Begin with a <b>topic sentence</b>, develop the reason, give a specific example, and link back to the thesis.</p>
+    <textarea class="writing-long" placeholder="Outdoor learning …" style="min-height:200px"></textarea>
+    <div class="word-count-bar">
+      <span>Words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 100</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+  </div>
+
+  <div class="wtask">
+    <h3>Task 5 · Final project · 150-250 words</h3>
+    <p class="task-hint">Pick a topic from Task 2. Walk through <b>CAPT → freewriting → mind map → outline → draft</b>. Submit planning notes and the final draft separately.</p>
+    <label style="font-family:var(--display);font-weight:700;color:var(--sky-dark);display:block;margin:10px 0 4px">Planning notes (CAPT + key branches + outline)</label>
+    <textarea class="writing-long" placeholder="Context / Audience / Purpose / Tone + branches + outline" style="min-height:220px"></textarea>
+    <div class="word-count-bar">
+      <span>Notes words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 120</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+    <label style="font-family:var(--display);font-weight:700;color:var(--sky-dark);display:block;margin:14px 0 4px">✍ Final draft · 150 words (B1) or 220-250 words (B2+)</label>
+    <textarea class="writing-long" placeholder="Final draft …" style="min-height:260px"></textarea>
+    <div class="word-count-bar">
+      <span>Draft words:</span>
+      <span class="wc-num">0</span>
+      <span>/ 200</span>
+      <progress class="wc-prog" value="0" max="200"></progress>
+      <span class="wc-note"></span>
+    </div>
+  </div>
+</article>
+
+<!-- ═══ Assessment rubric + checklist ═══ -->
+<section class="rubric">
+  <h3>📋 Assessment · internal classroom rubric</h3>
+  <table>
+    <tr><th>Criterion</th><th>0-2</th><th>3-4</th><th>5</th></tr>
+    <tr><td>Task fulfilment</td><td>Incomplete</td><td>Mostly meets purpose</td><td>Meets purpose and audience</td></tr>
+    <tr><td>Organisation</td><td>Unclear</td><td>Logical overall</td><td>Clear progression and support</td></tr>
+    <tr><td>Grammar / punctuation</td><td>Frequent errors</td><td>Generally controlled</td><td>Accurate and varied</td></tr>
+    <tr><td>Register / vocabulary</td><td>Often inappropriate</td><td>Mostly suitable</td><td>Precise and appropriate</td></tr>
+  </table>
+  <p style="margin-top:10px;font-size:.88rem;color:var(--muted)"><i>Total 20 · internal classroom rubric (not an IELTS band).</i></p>
+  <h3 style="margin-top:18px">✓ Self-check</h3>
+  <ul class="checklist">
+    <li>I can identify independent clauses</li>
+    <li>I can use coordinating and subordinating conjunctions correctly</li>
+    <li>I can avoid comma splices and run-on sentences</li>
+    <li>I can select a register that suits the audience</li>
+    <li>I can analyse Context · Audience · Purpose · Tone</li>
+    <li>I can generate ideas with freewriting and a mind map</li>
+    <li>I can build an outline and write from it</li>
+    <li>I can revise my own draft</li>
+  </ul>
+</section>
+
+</div><!-- /tab-writing -->
+
 <footer>
-  NG English Lab · Katya &amp; Sonya · HSE Lyceum Grade 8 · Demo entrance paper · 2026 · Purple edition
+  NG English Lab · Katya &amp; Sonya · HSE Lyceum Grade 8 · Demo entrance paper + Academic Writing Wk 1 · 2026 · Purple edition
 </footer>
 
 <!-- ═══ Inline drill wiring · mirrors sonya-03 ═══ -->
@@ -1630,6 +2711,23 @@ document.querySelectorAll('textarea.writing-long').forEach(ta => {
   };
   ta.addEventListener('input', update);
   update();
+});
+
+/* ═══ Tab switcher · 2 tabs (paper / writing) ═══ */
+document.querySelectorAll('.tab-bar .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.tab;
+    document.querySelectorAll('.tab-bar .tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById('tab-' + key);
+    if (panel) panel.classList.add('active');
+    const bar = document.querySelector('.tab-bar');
+    if (bar) {
+      const y = bar.getBoundingClientRect().top + window.scrollY - 60;
+      window.scrollTo({top: y, behavior: 'smooth'});
+    }
+  });
 });
 
 /* Global Check-all */
