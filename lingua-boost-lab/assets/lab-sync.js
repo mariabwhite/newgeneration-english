@@ -205,7 +205,7 @@
         '<div class="lab-id-modal">'+
           '<h3>Как тебя зовут?</h3>'+
           '<p>Имя нужно один раз — чтобы наставник видел твои результаты по всем урокам.</p>'+
-          '<input type="text" class="lab-id-input" placeholder="Например, Тимофей" maxlength="40">'+
+          '<input type="text" class="lab-id-input" placeholder="Например, Юля" maxlength="40">'+
           '<div class="lab-id-actions">'+
             '<button type="button" class="lab-id-btn lab-id-skip">Пропустить</button>'+
             '<button type="button" class="lab-id-btn lab-id-ok" disabled>Продолжить</button>'+

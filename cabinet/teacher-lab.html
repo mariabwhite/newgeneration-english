@@ -112,7 +112,6 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;ba
         <option value="c1/stars-and-stellar-phenomena.html">Stars & Stellar Phenomena</option>
       </optgroup>
       <optgroup label="Practice / Trial">
-        <option value="practice/timofey-trainer-01/">Timofey Trainer 01</option>
         <option value="trial-academic-abroad/">Trial · Academic Abroad</option>
       </optgroup>
     </select>
@@ -161,7 +160,7 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;ba
       <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center">
         <button onclick="loadHistory()" style="background:#2e7d32">🔄 обновить</button>
         <button onclick="loadAllRooms()" style="background:#1a4cbf">📊 все недавние из БД</button>
-        <input id="searchName" type="text" placeholder="поиск по имени (Тимофей, Юля, Аня…)" style="flex:1;min-width:180px;margin:0">
+        <input id="searchName" type="text" placeholder="поиск по имени (Юля, Аня, Варя…)" style="flex:1;min-width:180px;margin:0">
         <button onclick="searchByName()" style="background:#f59e0b;color:#1a1a2e">🔍 найти</button>
       </div>
     </div>
@@ -249,7 +248,7 @@ function slugifyName(s){
 async function searchByName(){
   const inputEl = document.getElementById('searchName');
   const raw = (inputEl.value || '').trim();
-  if (!raw) { alert('Введи имя — например «Тимофей»'); return; }
+  if (!raw) { alert('Введи имя — например «Юля»'); return; }
   if (!supaClient) supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
   const h = document.getElementById('history');
   h.innerHTML = '<div class="entry">ищу записи по «'+raw+'»…</div>';
