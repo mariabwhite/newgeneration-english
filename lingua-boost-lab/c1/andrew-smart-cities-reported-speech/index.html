@@ -3715,6 +3715,15 @@ document.querySelectorAll('.flip-card').forEach(function(c){
     sel.appendChild(placeholder);
     opts.forEach(function(o){ sel.appendChild(o); });
   });
+  document.querySelectorAll('.caps').forEach(function(caps){
+    var btns = Array.from(caps.querySelectorAll('button'));
+    if (btns.length < 2) return;
+    for (var i = btns.length - 1; i > 0; i--){
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = btns[i]; btns[i] = btns[j]; btns[j] = tmp;
+    }
+    btns.forEach(function(b){ caps.appendChild(b); });
+  });
 })();
 </script>
 </body>
