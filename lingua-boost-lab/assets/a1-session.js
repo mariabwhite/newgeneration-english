@@ -2,16 +2,7 @@
   const PROGRESS_KEY = "linguaboost.lab.progress.v1";
   const SESSION_KEY = "linguaboost.lab.a1.session.v1";
   const TOTAL = 8;
-  const lessons = [
-    { id: "a1-01", href: "a1-01-present-simple-routines.html" },
-    { id: "a1-02", href: "a1-02-present-simple-questions-negatives.html" },
-    { id: "a1-03", href: "a1-03-present-simple-adverbs-frequency.html" },
-    { id: "a1-04", href: "a1-04-have-has-my-things.html" },
-    { id: "a1-05", href: "a1-05-my-your-his-her.html" },
-    { id: "a1-06", href: "a1-06-prepositions-of-place.html" },
-    { id: "a1-07", href: "a1-07-instructions-requests.html" },
-    { id: "a1-08", href: "a1-08-final-mission.html" }
-  ];
+  const lessons = []; // A1 monolith program archived 2026-12-07
 
   function readJson(key) {
     try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (error) { return {}; }
