@@ -27,6 +27,18 @@ CLIPS = [
         ),
     },
     {
+        "file": "new-06-line-a.mp3",
+        "voice": "en-US-MichelleNeural",
+        "rate": "-5%",
+        "text": "The water is dirty this week.",
+    },
+    {
+        "file": "new-06-line-b.mp3",
+        "voice": "en-US-MichelleNeural",
+        "rate": "-5%",
+        "text": "Why is nobody answering the phone?",
+    },
+    {
         "file": "s07-lecture.mp3",
         "voice": "en-US-GuyNeural",
         "rate": "-5%",
