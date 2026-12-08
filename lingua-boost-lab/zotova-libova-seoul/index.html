@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Yulia Libova · Seoul Congress · Pronunciation Trainer</title>
+<script src="/lingua-boost-lab/assets/premium-lesson-guard.js"></script>
+<style>
+  :root{
+    --bg:#0B1538;
+    --bg-2:#0E1A42;
+    --card:#132253;
+    --card-edge:#1E2E68;
+    --ink:#F0E6D2;
+    --mute:#A69A82;
+    --gold:#D8BE93;
+    --gold-bright:#F4D89C;
+    --gold-dark:#B8975F;
+    --cool:#E1E2E5;
+    --fast:#5CBF91;
+    --slow:#F4C87A;
+    --vslow:#E89060;
+    --flag:#F26B4E;
+    --flag-bg:#2A1818;
+    --note-bg:#1C2454;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Georgia','Times New Roman',serif;line-height:1.55}
+  body{background:
+    radial-gradient(ellipse 100% 60% at 50% -10%, #182363 0%, transparent 60%),
+    linear-gradient(180deg,#0B1538 0%,#070E26 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:clamp(22px,4vw,48px)}
+
+  .masthead{text-align:center;padding:30px 20px 40px;border-bottom:1px solid rgba(216,190,147,.2);margin-bottom:30px;position:relative}
+  .masthead::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:120px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;opacity:.9}
+  h1{font-family:'Playfair Display','Georgia',serif;font-size:clamp(28px,4.4vw,46px);margin:0 0 10px;letter-spacing:-.01em;font-weight:600;color:var(--ink)}
+  h1 .amp{color:var(--gold-bright);font-style:italic}
+  .sub{color:var(--mute);margin:0;font-size:15px;letter-spacing:.04em;font-style:italic}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:0 0 30px;font-size:11px;font-family:'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .legend .pill{display:inline-flex;align-items:center;gap:8px}
+  .legend .dot{width:12px;height:12px;border-radius:50%}
+  .legend .dot.fast{background:var(--fast)}
+  .legend .dot.slow{background:var(--slow)}
+  .legend .dot.vslow{background:var(--vslow)}
+
+  .flag{background:var(--flag-bg);border-left:4px solid var(--flag);padding:14px 20px;margin:0 0 20px;border-radius:0 8px 8px 0;font-size:14px;color:#F3D3C7;line-height:1.6}
+  .flag b{color:var(--flag)}
+  .note{background:var(--note-bg);border-left:4px solid var(--gold);padding:14px 20px;margin:0 0 34px;border-radius:0 8px 8px 0;font-size:13.5px;color:#D7C9A8;line-height:1.65}
+  .note b{color:var(--gold-bright)}
+
+  h2.section{font-family:'Playfair Display','Georgia',serif;font-size:21px;margin:42px 0 16px;color:var(--gold-bright);letter-spacing:-.005em;font-weight:500;display:flex;align-items:center;gap:14px}
+  h2.section::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h2.section::after{content:"";flex:1;height:1px;background:rgba(216,190,147,.2)}
+
+  .block{background:var(--card);border:1px solid var(--card-edge);border-radius:14px;padding:22px 26px;margin:0 0 18px;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .block.full{background:linear-gradient(180deg,#1A2A66 0%,#132253 100%);border:1px solid #2B3C80}
+
+  .slide-row{display:grid;grid-template-columns:minmax(260px, 46%) 1fr;gap:24px;align-items:start}
+  @media (max-width:760px){.slide-row{grid-template-columns:1fr;gap:16px}}
+
+  .thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(216,190,147,.3);box-shadow:0 4px 18px rgba(0,0,0,.4);background:#000;line-height:0}
+  .thumb img{width:100%;height:auto;display:block;transition:transform .3s ease}
+  .thumb:hover img{transform:scale(1.015)}
+
+  .side{display:flex;flex-direction:column;gap:12px}
+
+  .cap{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0;display:flex;align-items:center;gap:12px}
+  .cap .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-bright);font-weight:700;font-family:'Playfair Display',serif;font-size:13px;letter-spacing:0}
+  .title{font-family:'Playfair Display',serif;font-size:19px;font-weight:500;margin:0;color:var(--ink);letter-spacing:-.005em}
+  .phrase{font-size:16.5px;color:var(--ink);margin:0;line-height:1.7}
+  .block.full .phrase{font-size:16px;line-height:1.8}
+  .phrase b{color:var(--gold-bright);font-weight:600}
+
+  .speeds{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:0;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;color:#0B1538;transition:transform .06s ease, filter .15s ease, box-shadow .15s ease;font-family:'Space Mono',monospace}
+  .btn:hover{filter:brightness(1.1)}
+  .btn:active{transform:translateY(1px)}
+  .btn.fast{background:var(--fast)}
+  .btn.slow{background:var(--slow)}
+  .btn.vslow{background:var(--vslow)}
+  .btn.playing{box-shadow:0 0 0 3px rgba(255,255,255,.3) inset;animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+
+  /* Phrase-breakdown mini-blocks for slide 1 */
+  .phrase-list{display:grid;gap:10px;margin-top:14px}
+  .ph-mini{background:rgba(255,255,255,.04);border:1px solid rgba(216,190,147,.18);border-radius:10px;padding:14px 18px}
+  .ph-mini .cap{margin-bottom:6px;font-size:10px;letter-spacing:.15em}
+  .ph-mini .phrase{font-size:15.5px;margin-bottom:10px}
+
+  .tips{margin:28px 0 10px;background:rgba(216,190,147,.07);border:1px dashed rgba(216,190,147,.5);border-radius:12px;padding:22px 26px;font-size:14px;color:var(--ink);line-height:1.65}
+  .tips > b{color:var(--gold-bright);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:'Space Mono',monospace;display:block;margin-bottom:10px}
+  .tips ul{margin:10px 0 0 18px;padding:0;columns:2;column-gap:28px}
+  .tips li{margin:5px 0;break-inside:avoid}
+  .tips li b{color:var(--gold-bright)}
+  .tips li i{color:var(--gold);font-style:normal;font-weight:400;opacity:.9}
+
+  footer{color:var(--mute);font-size:11px;text-align:center;margin:44px 0 10px;font-family:'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+  footer::before{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto 14px;opacity:.5}
+
+  @media (max-width:640px){
+    .tips ul{columns:1}
+    .block{padding:18px 20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <p class="eyebrow">CLASSYS · Seoul Congress · December 2026</p>
+    <h1>Dr. Yulia Libova <span class="amp">·</span> Case Presentation</h1>
+    <p class="sub">English pronunciation trainer · 3 speeds · 13 slides · ~3 minutes</p>
+  </div>
+
+  <div class="legend">
+    <span class="pill"><span class="dot fast"></span>Fast — stage pace</span>
+    <span class="pill"><span class="dot slow"></span>Slow — comfortable practice</span>
+    <span class="pill"><span class="dot vslow"></span>Very slow — phrase drill</span>
+  </div>
+
+  <div class="flag">
+    <b>⚠ Deck fix before Seoul:</b> slide titles read <i>“Volformer”</i>, but the real device name is <b>Volnewmer</b> (Hironic brand). In speech always say <b>Volnewmer</b> — Korean colleagues will recognise it instantly, and <i>Volformer</i> may confuse them. Also <b>Chef doctor</b> (Slide 1) → <b>Chief doctor</b>, <b>Cheec waist</b> (Slide 5) → <b>Cheek area</b>, <b>Reapet</b> (Slide 5) → <b>Repeat</b>.
+  </div>
+
+  <div class="note">
+    <b>English edits applied to the opening narration:</b>
+    tight → <b>tighten</b> · fat pads → <b>stubborn fat deposits</b> · Specially → <b>Especially</b> · 65% → <b>sixty-five percent</b> (TTS reads it cleaner) · GLP-1 blockers → <b>GLP-1 receptor agonists</b> (medically correct — Ozempic / Wegovy / Mounjaro are agonists, not blockers) · makes excellent results → <b>delivers</b> excellent results.
+  </div>
+
+  <!-- ====================== SLIDE 1 ====================== -->
+  <h2 class="section">Slide 1 · Opening & Introduction</h2>
+
+  <div class="block full">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide01.png" target="_blank"><img src="slides/slide01.png" alt="Slide 1 — Dr. Libova introduction"></a>
+      <div class="side">
+        <p class="cap"><span class="num">1</span> Full opening · say it over the title slide</p>
+        <p class="title">Dr. Yulia Libova · Introduction + Volnewmer era</p>
+        <p class="phrase" data-say="Recently, patients in Russia have started paying attention not only to their face, but also to their body. In my practice, sixty-five percent of patients come for face treatments, and thirty-five percent for body treatments. In my arsenal for working with stubborn fat deposits, I have excellent devices — Clatuu, Ultraformer MPT, and Ulfit. They remove fat pockets beautifully, even in a single session. However, for complete patient satisfaction, after removing a fat pocket, patients want to tighten the skin in that area, and improve its quality and elasticity. This is especially true for patients over thirty-five, and those using GLP-1 receptor agonists. Previously, to solve this problem, I had to use microneedling RF — but many patients refused it, because of pain, long recovery, and sun-exposure restrictions. With the arrival of Volnewmer, a new era of body contouring has begun. It combines perfectly with any of these techniques, delivers excellent results, and does all of this without pain and without rehabilitation time.">
+          Recently, patients in Russia have started paying attention not only to their <b>face</b>, but also to their <b>body</b>. In my practice, <b>sixty-five percent</b> of patients come for face treatments, and <b>thirty-five percent</b> for body treatments. In my arsenal for working with stubborn fat deposits, I have excellent devices — <b>Clatuu</b>, <b>Ultraformer MPT</b>, and <b>Ulfit</b>. They remove fat pockets beautifully, even in a single session. However, for complete patient satisfaction, after removing a fat pocket, patients want to <b>tighten the skin</b> in that area, and improve its quality and elasticity. This is <b>especially</b> true for patients over thirty-five, and those using <b>GLP-1 receptor agonists</b>. Previously, to solve this problem, I had to use <b>microneedling RF</b> — but many patients refused it, because of pain, long recovery, and sun-exposure restrictions. With the arrival of <b>Volnewmer</b>, a new era of <b>body contouring</b> has begun. It combines perfectly with any of these techniques, delivers excellent results, and does all of this <b>without pain</b> and <b>without rehabilitation time</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+
+    <div class="phrase-list">
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1a</span> Opening</p>
+        <p class="phrase" data-say="Recently, patients in Russia have started paying attention not only to their face, but also to their body.">Recently, patients in Russia have started paying attention not only to their <b>face</b>, but also to their <b>body</b>.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1b</span> Statistics</p>
+        <p class="phrase" data-say="In my practice, sixty-five percent of patients come for face treatments, and thirty-five percent for body treatments.">In my practice, <b>sixty-five percent</b> of patients come for face treatments, and <b>thirty-five percent</b> for body treatments.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1c</span> Device arsenal</p>
+        <p class="phrase" data-say="In my arsenal for working with stubborn fat deposits, I have excellent devices — Clatuu, Ultraformer MPT, and Ulfit.">In my arsenal for working with stubborn fat deposits, I have excellent devices — <b>Clatuu</b>, <b>Ultraformer MPT</b>, and <b>Ulfit</b>.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1d</span> Single session</p>
+        <p class="phrase" data-say="They remove fat pockets beautifully, even in a single session.">They remove fat pockets beautifully, <b>even in a single session</b>.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1e</span> Problem after fat removal</p>
+        <p class="phrase" data-say="However, for complete patient satisfaction, after removing a fat pocket, patients want to tighten the skin in that area, and improve its quality and elasticity.">However, for complete patient satisfaction, after removing a fat pocket, patients want to <b>tighten the skin</b> in that area, and improve its <b>quality</b> and <b>elasticity</b>.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1f</span> GLP-1 patients</p>
+        <p class="phrase" data-say="This is especially true for patients over thirty-five, and those using GLP-1 receptor agonists.">This is <b>especially</b> true for patients over thirty-five, and those using <b>GLP-1 receptor agonists</b>.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1g</span> Previous solution</p>
+        <p class="phrase" data-say="Previously, to solve this problem, I had to use microneedling RF — but many patients refused it, because of pain, long recovery, and sun-exposure restrictions.">Previously, to solve this problem, I had to use <b>microneedling RF</b> — but many patients refused it, because of <b>pain</b>, <b>long recovery</b>, and <b>sun-exposure restrictions</b>.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1h</span> Enter Volnewmer</p>
+        <p class="phrase" data-say="With the arrival of Volnewmer, a new era of body contouring has begun.">With the arrival of <b>Volnewmer</b>, a new era of <b>body contouring</b> has begun.</p>
+        <div class="speeds"></div>
+      </div>
+      <div class="ph-mini">
+        <p class="cap"><span class="num">1i</span> Closing claim</p>
+        <p class="phrase" data-say="It combines perfectly with any of these techniques, delivers excellent results, and does all of this without pain and without rehabilitation time.">It <b>combines perfectly</b> with any of these techniques, <b>delivers excellent results</b>, and does all of this <b>without pain</b> and <b>without rehabilitation time</b>.</p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 2 ====================== -->
+  <h2 class="section">Slide 2 · Case 1 · Ultraformer MPT Monotherapy</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide02.png" target="_blank"><img src="slides/slide02.png" alt="Slide 2 — Case 1 before/after"></a>
+      <div class="side">
+        <p class="cap"><span class="num">2</span> Case intro · 24 y.o.</p>
+        <p class="title">Ultraformer MPT Monotherapy — Age 24 — 2 months, one session</p>
+        <p class="phrase" data-say="Our first case. A twenty-four-year-old patient. Her indications were double chin, loss of jawline definition, and sagging in the middle and lower face. The result you see is two months after one single Ultraformer MPT session — monotherapy.">
+          Our first case. A <b>twenty-four-year-old patient</b>. Her indications were <b>double chin</b>, loss of jawline definition, and <b>sagging</b> in the middle and lower face. The result you see is <b>two months after one single Ultraformer MPT session</b> — monotherapy.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 3 ====================== -->
+  <h2 class="section">Slide 3 · Treatment Protocol · Ultraformer MPT</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide03.png" target="_blank"><img src="slides/slide03.png" alt="Slide 3 — Protocol table"></a>
+      <div class="side">
+        <p class="cap"><span class="num">3</span> Protocol walk-through</p>
+        <p class="title">Treatment Protocol · Ultraformer MPT</p>
+        <p class="phrase" data-say="And this is the treatment protocol I used. Each row shows the area, the cartridge, the mode, the energy, and the number of shots — from the middle face, through nasolabial folds and cheeks, down to the lower face, the jowls, and the submental area.">
+          And this is the treatment protocol I used. Each row shows the <b>area</b>, the <b>cartridge</b>, the <b>mode</b>, the <b>energy</b>, and the <b>number of shots</b> — from the <b>middle face</b>, through <b>nasolabial folds</b> and cheeks, down to the <b>lower face</b>, the <b>jowls</b>, and the <b>submental area</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 4 ====================== -->
+  <h2 class="section">Slide 4 · Case 2 · Combined · Before & After</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide04.png" target="_blank"><img src="slides/slide04.png" alt="Slide 4 — Case 2"></a>
+      <div class="side">
+        <p class="cap"><span class="num">4</span> Case intro · 34 y.o.</p>
+        <p class="title">Volnewmer + Ultraformer · Age 34 · 3 months, one session</p>
+        <p class="phrase" data-say="Our second case. A thirty-four-year-old patient. Her indications were a sagging facial oval, nasolabial folds, loss of jawline definition, double chin, loss of skin elasticity, and under-eye skin thinning. Follow-up is three months after one combined session.">
+          Our second case. A <b>thirty-four-year-old patient</b>. Her indications: sagging facial oval, <b>nasolabial folds</b>, loss of jawline definition, double chin, <b>loss of skin elasticity</b>, and <b>under-eye skin thinning</b>. Follow-up — <b>three months after one combined session</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 5 ====================== -->
+  <h2 class="section">Slide 5 · Combined Protocol · Ultraformer + Volnewmer</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide05.png" target="_blank"><img src="slides/slide05.png" alt="Slide 5 — Combined protocol"></a>
+      <div class="side">
+        <p class="cap"><span class="num">5</span> Combined protocol</p>
+        <p class="title">Treatment Protocol · Ultraformer MPT + Volnewmer</p>
+        <p class="phrase" data-say="The combined protocol. On top — Ultraformer MPT settings for the middle face, nasolabial folds, lower face, jowls, and submental area. Below — Volnewmer settings, including the infraorbital area and malar bags, using the I-tip and the F-tip.">
+          The combined protocol. On top — <b>Ultraformer MPT</b> settings for the middle face, nasolabial folds, lower face, jowls, and submental area. Below — <b>Volnewmer</b> settings, including the <b>infraorbital area</b> and <b>malar bags</b>, using the <b>I-tip</b> and the <b>F-tip</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 6 ====================== -->
+  <h2 class="section">Slide 6 · Case 3 · Body Contouring (47 y.o.)</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide06.png" target="_blank"><img src="slides/slide06.png" alt="Slide 6 — body before/after"></a>
+      <div class="side">
+        <p class="cap"><span class="num">6</span> Case intro · body</p>
+        <p class="title">Body · Age 47 · 1.5 months, one session</p>
+        <p class="phrase" data-say="Now moving to the body. A forty-seven-year-old patient. Indications: fat reduction, body contouring, skin tightening, and skin quality improvement. Follow-up — one and a half months after one combined session.">
+          Now moving to the body. A <b>forty-seven-year-old patient</b>. Indications: <b>fat reduction</b>, <b>body contouring</b>, <b>skin tightening</b>, and skin quality improvement. Follow-up — <b>one and a half months after one combined session</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 7 ====================== -->
+  <h2 class="section">Slide 7 · Case 3 · Photos</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide07.png" target="_blank"><img src="slides/slide07.png" alt="Slide 7 — before & after photos"></a>
+      <div class="side">
+        <p class="cap"><span class="num">7</span> Pointing at photos</p>
+        <p class="title">Before & After</p>
+        <p class="phrase" data-say="The before and after. Same lighting, same angle, same distance. You can see both the volume reduction and the improvement in skin quality.">
+          The <b>before and after</b>. Same lighting, same angle, same distance. You can see both the <b>volume reduction</b> and the improvement in <b>skin quality</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 8 ====================== -->
+  <h2 class="section">Slide 8 · Protocol for Case 3</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide08.png" target="_blank"><img src="slides/slide08.png" alt="Slide 8 — protocol"></a>
+      <div class="side">
+        <p class="cap"><span class="num">8</span> Combined body protocol</p>
+        <p class="title">Treatment Protocol · Ultraformer + Volnewmer (body)</p>
+        <p class="phrase" data-say="The protocol. Ultraformer — nine-millimetre linear and six-millimetre linear cartridges. And Volnewmer — the sixteen-millimetre S-tip, in easy and repeat modes.">
+          The protocol. <b>Ultraformer</b> — <b>nine-millimetre</b> linear and <b>six-millimetre</b> linear cartridges. And <b>Volnewmer</b> — the <b>sixteen-millimetre S-tip</b>, in <b>easy</b> and <b>repeat</b> modes.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 9 ====================== -->
+  <h2 class="section">Slide 9 · Case 4 · Hand Rejuvenation (34 y.o.)</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide09.png" target="_blank"><img src="slides/slide09.png" alt="Slide 9 — hands"></a>
+      <div class="side">
+        <p class="cap"><span class="num">9</span> Case intro · hands</p>
+        <p class="title">Hands · Age 34 · Two procedures, two months apart</p>
+        <p class="phrase" data-say="A thirty-four-year-old patient. Hand rejuvenation. Fat reduction, hand contouring, skin tightening, and skin quality improvement. Two procedures, two months apart.">
+          A <b>thirty-four-year-old patient</b>. <b>Hand rejuvenation</b>. Fat reduction, hand contouring, <b>skin tightening</b>, and skin quality improvement. <b>Two procedures, two months apart</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 10 ====================== -->
+  <h2 class="section">Slide 10 · Protocol for Case 4</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide10.png" target="_blank"><img src="slides/slide10.png" alt="Slide 10 — hand protocol"></a>
+      <div class="side">
+        <p class="cap"><span class="num">10</span> Hand protocol</p>
+        <p class="title">Treatment Protocol · Ultraformer + Volnewmer (hands)</p>
+        <p class="phrase" data-say="Protocol for the hands. Ultraformer — six-millimetre linear in two modes, both in MP and in Normal. And Volnewmer — the S-tip in easy and repeat modes.">
+          Protocol for the hands. <b>Ultraformer</b> — <b>six-millimetre linear</b> in two modes, both in <b>MP</b> and in <b>Normal</b>. And <b>Volnewmer</b> — the <b>S-tip</b> in easy and repeat modes.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 11 ====================== -->
+  <h2 class="section">Slide 11 · Case 5 · Banana-roll Removal (44 y.o.)</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide11.png" target="_blank"><img src="slides/slide11.png" alt="Slide 11 — banana roll"></a>
+      <div class="side">
+        <p class="cap"><span class="num">11</span> Case intro · banana roll</p>
+        <p class="title">Body · Age 44 · 1.5 months, one session</p>
+        <p class="phrase" data-say="A forty-four-year-old patient. Fat reduction, body contouring, banana-roll removal, skin tightening, and skin quality improvement. Follow-up — one and a half months after one combined session.">
+          A <b>forty-four-year-old patient</b>. Fat reduction, body contouring, <b>banana-roll removal</b>, skin tightening, and skin quality improvement. Follow-up — <b>one and a half months after one combined session</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 12 ====================== -->
+  <h2 class="section">Slide 12 · Protocol for Case 5</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide12.png" target="_blank"><img src="slides/slide12.png" alt="Slide 12 — banana roll protocol"></a>
+      <div class="side">
+        <p class="cap"><span class="num">12</span> Banana-roll protocol</p>
+        <p class="title">Treatment Protocol · Ultraformer + Volnewmer (banana roll)</p>
+        <p class="phrase" data-say="The protocol. Ultraformer — six-millimetre linear, and the four-point-five-millimetre booster cartridge. And Volnewmer — the four-millimetre V-tip, in easy and repeat modes.">
+          The protocol. <b>Ultraformer</b> — <b>six-millimetre linear</b>, and the <b>four-point-five-millimetre booster</b> cartridge. And <b>Volnewmer</b> — the <b>four-millimetre V-tip</b>, in easy and repeat modes.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== SLIDE 13 ====================== -->
+  <h2 class="section">Slide 13 · Thank You</h2>
+  <div class="block">
+    <div class="slide-row">
+      <a class="thumb" href="slides/slide13.png" target="_blank"><img src="slides/slide13.png" alt="Slide 13 — thank you"></a>
+      <div class="side">
+        <p class="cap"><span class="num">13</span> Closing</p>
+        <p class="title">Thank You</p>
+        <p class="phrase" data-say="Thank you for your attention. I'll be happy to answer any questions.">
+          <b>Thank you</b> for your attention. I'll be happy to answer <b>any questions</b>.
+        </p>
+        <div class="speeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRONUNCIATION TIPS -->
+  <div class="tips">
+    <b>Pronunciation cheat-sheet</b>
+    <ul>
+      <li><b>Volnewmer</b> → <i>“VOLE-noo-mer”</i> — the <b>NEW</b> era</li>
+      <li><b>Ultraformer</b> → <i>“UL-truh-FOR-mer”</i></li>
+      <li><b>Clatuu</b> → <i>“CLAT-oo”</i></li>
+      <li><b>Ulfit</b> → <i>“UL-fit”</i></li>
+      <li><b>microneedling</b> → <i>“MY-croh-NEE-dling”</i></li>
+      <li><b>elasticity</b> → <i>“ee-las-TIS-i-tee”</i></li>
+      <li><b>GLP-1</b> → <i>“Gee-El-Pee ONE”</i></li>
+      <li><b>agonists</b> → <i>“A-guh-nists”</i></li>
+      <li><b>nasolabial</b> → <i>“NAY-zoh-LAY-bee-ul”</i></li>
+      <li><b>submental</b> → <i>“sub-MEN-tul”</i></li>
+      <li><b>cartridge</b> → <i>“CAR-trij”</i></li>
+      <li><b>infraorbital</b> → <i>“IN-fruh-OR-bi-tul”</i></li>
+      <li><b>malar bags</b> → <i>“MAY-lur bags”</i></li>
+      <li><b>jowls</b> → <i>“JOWLZ”</i></li>
+      <li><b>banana-roll</b> → <i>“buh-NA-nuh ROHL”</i></li>
+      <li><b>rehabilitation</b> → <i>“ree-huh-BIL-i-TAY-shun”</i></li>
+    </ul>
+  </div>
+
+  <footer>Yulia Zotova · Dr. Libova · Seoul 2026 · Prepared by Maria Burtseva · New Generation English</footer>
+</div>
+
+<script src="audio/_manifest.js"></script>
+<script>
+(function(){
+  const M = window.AUDIO_MANIFEST || {};
+  let currentAudio = null;
+  let currentBtn = null;
+
+  document.querySelectorAll('.phrase').forEach(phrase => {
+    const container = phrase.closest('.side, .ph-mini');
+    const slot = container ? container.querySelector('.speeds') : phrase.parentElement.querySelector('.speeds');
+    if(!slot) return;
+    const text = phrase.getAttribute('data-say');
+    if(!text) return;
+    const manifestRow = M[text];
+    if(!manifestRow){
+      slot.innerHTML = '<span style="color:#F26B4E;font-size:12px">⚠ no audio · run _gen_audio.py</span>';
+      return;
+    }
+    const speeds = [
+      {key:'fast',      label:'▶ Fast',       cls:'fast'},
+      {key:'slow',      label:'▶ Slow',       cls:'slow'},
+      {key:'very-slow', label:'▶ Very slow',  cls:'vslow'},
+    ];
+    speeds.forEach(sp => {
+      const f = manifestRow[sp.key];
+      if(!f) return;
+      const b = document.createElement('button');
+      b.className = 'btn ' + sp.cls;
+      b.textContent = sp.label;
+      b.addEventListener('click', () => play('audio/' + f, b));
+      slot.appendChild(b);
+    });
+  });
+
+  function play(src, btn){
+    if(currentAudio){
+      currentAudio.pause();
+      currentAudio = null;
+    }
+    if(currentBtn){ currentBtn.classList.remove('playing'); }
+    if(btn === currentBtn){ currentBtn = null; return; }
+    const a = new Audio(src);
+    a.play().catch(err => console.warn('audio play failed', err));
+    a.addEventListener('ended', () => {
+      btn.classList.remove('playing');
+      if(a === currentAudio){ currentAudio = null; currentBtn = null; }
+    });
+    btn.classList.add('playing');
+    currentAudio = a;
+    currentBtn = btn;
+  }
+})();
+</script>
+</body>
+</html>
