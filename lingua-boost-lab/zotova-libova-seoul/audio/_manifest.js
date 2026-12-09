@@ -1,4 +1,9 @@
 window.AUDIO_MANIFEST = {
+ "My name is Yulia Libova. I am a dermatologist and cosmetologist, specialist in aesthetic and anti-aging medicine. I am the chief doctor of the Laseven Clinic, Key Opinion Leader for BELLA-SYSTECH, trainer of the JVB Academy, author of scientific articles and publications, and international expert in advanced laser technologies.": {
+  "fast": "my-name-is-yulia-libova-i-am-a-e5ecdd-fast.mp3",
+  "slow": "my-name-is-yulia-libova-i-am-a-e5ecdd-slow.mp3",
+  "very-slow": "my-name-is-yulia-libova-i-am-a-e5ecdd-very-slow.mp3"
+ },
  "Recently, patients in Russia have started paying attention not only to their face, but also to their body. In my practice, sixty-five percent of patients come for face treatments, and thirty-five percent for body treatments. In my arsenal for working with stubborn fat deposits, I have excellent devices — Clatuu, Ultraformer MPT, and Ulfit. They remove fat pockets beautifully, even in a single session. However, for complete patient satisfaction, after removing a fat pocket, patients want to tighten the skin in that area, and improve its quality and elasticity. This is especially true for patients over thirty-five, and those using GLP-1 receptor agonists. Previously, to solve this problem, I had to use microneedling RF — but many patients refused it, because of pain, long recovery, and sun-exposure restrictions. With the arrival of Volnewmer, a new era of body contouring has begun. It combines perfectly with any of these techniques, delivers excellent results, and does all of this without pain and without rehabilitation time.": {
   "fast": "recently-patients-in-russia-ha-03000d-fast.mp3",
   "slow": "recently-patients-in-russia-ha-03000d-slow.mp3",
