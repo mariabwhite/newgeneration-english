@@ -1662,53 +1662,8 @@ document.querySelectorAll('.vocab-card').forEach(function(c){
 })();
 </script>
 
-<!-- TTS read-aloud (replaces missing mp3) -->
-<script>
-(function(){
-  if (!('speechSynthesis' in window)) {
-    document.querySelectorAll('.tts-btn').forEach(function(b){ b.disabled = true; b.title = 'TTS not supported'; });
-    return;
-  }
-  var voices = [];
-  function loadVoices(){
-    voices = window.speechSynthesis.getVoices().filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf('en') === 0; });
-    document.querySelectorAll('.tts-voice').forEach(function(sel){
-      if (sel.options.length) return;
-      voices.forEach(function(v, i){
-        var o = document.createElement('option'); o.value = i; o.textContent = v.name + ' · ' + v.lang;
-        sel.appendChild(o);
-      });
-    });
-  }
-  loadVoices();
-  if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
-  document.querySelectorAll('.tts-row').forEach(function(row){
-    var btn = row.querySelector('.tts-btn');
-    if (!btn) return; // .tts-row may host .mic-listen instead; handled in its own script
-    var sel = row.querySelector('.tts-voice');
-    var text = row.dataset.tts || '';
-    btn.addEventListener('click', function(){
-      if (btn.classList.contains('playing')) {
-        window.speechSynthesis.cancel();
-        btn.classList.remove('playing');
-        btn.innerHTML = btn.innerHTML.replace('■ Stop', '▶ Play');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      var vi = sel && sel.value !== '' ? parseInt(sel.value, 10) : -1;
-      if (voices[vi]) u.voice = voices[vi];
-      u.rate = 0.95; u.pitch = 1.0;
-      u.onend = function(){ btn.classList.remove('playing'); btn.innerHTML = btn.innerHTML.replace('■ Stop', '▶ Play'); };
-      btn.classList.add('playing');
-      btn.innerHTML = btn.innerHTML.replace('▶ Play', '■ Stop');
-      window.speechSynthesis.speak(u);
-    });
-  });
-})();
-</script>
+<!-- Legacy TTS block removed · replaced by edge-tts MP3 under .mic-listen handler -->
+
 
 <!-- Mic-drill (Web Speech Recognition) -->
 <script>
