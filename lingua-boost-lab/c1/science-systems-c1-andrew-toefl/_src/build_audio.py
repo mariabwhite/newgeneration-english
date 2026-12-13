@@ -87,6 +87,15 @@ SCRIPTS: dict[str, tuple[str, str]] = {
     's10b-rapid-03-consensus.mp3': (VOICE_F, "Give one specific example of when scientific consensus turned out to be wrong."),
     's10b-rapid-04-danger.mp3':  (VOICE_F, "Which is more dangerous in research — bad data or bad interpretation? Choose one and defend it."),
     's10b-rapid-05-funding.mp3': (VOICE_F, "If you had unlimited funding for one experiment, what would you run and what question would it answer?"),
+
+    # §s09b · Mic-drill models · 7 target sentences for Listen → shadow → record
+    's09b-model-01-peer-review.mp3':   (VOICE_F, "Peer review protects scientific integrity."),
+    's09b-model-02-neural-networks.mp3': (VOICE_F, "Neural networks now match radiologists in image analysis."),
+    's09b-model-03-breakthroughs.mp3': (VOICE_F, "Many scientific breakthroughs depend on patient, careful observation over decades."),
+    's09b-model-04-datasets.mp3': (VOICE_F, "Researchers analyse enormous datasets to identify patterns that classical statistics would miss."),
+    's09b-model-05-confirmation-bias.mp3': (VOICE_F, "Confirmation bias distorts even expert judgement when the evidence contradicts prior belief."),
+    's09b-model-06-ethics.mp3': (VOICE_F, "From a long-term perspective, ethical considerations must guide every new technology that reshapes daily life."),
+    's09b-model-07-encryption.mp3': (VOICE_F, "Until quantum-resistant encryption becomes the industry standard, sensitive institutional data will remain exposed to long-term risk."),
 }
 
 
