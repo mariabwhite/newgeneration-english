@@ -128,6 +128,10 @@ section.block{position:relative;background:var(--card);border:1px solid var(--li
 .pron-card{background:var(--card-2);border:1.5px solid var(--line-2);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
 .pron-card .word{font-family:var(--display);font-weight:700;color:var(--navy);font-size:1.15rem}
 .pron-card .ipa{font-family:var(--mono);color:var(--accent-2);font-size:.82rem;letter-spacing:.02em}
+.pron-card .ipa-lock{font-family:var(--mono);color:transparent;background:rgba(14,27,68,.1);border-radius:4px;letter-spacing:.35em;user-select:none;font-size:.82rem;display:inline-block;min-height:1em;transition:all .2s}
+.pron-card.checked .ipa-lock{color:var(--accent-2);background:transparent;letter-spacing:.02em;user-select:text}
+.pron-card.listen-only{background:var(--paper);opacity:.85}
+.pron-card.listen-only .pick-note{font:600 .72rem var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .pron-card .pick{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .pron-card button.syl{font:700 .8rem var(--mono);padding:4px 8px;border:2px solid var(--line-2);border-radius:6px;background:var(--card);color:var(--ink-2);cursor:pointer;transition:.12s}
 .pron-card button.syl:hover{border-color:var(--navy)}
@@ -342,7 +346,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
     <div class="mcq-row"><span class="n">3</span><span class="q">Which continent is near the Bermuda Triangle?</span><select data-a="North America"><option value="">— pick —</option><option>Africa</option><option>Australia</option><option>North America</option></select></div>
     <div class="mcq-row"><span class="n">4</span><span class="q">Which three places form the Bermuda Triangle?</span><select data-a="Florida, Bermuda and Puerto Rico"><option value="">— pick —</option><option>Florida, Cuba and Mexico</option><option>Florida, Bermuda and Puerto Rico</option><option>Bermuda, Hawaii and the Azores</option></select></div>
   </div>
-  <div class="type-row"><div class="type-cue">⑤ Open prediction: Do you know why the Bermuda Triangle is famous? What have you heard?</div><input type="text" class="type-in" data-a="." placeholder="one honest sentence" style="width:min(560px,82vw)"></div>
+  <div class="type-row"><div class="type-cue">⑤ Open prediction: Do you know why the Bermuda Triangle is famous? What have you heard?</div><input type="text" class="type-in" data-open="1" placeholder="one honest sentence" style="width:min(560px,82vw)"></div>
 
   <p class="intro" style="margin-top:12px"><strong>Have you guessed the topic of today's lesson?</strong> Today we're going to learn the mystery of the Bermuda Triangle. We will study some new vocabulary so that you can understand it better.</p>
 
@@ -353,7 +357,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 <section class="block" id="sec-02-discover" data-block="discover">
   <div class="ex-sticker-emoji s79 ex-sticker top-right">💡</div>
   <div class="section-head"><div class="n">2</div><div class="meta"><h2>💡 Discover &amp; Speak · 12 facts about Bermuda</h2><span class="tag">12 flip-cards · guess → flip → fact · warm-up for the whole lesson</span></div></div>
-  <p class="intro">Before we open the museum, meet the Triangle through <strong>twelve quick cards</strong>. For each one: <em>say your guess out loud, then flip</em>. Keep a tally — which fact was the most surprising?</p>
+  <p class="intro">Before we open the museum, meet the Triangle through <strong>twelve quick cards</strong>. For each one: <em>say your guess out loud, then flip</em>. In class do <strong>4–5 cards together</strong> — the rest are for review at home. Keep a tally: which fact surprised you the most?</p>
 
   <div class="disco-header">
     <span class="disco-progress" id="disco-progress" aria-live="polite">0 / 12</span>
@@ -372,19 +376,20 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 <section class="block" id="sec-03-vocab-1" data-block="vocab-1">
   <div class="ex-sticker-emoji s79 ex-sticker top-right">💎</div>
   <div class="section-head"><div class="n">3</div><div class="meta"><h2>💎 Vocabulary &amp; Pronunciation Lab · 8 target words</h2><span class="tag">stress · sounds · connected speech · weak forms · intonation · collocations · synonyms</span></div></div>
-  <p class="intro">Eight words will unlock the whole story. We will <strong>warm up our mouths</strong> on them first — five Tasya-canon pronunciation sub-drills — and only then collect the collocations and synonyms.</p>
+  <p class="intro">Eight words will unlock the whole story. We will <strong>warm up our mouths</strong> on them first — five short pronunciation sub-drills — and only then collect the collocations and synonyms.</p>
 
   <!-- 3A · Word cards with pronunciation -->
   <div class="sub-head"><span class="n">3A</span><h3>Word-stress · listen, repeat, mark the loud syllable</h3></div>
+  <p class="intro">For each word: <strong>1)</strong> click 🔊 and listen · <strong>2)</strong> tap the syllable you hear stressed · <strong>3)</strong> after <em>Check</em>, the transcription is revealed.</p>
   <div class="pron-grid">
-    <div class="pron-card" data-a="2"><span class="word">remote</span><span class="ipa">/rɪˈməʊt/</span><div class="pick"><button class="syl" data-v="1">re</button><button class="syl" data-v="2">MOTE</button></div><button class="say-btn" data-src="assets/audio/vocab-01-remote.mp3" data-say="remote">🔊 say</button></div>
-    <div class="pron-card" data-a="2"><span class="word">magnetic</span><span class="ipa">/mæɡˈnetɪk/</span><div class="pick"><button class="syl" data-v="1">mag</button><button class="syl" data-v="2">NE</button><button class="syl" data-v="3">tic</button></div><button class="say-btn" data-src="assets/audio/vocab-02-magnetic.mp3" data-say="magnetic">🔊 say</button></div>
-    <div class="pron-card" data-a="2"><span class="word">bizarre</span><span class="ipa">/bɪˈzɑː/</span><div class="pick"><button class="syl" data-v="1">bi</button><button class="syl" data-v="2">ZARRE</button></div><button class="say-btn" data-src="assets/audio/vocab-03-bizarre.mp3" data-say="bizarre">🔊 say</button></div>
-    <div class="pron-card" data-a="1"><span class="word">cause</span><span class="ipa">/kɔːz/</span><div class="pick"><button class="syl" data-v="1">CAUSE</button></div><button class="say-btn" data-src="assets/audio/vocab-04-cause.mp3" data-say="cause">🔊 say</button></div>
-    <div class="pron-card" data-a="1"><span class="word">vanish</span><span class="ipa">/ˈvænɪʃ/</span><div class="pick"><button class="syl" data-v="1">VA</button><button class="syl" data-v="2">nish</button></div><button class="say-btn" data-src="assets/audio/vocab-05-vanish.mp3" data-say="vanish">🔊 say</button></div>
-    <div class="pron-card" data-a="1"><span class="word">kidnap</span><span class="ipa">/ˈkɪdnæp/</span><div class="pick"><button class="syl" data-v="1">KID</button><button class="syl" data-v="2">nap</button></div><button class="say-btn" data-src="assets/audio/vocab-06-kidnap.mp3" data-say="kidnap">🔊 say</button></div>
-    <div class="pron-card" data-a="1"><span class="word">human</span><span class="ipa">/ˈhjuːmən/</span><div class="pick"><button class="syl" data-v="1">HU</button><button class="syl" data-v="2">man</button></div><button class="say-btn" data-src="assets/audio/vocab-07-human.mp3" data-say="human">🔊 say</button></div>
-    <div class="pron-card" data-a="1"><span class="word">crash</span><span class="ipa">/kræʃ/</span><div class="pick"><button class="syl" data-v="1">CRASH</button></div><button class="say-btn" data-src="assets/audio/vocab-08-crash.mp3" data-say="crash">🔊 say</button></div>
+    <div class="pron-card" data-a="2"><span class="word">remote</span><span class="ipa-lock">/rɪˈməʊt/</span><div class="pick"><button class="syl" data-v="1">re</button><button class="syl" data-v="2">mote</button></div><button class="say-btn" data-src="assets/audio/vocab-01-remote.mp3" data-say="remote">🔊 say</button></div>
+    <div class="pron-card" data-a="2"><span class="word">magnetic</span><span class="ipa-lock">/mæɡˈnetɪk/</span><div class="pick"><button class="syl" data-v="1">mag</button><button class="syl" data-v="2">ne</button><button class="syl" data-v="3">tic</button></div><button class="say-btn" data-src="assets/audio/vocab-02-magnetic.mp3" data-say="magnetic">🔊 say</button></div>
+    <div class="pron-card" data-a="2"><span class="word">bizarre</span><span class="ipa-lock">/bɪˈzɑː/</span><div class="pick"><button class="syl" data-v="1">bi</button><button class="syl" data-v="2">zarre</button></div><button class="say-btn" data-src="assets/audio/vocab-03-bizarre.mp3" data-say="bizarre">🔊 say</button></div>
+    <div class="pron-card listen-only"><span class="word">cause</span><span class="ipa-lock">/kɔːz/</span><span class="pick-note">one syllable · listen only</span><button class="say-btn" data-src="assets/audio/vocab-04-cause.mp3" data-say="cause">🔊 say</button></div>
+    <div class="pron-card" data-a="1"><span class="word">vanish</span><span class="ipa-lock">/ˈvænɪʃ/</span><div class="pick"><button class="syl" data-v="1">va</button><button class="syl" data-v="2">nish</button></div><button class="say-btn" data-src="assets/audio/vocab-05-vanish.mp3" data-say="vanish">🔊 say</button></div>
+    <div class="pron-card" data-a="1"><span class="word">kidnap</span><span class="ipa-lock">/ˈkɪdnæp/</span><div class="pick"><button class="syl" data-v="1">kid</button><button class="syl" data-v="2">nap</button></div><button class="say-btn" data-src="assets/audio/vocab-06-kidnap.mp3" data-say="kidnap">🔊 say</button></div>
+    <div class="pron-card" data-a="1"><span class="word">human</span><span class="ipa-lock">/ˈhjuːmən/</span><div class="pick"><button class="syl" data-v="1">hu</button><button class="syl" data-v="2">man</button></div><button class="say-btn" data-src="assets/audio/vocab-07-human.mp3" data-say="human">🔊 say</button></div>
+    <div class="pron-card listen-only"><span class="word">crash</span><span class="ipa-lock">/kræʃ/</span><span class="pick-note">one syllable · listen only</span><button class="say-btn" data-src="assets/audio/vocab-08-crash.mp3" data-say="crash">🔊 say</button></div>
   </div>
 
   <!-- 3B · Sounds · minimal pairs -->
@@ -392,7 +397,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <p class="intro">Two tricky sounds. Listen first. Then say each pair out loud twice.</p>
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/pron-sounds.mp3"></audio>
-    <div class="audio-cap">/ʃ/ and /æ/ · pair drill · ≈22 s</div>
+    <div class="audio-cap">/ʃ/ and /æ/ · pair drill · 0:31</div>
   </div>
   <div class="theory" style="margin-top:8px">
     <ul style="margin:0">
@@ -408,16 +413,16 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 
   <!-- 3C · Connected speech -->
   <div class="sub-head"><span class="n">3C</span><h3>Connected speech · linking the words</h3></div>
-  <p class="intro">In natural speech, the end of one word often links to the start of the next. Say each phrase as <strong>one piece</strong>, not three.</p>
+  <p class="intro">In natural speech, the end of one word often links to the start of the next — especially a <strong>consonant → vowel</strong> join. Say each phrase as <strong>one piece</strong>, not three.</p>
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/pron-cs.mp3"></audio>
-    <div class="audio-cap">3 linked phrases · ≈20 s</div>
+    <div class="audio-cap">3 linked phrases · 0:25</div>
   </div>
   <div class="theory" style="margin-top:8px">
     <ul style="margin:0">
-      <li><strong>vanish‿into‿thin‿air</strong> → say like one word: <em>vanishintothinair</em>.</li>
-      <li><strong>kidnap‿humans</strong> → <em>kidnaphumans</em>, the final <em>p</em> jumps onto <em>humans</em>.</li>
-      <li><strong>cause‿of‿problems</strong> → <em>cause‿uhv‿problems</em> (the <em>of</em> is weak).</li>
+      <li><strong>vanish‿into‿thin‿air</strong> — the <em>-sh</em> of <em>vanish</em> flows into <em>into</em>: <em>vanishintothinair</em>.</li>
+      <li><strong>come‿out‿of</strong> the sea — the <em>-m</em> of <em>come</em> glides into <em>out</em>: <em>cumoutov</em>.</li>
+      <li><strong>cause‿of‿problems</strong> — the <em>-z</em> of <em>cause</em> links into <em>of</em>: <em>cause‿uhv‿problems</em> (<em>of</em> is weak).</li>
     </ul>
   </div>
 
@@ -426,7 +431,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <p class="intro">In fast speech, small grammar words become short and quiet: <em>had, of, to, a, the</em>.</p>
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/pron-wf.mp3"></audio>
-    <div class="audio-cap">4 weak-form examples · ≈22 s</div>
+    <div class="audio-cap">3 weak-form examples · 0:24</div>
   </div>
   <div class="theory" style="margin-top:8px">
     <ul style="margin:0">
@@ -442,7 +447,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <p class="intro">Listen to the three contours. Say each sentence with the right movement.</p>
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/pron-int.mp3"></audio>
-    <div class="audio-cap">rise · fall · fall · ≈22 s</div>
+    <div class="audio-cap">rise · fall · fall · 0:29</div>
   </div>
   <div class="theory" style="margin-top:8px">
     <ul style="margin:0">
@@ -454,10 +459,10 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 
   <!-- 3F · Listen and fill collocations -->
   <div class="sub-head"><span class="n">3F</span><h3>Listen · fill in the eight collocations</h3></div>
-  <p class="intro">You will hear the eight phrases used in short sentences about Bermuda. One word per gap. Click the audio once, then type.</p>
+  <p class="intro">You will hear <strong>eight short collocations</strong> (not full sentences). <strong>Listen twice and complete the gaps.</strong> One word per gap.</p>
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/fill-gap.mp3"></audio>
-    <div class="audio-cap">eight collocations · ≈27 s · listen twice</div>
+    <div class="audio-cap">eight collocations · 0:27 · listen twice</div>
   </div>
   <div class="type-row"><div class="type-cue">① a ___ island</div><input type="text" class="type-in" data-a="remote"></div>
   <div class="type-row"><div class="type-cue">② ___ many problems</div><input type="text" class="type-in" data-a="cause|causes|caused"></div>
@@ -470,14 +475,15 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 
   <!-- 3G · Synonym match -->
   <div class="sub-head"><span class="n">3G</span><h3>Match the words with their synonyms</h3></div>
-  <p class="intro">Type the synonym from the box in each gap: <strong>mistake · strange · disappear · making objects attract · create · far away · fall</strong>.</p>
-  <div class="type-row"><div class="type-cue">① error →</div><input type="text" class="type-in" data-a="mistake|a mistake"></div>
-  <div class="type-row"><div class="type-cue">② remote →</div><input type="text" class="type-in" data-a="far away|far"></div>
-  <div class="type-row"><div class="type-cue">③ vanish →</div><input type="text" class="type-in" data-a="disappear"></div>
-  <div class="type-row"><div class="type-cue">④ bizarre →</div><input type="text" class="type-in" data-a="strange"></div>
-  <div class="type-row"><div class="type-cue">⑤ magnetic →</div><input type="text" class="type-in" data-a="making objects attract|attracts objects"></div>
-  <div class="type-row"><div class="type-cue">⑥ cause →</div><input type="text" class="type-in" data-a="create|make"></div>
-  <div class="type-row"><div class="type-cue">⑦ crash →</div><input type="text" class="type-in" data-a="fall"></div>
+  <p class="intro">Each word below has a short definition. Write the matching <strong>word from Block 2</strong> (the 8 target words). Synonyms are allowed when the definition fits.</p>
+  <div class="type-row"><div class="type-cue">① = a mistake, something done wrong →</div><input type="text" class="type-in" data-a="error|human error"></div>
+  <div class="type-row"><div class="type-cue">② = very far from other places, almost nothing around →</div><input type="text" class="type-in" data-a="remote"></div>
+  <div class="type-row"><div class="type-cue">③ = disappear suddenly →</div><input type="text" class="type-in" data-a="vanish"></div>
+  <div class="type-row"><div class="type-cue">④ = very strange, unusual →</div><input type="text" class="type-in" data-a="bizarre"></div>
+  <div class="type-row"><div class="type-cue">⑤ = able to attract metal objects, like a compass needle →</div><input type="text" class="type-in" data-a="magnetic"></div>
+  <div class="type-row"><div class="type-cue">⑥ = make something happen (usually bad) →</div><input type="text" class="type-in" data-a="cause"></div>
+  <div class="type-row"><div class="type-cue">⑦ = (of a plane / car) have a sudden hard accident →</div><input type="text" class="type-in" data-a="crash"></div>
+  <div class="type-row"><div class="type-cue">⑧ = take a person away by force →</div><input type="text" class="type-in" data-a="kidnap"></div>
 
   <div class="story-img" style="max-width:520px">
     <img src="assets/img/02-pink-beach.png" alt="Pink sand beach of Bermuda with turquoise water and warm golden sunlight" onerror="this.closest('.story-img, .hero-card').classList.add('no-pic')">
@@ -494,16 +500,16 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <p class="intro">The teens are visiting <strong>the Museum of the Bermuda Triangle</strong>. The Governor is playing a <em>"True or False"</em> game with them. Help the teens: complete the facts, then decide which fact is true and which is false.</p>
 
   <!-- 3A · Fill in the gaps -->
-  <div class="sub-head"><span class="n">3A</span><h3>Fill in the gaps · 8 words from Block 2</h3></div>
-  <p class="intro">Word box: <strong>remote · magnetic · bizarre · crashes · error · kidnapped · caused · vanished</strong>. Use each word once. Capital letters when needed.</p>
+  <div class="sub-head"><span class="n">3A</span><h3>Fill in the gaps · 8 words from Block 3</h3></div>
+  <p class="intro">Word box: <strong>remote · magnetic · bizarre · crashes · error · kidnapped · caused · vanished</strong>. Use each word once. Capital letters when needed. (The Governor will later help you sort <em>true</em> from <em>legend</em>.)</p>
 
-  <p style="margin-top:8px"><strong>Fact 1.</strong> Bermuda is quite a <input type="text" class="type-in" data-a="remote" placeholder="word" style="width:130px"> island. The closest land to it is around 1 000 km away from Bermuda.</p>
+  <p style="margin-top:8px"><strong>Fact 1.</strong> Bermuda is quite a <input type="text" class="type-in" data-a="remote" placeholder="word" style="width:130px"> island. The closest piece of land is around 1 000 km away from Bermuda.</p>
 
   <p><strong>Fact 2.</strong> People <input type="text" class="type-in" data-a="vanished" placeholder="word" style="width:130px"> into thin air in the Bermuda Triangle. But they returned later and said that aliens had <input type="text" class="type-in" data-a="kidnapped" placeholder="word" style="width:150px"> them! This proves that there is no human <input type="text" class="type-in" data-a="error" placeholder="word" style="width:130px"> behind the mystery of the Triangle!</p>
 
-  <p><strong>Fact 3.</strong> So far, there have been 100 <input type="text" class="type-in" data-a="bizarre" placeholder="word" style="width:140px"> disappearances in the Bermuda Triangle. 20 plane <input type="text" class="type-in" data-a="crashes" placeholder="word" style="width:130px"> have happened in the Bermuda Triangle.</p>
+  <p><strong>Fact 3.</strong> So far, people often talk about around 100 <input type="text" class="type-in" data-a="bizarre" placeholder="word" style="width:140px"> disappearances in the Bermuda Triangle, and about 20 plane <input type="text" class="type-in" data-a="crashes" placeholder="word" style="width:130px">.</p>
 
-  <p><strong>Fact 4.</strong> The Bermuda Triangle is known for its unusual <input type="text" class="type-in" data-a="magnetic" placeholder="word" style="width:140px"> field. Even Christopher Columbus wrote about it in his log book. When he was sailing in the Bermuda Triangle, his compass stopped working. The magnetic field also <input type="text" class="type-in" data-a="caused" placeholder="word" style="width:130px"> problems for ships and planes in other centuries.</p>
+  <p><strong>Fact 4.</strong> The Bermuda Triangle is often described as a place with an unusual <input type="text" class="type-in" data-a="magnetic" placeholder="word" style="width:140px"> field. There is even an old story that Christopher Columbus wrote in his log book about a strange compass when he was sailing in the area. Stories say this field has also <input type="text" class="type-in" data-a="caused" placeholder="word" style="width:130px"> problems for ships and planes in later centuries.</p>
 
   <!-- 3B · True / False guessing -->
   <div class="sub-head"><span class="n">3B</span><h3>Guess if the facts are True or False</h3></div>
@@ -511,17 +517,17 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <div class="tf-list">
     <div class="tf-row" data-a="T"><span class="n">1</span><span class="st">Fact 1 · Bermuda is a remote island (≈ 1 000 km from land).</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
     <div class="tf-row" data-a="F"><span class="n">2</span><span class="st">Fact 2 · People returned from the Triangle and said aliens had kidnapped them.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
-    <div class="tf-row" data-a="F"><span class="n">3</span><span class="st">Fact 3 · There were exactly 100 disappearances and 20 plane crashes.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
-    <div class="tf-row" data-a="T"><span class="n">4</span><span class="st">Fact 4 · The Triangle is known for an unusual magnetic field; Columbus wrote about it.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
+    <div class="tf-row" data-a="F"><span class="n">3</span><span class="st">Fact 3 · There were exactly 100 disappearances and exactly 20 plane crashes.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
+    <div class="tf-row" data-a="F"><span class="n">4</span><span class="st">Fact 4 · The Columbus log entry about a strange compass in the Triangle is historically proven.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
   </div>
 
   <div data-answers style="margin-top:10px">
     <button class="reveal">Show the Governor's answers</button>
     <div class="answer">
-      <p><strong>1.</strong> Yes, that's true — Bermuda is one of the most remote island groups in the Atlantic.<br>
-      <strong>2.</strong> No, that's false — no such stories have really happened.<br>
-      <strong>3.</strong> That's not quite true — no one knows exactly how many disappearances happened. By now, the stories of about 50 ships and 20 planes gone missing in the Triangle are known.<br>
-      <strong>4.</strong> Yes, it's a true fact — the magnetic field there is famous for confusing compasses.</p>
+      <p><strong>1.</strong> True — Bermuda is one of the most remote island groups in the Atlantic. The nearest coast (North Carolina) is about 1 030 km away.<br>
+      <strong>2.</strong> False — no one really came back and told such a story. It is a popular myth, not a confirmed case.<br>
+      <strong>3.</strong> False — no one has an exact count. Some books repeat round numbers like 50 ships or 20 planes, but these are rough stories, not official records.<br>
+      <strong>4.</strong> False — the Triangle <em>is</em> one of the places where a compass can behave strangely, but the Columbus log entry is a legend; historians are not sure he described this exact area.</p>
     </div>
   </div>
 
@@ -546,11 +552,12 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   </div>
 
   <!-- 4B · Match examples -->
-  <div class="sub-head"><span class="n">4A</span><h3>Match the example with the tense (3)</h3></div>
+  <div class="sub-head"><span class="n">4A</span><h3>Match the <strong>bold verb</strong> with its tense (3)</h3></div>
+  <p class="intro">Each sentence has one verb in <strong>bold</strong>. Classify only that bold verb.</p>
   <div class="mcq-list">
-    <div class="mcq-row"><span class="n">1</span><span class="q">People vanished into thin air in the Bermuda Triangle.</span><select data-a="Past Simple"><option value="">— pick —</option><option>Past Simple</option><option>Past Continuous</option><option>Past Perfect</option></select></div>
-    <div class="mcq-row"><span class="n">2</span><span class="q">When Columbus was sailing in the Triangle, his compass stopped working.</span><select data-a="Past Continuous"><option value="">— pick —</option><option>Past Simple</option><option>Past Continuous</option><option>Past Perfect</option></select></div>
-    <div class="mcq-row"><span class="n">3</span><span class="q">The people returned later and said that aliens had kidnapped them.</span><select data-a="Past Perfect"><option value="">— pick —</option><option>Past Simple</option><option>Past Continuous</option><option>Past Perfect</option></select></div>
+    <div class="mcq-row"><span class="n">1</span><span class="q">People <strong>vanished</strong> into thin air in the Bermuda Triangle.</span><select data-a="Past Simple"><option value="">— pick —</option><option>Past Simple</option><option>Past Continuous</option><option>Past Perfect</option></select></div>
+    <div class="mcq-row"><span class="n">2</span><span class="q">When Columbus <strong>was sailing</strong> in the Triangle, his compass stopped working.</span><select data-a="Past Continuous"><option value="">— pick —</option><option>Past Simple</option><option>Past Continuous</option><option>Past Perfect</option></select></div>
+    <div class="mcq-row"><span class="n">3</span><span class="q">The people returned later and said that aliens <strong>had kidnapped</strong> them.</span><select data-a="Past Perfect"><option value="">— pick —</option><option>Past Simple</option><option>Past Continuous</option><option>Past Perfect</option></select></div>
   </div>
 
   <p class="intro" style="margin-top:14px">Good job! You remember the tenses very well. Now let's find out about one bizarre disappearance in the Bermuda Triangle.</p>
@@ -568,12 +575,12 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
       <select data-a="were flying" style="font:600 .95rem var(--body);padding:4px 8px;border:2px solid var(--line-2);border-radius:6px;background:#FFF">
         <option value="">— pick —</option><option>flew</option><option>were flying</option><option>had flown</option>
       </select>
-      over the Bermuda Triangle, the instruments on the planes stopped working. The pilots were lost because they couldn't know their direction without the compasses. They
+      over the Bermuda Triangle, the pilots
       <select data-a="sent" style="font:600 .95rem var(--body);padding:4px 8px;border:2px solid var(--line-2);border-radius:6px;background:#FFF">
         <option value="">— pick —</option><option>sent</option><option>were sending</option><option>had sent</option>
       </select>
-      radio messages about their problems to the air station before the communication with the planes ended completely.</p>
-    <p>Planes were sent to search for Flight 19. They
+      radio messages to the air station saying that their compasses had stopped working. The pilots became lost and could no longer know their direction. After some time, the radio communication with the planes ended completely.</p>
+    <p>Rescue planes were sent to search for Flight 19. They
       <select data-a="flew" style="font:600 .95rem var(--body);padding:4px 8px;border:2px solid var(--line-2);border-radius:6px;background:#FFF">
         <option value="">— pick —</option><option>flew</option><option>were flying</option><option>had flown</option>
       </select>
@@ -581,17 +588,17 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
       <select data-a="had vanished" style="font:600 .95rem var(--body);padding:4px 8px;border:2px solid var(--line-2);border-radius:6px;background:#FFF">
         <option value="">— pick —</option><option>vanished</option><option>was vanishing</option><option>had vanished</option>
       </select>
-      into thin air. Then one of the search planes disappeared while they
+      into thin air. Then one of the search planes also disappeared while they
       <select data-a="were looking" style="font:600 .95rem var(--body);padding:4px 8px;border:2px solid var(--line-2);border-radius:6px;background:#FFF">
         <option value="">— pick —</option><option>looked</option><option>were looking</option><option>had looked</option>
       </select>
       for Flight 19.</p>
-    <p>The search plane, or the five planes, <mark>were never discovered</mark>.</p>
+    <p>The search plane, and the original five planes, <mark>were never found</mark>. The <em>cause</em> of the disappearance is still unknown — the pilots reported compass problems, but experts don't know for sure whether that was the real reason.</p>
   </div>
 
   <!-- 4D · Speaking transfer after grammar -->
   <div class="sub-head"><span class="n">4C</span><h3>🎤 Speak · tell one sentence in each tense</h3></div>
-  <p class="intro">Use the words from Block 2. Target: one sentence per tense, clearly marked.</p>
+  <p class="intro">Use the words from Block 3. Target: one sentence per tense, clearly marked.</p>
   <div class="speak-grid">
     <div class="speak-card"><span class="st-n">① Past Simple</span><div class="st-task">Say one finished fact from Flight 19.</div><div class="st-starter">"Five US Navy planes ___ from Florida in 1945."</div><span class="st-target">target: Past Simple · took off / vanished / were</span><button class="reveal reveal-model">Reveal model</button><div class="model">Five US Navy planes took off from Florida in 1945, and they vanished into thin air.</div></div>
     <div class="speak-card"><span class="st-n">② Past Continuous</span><div class="st-task">Say one action in progress during the flight.</div><div class="st-starter">"When the compasses stopped working, the pilots ___ ."</div><span class="st-target">target: Past Continuous · were flying / were sending</span><button class="reveal reveal-model">Reveal model</button><div class="model">When the compasses stopped working, the pilots were flying over the Bermuda Triangle.</div></div>
@@ -604,19 +611,19 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 <!-- ============ BLOCK 5 · GRAMMAR 2 · DISAPPEARING SHIPS ============ -->
 <section class="block" id="sec-06-grammar-2" data-block="grammar-2">
   <div class="ex-sticker-emoji s79 ex-sticker top-right">⛴</div>
-  <div class="section-head"><div class="n">6</div><div class="meta"><h2>⛴ Grammar practice · Six disappearances</h2><span class="tag">6 micro-stories · 12 verbs · narrative tenses</span></div></div>
-  <p class="intro">The Governor has more mysterious disappearances to share. Read each text and complete the gaps with the correct form of the verb in brackets.</p>
+  <div class="section-head"><div class="n">6</div><div class="meta"><h2>⛴ Grammar practice · Six Bermuda disappearances</h2><span class="tag">6 micro-stories · 16 gaps · narrative tenses · 4 ships + 1 plane + 1 tanker</span></div></div>
+  <p class="intro">The Governor has more mysterious disappearances to share — four ships, one passenger plane and one tanker. Read each text and complete the gaps with the correct form of the verb in brackets.</p>
 
   <div class="story">
-    <h3 style="margin-top:0">🚢 Disappearing Ships</h3>
+    <h3 style="margin-top:0">🚢✈️ Six Bermuda disappearances</h3>
 
     <p><strong>The Deering.</strong> The sailing ship was found in North Carolina. It wasn't damaged, but there were no people on the ship. They
       <input type="text" class="type-in" data-a="had passed|had passed through" placeholder="pass" style="width:180px">
       through the Bermuda Triangle. Perhaps they had disappeared there.</p>
 
     <p><strong>The Cyclops.</strong> This US Navy ship
-      <input type="text" class="type-in" data-a="vanished|had vanished" placeholder="vanish" style="width:180px">
-      into thin air when it
+      <input type="text" class="type-in" data-a="vanished" placeholder="vanish" style="width:180px">
+      into thin air while it
       <input type="text" class="type-in" data-a="was sailing" placeholder="sail" style="width:180px">
       from Barbados to Virginia. There were 309 people on board. They all went missing, as well as the ship.</p>
 
@@ -684,7 +691,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <div class="sub-head"><span class="n">6A</span><h3>Listen first · narrator reads the four theories</h3></div>
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/theories-reading.mp3"></audio>
-    <div class="audio-cap">four short theories · ≈2:10 · listen for gist before matching headings</div>
+    <div class="audio-cap">four short theories · 2:01 · listen for gist before matching headings</div>
   </div>
 
   <!-- 6B · Match headings · 4 -->
@@ -725,8 +732,8 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <div class="type-row"><div class="type-cue">③ What did Lawrence Kusche do to explain the mystery?</div><input type="text" class="type-in" data-a="he studied all the cases|he analysed all the cases|he studied the bizarre disappearances" placeholder="one idea" style="width:min(520px,80vw)"></div>
   <div class="type-row"><div class="type-cue">④ Where did Charles Berlitz describe his own theory?</div><input type="text" class="type-in" data-a="in his book|in a book|in his book about the bermuda triangle|in his 1974 book" placeholder="one place" style="width:min(520px,80vw)"></div>
   <div class="type-row"><div class="type-cue">⑤ How are aliens connected to the Bermuda Triangle?</div><input type="text" class="type-in" data-a="people believe they kidnap humans|aliens kidnap humans for experiments|they come to kidnap humans" placeholder="one idea" style="width:min(540px,82vw)"></div>
-  <div class="type-row"><div class="type-cue">⑥ Which of these theories do you believe in? Why?</div><input type="text" class="type-in" data-a="." placeholder="your opinion" style="width:min(540px,82vw)"></div>
-  <div class="type-row"><div class="type-cue">⑦ Can we solve the mystery of the Bermuda Triangle? Why (not)?</div><input type="text" class="type-in" data-a="." placeholder="your opinion" style="width:min(540px,82vw)"></div>
+  <div class="type-row"><div class="type-cue">⑥ Which of these theories do you believe in? Why?</div><input type="text" class="type-in" data-open="1" placeholder="your opinion" style="width:min(540px,82vw)"></div>
+  <div class="type-row"><div class="type-cue">⑦ Can we solve the mystery of the Bermuda Triangle? Why (not)?</div><input type="text" class="type-in" data-open="1" placeholder="your opinion" style="width:min(540px,82vw)"></div>
 
   <div data-answers style="margin-top:10px">
     <button class="reveal">Show the key answers</button>
@@ -751,17 +758,18 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 <!-- ============ BLOCK 7 · LISTENING · PODCAST ============ -->
 <section class="block" id="sec-08-listening" data-block="listening">
   <div class="ex-sticker-emoji s79 ex-sticker top-right">🎧</div>
-  <div class="section-head"><div class="n">8</div><div class="meta"><h2>🎧 Listening · The Bermuda podcast</h2><span class="tag">2:17 · tick the correct statements · Bermuda is safe for tourists</span></div></div>
-  <p class="intro">The teenagers can't solve the mystery of the Bermuda Triangle. Still, they have found one podcast that proves that Bermuda isn't dangerous for tourists.</p>
+  <div class="section-head"><div class="n">8</div><div class="meta"><h2>🎧 Listening · The Bermuda podcast</h2><span class="tag">1:48 · True or false according to the speaker · Bermuda is safe for tourists</span></div></div>
+  <p class="intro">The teenagers can't solve the mystery of the Bermuda Triangle. Still, they have found one podcast that argues Bermuda isn't dangerous for tourists.</p>
 
-  <p><strong>Before you listen:</strong> which of the seven statements below do you think are true about the Bermuda Triangle? Mark your guesses, then listen to check.</p>
+  <p><strong>Before you listen:</strong> look at the seven statements below. Which ones do you <em>guess</em> the speaker will agree with? Mark your prediction, then listen to check.</p>
 
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/podcast-bermuda.mp3"></audio>
-    <div class="audio-cap">podcast "Bermuda Explained" · ≈2:17 · listen twice</div>
+    <div class="audio-cap">podcast "Bermuda Explained" · 1:48 · listen twice</div>
   </div>
 
-  <div class="sub-head"><span class="n">7A</span><h3>Tick the statements that are correct · T = heard / F = not said</h3></div>
+  <div class="sub-head"><span class="n">8A</span><h3>True or false <em>according to the speaker</em></h3></div>
+  <p class="intro">Choose <strong>T</strong> if the speaker says this is true, or <strong>F</strong> if the speaker denies it (or says the opposite).</p>
   <div class="tf-list">
     <div class="tf-row" data-a="T"><span class="n">1</span><span class="st">Many ships sail through the Bermuda Triangle.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
     <div class="tf-row" data-a="F"><span class="n">2</span><span class="st">There are more bizarre disappearances in the Bermuda Triangle than anywhere else.</span><span class="tf-sel"><button class="tf" data-v="T">T</button><button class="tf" data-v="F">F</button></span></div>
@@ -795,24 +803,24 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
     <p>We flew home on Monday. We didn't disappear into thin air — and we would come back any time.</p>
   </div>
 
-  <!-- 8A · 7 Qs -->
-  <div class="sub-head"><span class="n">8A</span><h3>Watch the diary · answer the questions (7)</h3></div>
-  <div class="type-row"><div class="type-cue">① Which transport did the travellers use around Bermuda?</div><input type="text" class="type-in" data-a="a scooter|scooter|they used a scooter" placeholder="one word" style="width:min(300px,70vw)"></div>
-  <div class="type-row"><div class="type-cue">② Did the man like jetskiing?</div><input type="text" class="type-in" data-a="yes|yes he did|yes, he did|he enjoyed it a lot|yes, a lot" placeholder="Yes / No + why" style="width:min(380px,75vw)"></div>
-  <div class="type-row"><div class="type-cue">③ What was the woman doing in addition to jetskiing?</div><input type="text" class="type-in" data-a="feeding the fish|she was feeding the fish|she fed the fish" placeholder="…ing" style="width:min(380px,75vw)"></div>
-  <div class="type-row"><div class="type-cue">④ Which places did the couple visit in Hamilton?</div><input type="text" class="type-in" data-a="the harbour and the church|harbour with tall boats and a church|the harbour with tall boats and the church" placeholder="2 places" style="width:min(480px,80vw)"></div>
-  <div class="type-row"><div class="type-cue">⑤ Which two facts about the beaches do they mention?</div><input type="text" class="type-in" data-a="many public beaches and some with pink sand|public beaches and pink sand|public and pink sand" placeholder="2 facts" style="width:min(480px,80vw)"></div>
-  <div class="type-row"><div class="type-cue">⑥ Would you like to try jetskiing? Why (not)?</div><input type="text" class="type-in" data-a="." placeholder="your opinion" style="width:min(520px,82vw)"></div>
-  <div class="type-row"><div class="type-cue">⑦ Would you like to spend time on a pink beach? What would you do there?</div><input type="text" class="type-in" data-a="." placeholder="your plan" style="width:min(520px,82vw)"></div>
+  <!-- 9A · 7 Qs -->
+  <div class="sub-head"><span class="n">9A</span><h3>Read the diary · answer the questions (7)</h3></div>
+  <div class="type-row"><div class="type-cue">① Which transport did the travellers use around Bermuda?</div><input type="text" class="type-in" data-a="a scooter|scooter|they used a scooter|they travelled by scooter|travelled by scooter|by scooter|a scooter|they rented a scooter" placeholder="transport" style="width:min(380px,75vw)"></div>
+  <div class="type-row"><div class="type-cue">② Did the man like jetskiing?</div><input type="text" class="type-in" data-a="yes|yes he did|yes, he did|he enjoyed it a lot|yes, a lot|he loved it|yes he loved it" placeholder="Yes / No + why" style="width:min(380px,75vw)"></div>
+  <div class="type-row"><div class="type-cue">③ What was she doing while her husband was jet-skiing?</div><input type="text" class="type-in" data-a="feeding the fish|she was feeding the fish|she fed the fish|she was feeding fish|feeding fish" placeholder="she was …-ing" style="width:min(400px,78vw)"></div>
+  <div class="type-row"><div class="type-cue">④ Which places did the couple visit in Hamilton?</div><input type="text" class="type-in" data-a="the harbour and the church|harbour with tall boats and a church|the harbour with tall boats and the church|the harbour and the old church|harbour and church|harbour and the old church" placeholder="2 places" style="width:min(480px,80vw)"></div>
+  <div class="type-row"><div class="type-cue">⑤ Name any two facts about the beaches they mention.</div><input type="text" class="type-in" data-a="many public beaches and some with pink sand|public beaches and pink sand|public and pink sand|many public beaches and pink sand|many public and pink sand|most are free and pink sand|free public beaches and pink sand" placeholder="any two" style="width:min(520px,82vw)"></div>
+  <div class="type-row"><div class="type-cue">⑥ Would you like to try jetskiing? Why (not)?</div><input type="text" class="type-in" data-open="1" placeholder="your opinion" style="width:min(520px,82vw)"></div>
+  <div class="type-row"><div class="type-cue">⑦ Would you like to spend time on a pink beach? What would you do there?</div><input type="text" class="type-in" data-open="1" placeholder="your plan" style="width:min(520px,82vw)"></div>
 
   <div data-answers style="margin-top:10px">
     <button class="reveal">Show the key answers</button>
     <div class="answer">
-      <p><strong>1.</strong> They used a scooter to travel around Bermuda.<br>
-      <strong>2.</strong> Yes, he enjoyed jetskiing a lot.<br>
-      <strong>3.</strong> She was feeding the fish.<br>
-      <strong>4.</strong> The harbour with tall boats, and the old church.<br>
-      <strong>5.</strong> There are many public beaches, and some beaches have pink sand.</p>
+      <p><strong>1.</strong> They used / rented a scooter (any wording accepted — "a scooter", "they travelled by scooter").<br>
+      <strong>2.</strong> Yes — he enjoyed jet-skiing a lot and said he had never had so much fun.<br>
+      <strong>3.</strong> She was feeding the fish near the shore while her husband was jet-skiing.<br>
+      <strong>4.</strong> The harbour with tall boats, and the old church up the hill.<br>
+      <strong>5.</strong> Any two from the diary — e.g. (a) many public beaches / most are free; (b) some have pink sand; (c) the capital is quiet and friendly.</p>
     </div>
   </div>
 
@@ -825,22 +833,22 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   <div class="section-head"><div class="n">10</div><div class="meta"><h2>🎤 Speaking · "Welcome to Bermuda!" monologue</h2><span class="tag">tourist ad · reuse the whole lesson's vocabulary</span></div></div>
   <p class="intro">You have to remember the facts you've learnt about the Bermuda Triangle to complete the task. Try to use the vocabulary of the lesson.</p>
 
-  <!-- 9A · Instruction -->
-  <div class="sub-head"><span class="n">9A</span><h3>Prepare your monologue</h3></div>
+  <!-- 10A · Instruction -->
+  <div class="sub-head"><span class="n">10A</span><h3>Prepare your monologue · three anchors</h3></div>
   <div class="theory">
     <h4>Instruction</h4>
     <ul>
-      <li>Look at the pictures of Bermuda from the lesson.</li>
-      <li>Think of the text.</li>
-      <li>In your speech, talk about <strong>Bermuda Island</strong>, <strong>the Bermuda Triangle and its mysteries</strong>, and <strong>why tourists shouldn't be afraid of the Triangle</strong>.</li>
+      <li><strong>Anchor 1 · What to see.</strong> Name 2–3 specific things a tourist can see or do on Bermuda (pink beaches · jet-skiing · the quiet capital Hamilton · scooter rides).</li>
+      <li><strong>Anchor 2 · Which myth.</strong> Name <em>one</em> Bermuda-Triangle story in two sentences (planes and ships vanishing · the magnetic field · the Flight 19 story).</li>
+      <li><strong>Anchor 3 · Why come anyway.</strong> Give <em>one</em> reason the Triangle is not a real danger for tourists today (modern navigation · the data · the beautiful nature).</li>
       <li><strong>Start</strong> with: <em>"Welcome to Bermuda!"</em></li>
-      <li><strong>Finish</strong> with: <em>"Don't be afraid and visit Bermuda!"</em></li>
-      <li>Aim for 80–110 words. Try to use at least six target words from the wordlist.</li>
+      <li><strong>Finish</strong> with: <em>"Come and see Bermuda for yourself!"</em></li>
+      <li>Aim for 80–110 words. Try to use at least six target words from the wordlist below.</li>
     </ul>
   </div>
 
   <!-- 9B · Wordlist + collocations -->
-  <div class="sub-head"><span class="n">9B</span><h3>Wordlist &amp; collocations · your toolbox</h3></div>
+  <div class="sub-head"><span class="n">10B</span><h3>Wordlist &amp; collocations · your toolbox</h3></div>
   <div class="vcap-grid">
     <div class="vcap-item open"><button class="say-btn" data-src="assets/audio/vocab-01-remote.mp3" data-say="remote">🔊</button><span><span class="en">remote</span><span class="ipa">/rɪˈməʊt/</span><span class="ex">Bermuda is a <em>remote</em> tropical island.</span></span></div>
     <div class="vcap-item open"><button class="say-btn" data-src="assets/audio/vocab-05-vanish.mp3" data-say="vanish">🔊</button><span><span class="en">vanish</span><span class="ipa">/ˈvænɪʃ/</span><span class="ex">Ships <em>vanish into thin air</em> in the Triangle.</span></span></div>
@@ -852,22 +860,21 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
     <div class="vcap-item open"><button class="say-btn" data-src="assets/audio/vocab-06-kidnap.mp3" data-say="kidnap">🔊</button><span><span class="en">kidnap humans</span><span class="ipa">/ˈkɪdnæp ˈhjuːmənz/</span><span class="ex">Some say aliens <em>kidnap humans</em> here.</span></span></div>
   </div>
 
-  <!-- 9C · Delivery + target -->
-  <div class="sub-head"><span class="n">9C</span><h3>Deliver · record / tell your partner</h3></div>
-  <p class="intro"><strong>Target one-line before you start:</strong> I will use <em>remote · vanish into thin air · bizarre disappearances · magnetic field · cause problems · human error</em> — and I will finish with <em>"Don't be afraid and visit Bermuda!"</em></p>
-  <div class="type-row"><div class="type-cue">Your draft (80–110 words) →</div><input type="text" class="type-in" data-a="." placeholder="Welcome to Bermuda! It's a remote tropical island…" style="width:min(580px,85vw)"></div>
+  <!-- 10C · Delivery + target -->
+  <div class="sub-head"><span class="n">10C</span><h3>Write your draft · then deliver it to the teacher</h3></div>
+  <p class="intro"><strong>Target one-line before you start:</strong> I will use <em>remote · vanish into thin air · bizarre disappearances · magnetic field · cause problems</em> — and I will finish with <em>"Come and see Bermuda for yourself!"</em></p>
+  <p class="intro" style="margin-top:4px;font-size:.88rem;color:var(--muted)">This draft is <strong>not auto-graded</strong> — the teacher will read it with you after Block 11.</p>
+  <div class="type-row" style="align-items:flex-start"><div class="type-cue" style="padding-top:8px">Your draft (80–110 words) →</div><textarea class="type-in" data-open="1" placeholder="Welcome to Bermuda!&#10;Anchor 1 · What to see: …&#10;Anchor 2 · Which myth: …&#10;Anchor 3 · Why come anyway: …&#10;Come and see Bermuda for yourself!" style="width:min(580px,85vw);min-height:180px;text-align:left;font:500 .95rem var(--body);padding:10px 14px;line-height:1.5;resize:vertical"></textarea></div>
 
-  <!-- 9D · Model -->
-  <div class="sub-head"><span class="n">9D</span><h3>Compare with the model</h3></div>
+  <!-- 10D · Model -->
+  <div class="sub-head"><span class="n">10D</span><h3>Compare with the model</h3></div>
   <p class="intro">Mission completed! We are sure that your story will attract tourists to Bermuda.</p>
   <div data-answers>
     <button class="reveal">Reveal model monologue</button>
     <div class="answer">
-      <p>Welcome to Bermuda! It's a remote tropical island in the Atlantic Ocean, around 1 000 km away from North America. Many people know it because of the Bermuda Triangle — the area between Bermuda, Puerto Rico and Florida. It's very mysterious because people, ships and planes vanish into thin air there. People have tried to explain the bizarre disappearances, but they haven't solved the mystery yet. Because of the Bermuda Triangle, some tourists think that Bermuda is dangerous for them. It's not true! The Triangle has problems with weather and magnetic fields, but it doesn't cause more problems than any other area in the Atlantic Ocean. So, don't be afraid and visit Bermuda!</p>
+      <p>Welcome to Bermuda! It's a remote tropical island in the Atlantic Ocean, around 1 000 km away from North America. Many tourists come here to ride a scooter around the island, visit the quiet capital Hamilton, and lie on a pink-sand beach. People also know Bermuda because of the Bermuda Triangle — the area between Bermuda, Puerto Rico and Florida, where some ships and planes have vanished into thin air (Flight 19, 1945, is the most famous story). People have tried to explain the bizarre disappearances with a strange magnetic field and bad weather, but the real cause is often unknown. That said, modern ships and planes use GPS and radar, and world statistics show the area is not more dangerous than any other busy part of the Atlantic. So come and see Bermuda for yourself!</p>
     </div>
   </div>
-
-  <button class="check-btn">Check Speaking draft</button>
 </section>
 
 <!-- ============ BLOCK 10 · COOL-DOWN + HOMEWORK ============ -->
@@ -909,7 +916,7 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
 
   <div class="audio-wrap">
     <audio controls preload="metadata" src="assets/audio/homework-places.mp3" style="background:#1A2434;border-radius:8px"></audio>
-    <div class="audio-cap" style="color:#C8BCA0">four teens · ≈2:58 · listen twice</div>
+    <div class="audio-cap" style="color:#C8BCA0">four teens · 2:05 · listen twice · nobody names their place — guess from the clues</div>
   </div>
   <div class="type-row" style="background:rgba(231,200,107,.08);border-color:rgba(231,200,107,.3)"><div class="type-cue" style="color:#E8DFCE">① Mike →</div><input type="text" class="type-in" data-a="stonehenge|the stonehenge" placeholder="place" style="width:min(300px,70vw);background:#1A2434;color:var(--gold);border-color:var(--gold)"></div>
   <div class="type-row" style="background:rgba(231,200,107,.08);border-color:rgba(231,200,107,.3)"><div class="type-cue" style="color:#E8DFCE">② Juliana →</div><input type="text" class="type-in" data-a="the nasca lines|nasca lines|nazca lines|the nazca lines" placeholder="place" style="width:min(300px,70vw);background:#1A2434;color:var(--gold);border-color:var(--gold)"></div>
@@ -1029,9 +1036,9 @@ footer{margin:40px auto 0;padding:24px 16px;text-align:center;color:var(--muted)
   </div>
 
   <h3>4 · Your reflection (today)</h3>
-  <div class="type-row"><div class="type-cue">One target word I want to reuse next week →</div><input type="text" class="type-in" data-a="." placeholder="e.g. vanish into thin air" style="width:min(520px,80vw)"></div>
-  <div class="type-row"><div class="type-cue">One grammar pattern to practise more →</div><input type="text" class="type-in" data-a="." placeholder="e.g. Past Perfect · 'had vanished'" style="width:min(520px,80vw)"></div>
-  <div class="type-row"><div class="type-cue">Which theory I believe in — and why →</div><input type="text" class="type-in" data-a="." placeholder="e.g. weather and mistakes, because it's the most logical" style="width:min(520px,80vw)"></div>
+  <div class="type-row"><div class="type-cue">One target word I want to reuse next week →</div><input type="text" class="type-in" data-open="1" placeholder="e.g. vanish into thin air" style="width:min(520px,80vw)"></div>
+  <div class="type-row"><div class="type-cue">One grammar pattern to practise more →</div><input type="text" class="type-in" data-open="1" placeholder="e.g. Past Perfect · 'had vanished'" style="width:min(520px,80vw)"></div>
+  <div class="type-row"><div class="type-cue">Which theory I believe in — and why →</div><input type="text" class="type-in" data-open="1" placeholder="e.g. weather and mistakes, because it's the most logical" style="width:min(520px,80vw)"></div>
 
   <p class="intro" style="text-align:center;margin-top:20px">⬇ Earlier lessons (L1-L5) would appear below as the notebook fills up.</p>
 </section>
@@ -1079,16 +1086,21 @@ function playAudio(src, text){
   }
 }
 
-/* ===================== MCQ OPTION SHUFFLE (seed 42, correct-not-first) ===================== */
+/* ===================== MCQ OPTION SHUFFLE (Math.random Fisher-Yates) ===================== */
 document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('select[data-a]').forEach(sel => {
     const placeholder = sel.querySelector('option[value=""]');
     const opts = Array.from(sel.querySelectorAll('option')).filter(o => o.value !== '' && o.value !== null);
     if (opts.length < 2) return;
-    const shuffled = shuffle(opts.map(o => ({t:o.textContent, v:o.value || o.textContent})), 42 + (sel.dataset.a || '').length);
+    const arr = opts.map(o => ({t:o.textContent, v:o.value || o.textContent}));
+    // Fisher-Yates with Math.random for even position distribution
+    for (let i = arr.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
     sel.innerHTML = '';
     if (placeholder) sel.appendChild(placeholder);
-    shuffled.forEach(o => {
+    arr.forEach(o => {
       const op = document.createElement('option');
       op.textContent = o.t;
       op.value = o.v;
@@ -1112,10 +1124,10 @@ document.addEventListener('DOMContentLoaded', function(){
     ["Navigation","05-compass.png","What helps sailors find north?","A compass.","A compass has a magnetic needle. It usually points towards magnetic north."],
     ["The mystery","06-sailboat.png","What can disappear in stories about the Triangle?","Ships and planes.","Some really did go missing. But a missing ship does not prove that something magical happened."],
     ["Wild weather","07-hurricane.png","Can a sunny day at sea become dangerous?","Yes, the weather can change quickly.","Strong winds and heavy rain can make it difficult for sailors to see where they are going."],
-    ["Storms","08-storm.png","Are there many tropical storms in this area?","Yes, more than in many other seas.","The Atlantic hurricane season runs from June to November."],
-    ["Ocean power","09-gulf-stream.png","Is there a river inside the ocean?","In a way, yes!","The Gulf Stream is a strong current. It carries warm water through the Atlantic like a huge river."],
-    ["Air travel","10-airplane.png","Do many planes fly across the Triangle?","Hundreds every day.","Modern planes use GPS, radar and radio, not just the compass."],
-    ["Safety","11-lifebuoy.png","What helps sailors if a ship sinks?","Lifebuoys, life jackets and rescue boats.","Coast guard teams can reach most areas of the Triangle within hours."],
+    ["Storms","08-storm.png","Are there many tropical storms in this area?","Yes — it's a stormy part of the Atlantic.","The Atlantic hurricane season runs from about June to November."],
+    ["Ocean power","09-gulf-stream.png","What famous warm current flows through this area?","The Gulf Stream — a strong ocean current.","It carries warm water across the Atlantic. It is a current, not a real river."],
+    ["Air travel","10-airplane.png","Do many planes fly across the Triangle?","Yes — a lot every day.","Modern planes use GPS, radar and radio, not just the compass."],
+    ["Safety","11-lifebuoy.png","What helps sailors if a ship sinks?","Lifebuoys, life jackets and rescue boats.","Coast-guard teams can reach many parts of the area quite quickly."],
     ["Detective time","12-mystery.png","Do we need magic to explain the mystery?","No. Nature and human mistakes can explain a lot.","Storms, strong currents and navigation mistakes can all cause accidents. Some cases are still a mystery."]
   ];
   const discoGrid = document.getElementById('disco-grid');
@@ -1242,6 +1254,7 @@ document.addEventListener('click', function(ev){
 document.addEventListener('blur', function(ev){
   const inp = ev.target.closest('input.type-in');
   if (!inp) return;
+  if (inp.hasAttribute('data-open')) return;
   const correct = (inp.dataset.a || '').trim();
   if (!correct) return;
   const val = inp.value.trim();
@@ -1273,14 +1286,15 @@ document.addEventListener('click', function(ev){
     if (s.value === s.dataset.a){ right++; s.classList.add('ok'); s.classList.remove('bad'); }
     else { s.classList.add('bad'); s.classList.remove('ok'); }
   });
-  // inputs
-  scope.querySelectorAll('input.type-in[data-a]').forEach(inp => {
+  // inputs (skip open-ended fields marked data-open)
+  scope.querySelectorAll('input.type-in[data-a]:not([data-open])').forEach(inp => {
     total++;
     const norm = s => s.toLowerCase().replace(/[.,!?;"']+$/,'').replace(/\s+/g,' ').trim();
     const opts = inp.dataset.a.split('|').map(norm);
     if (opts.includes(norm(inp.value))){ right++; inp.classList.add('ok'); inp.classList.remove('bad'); }
     else { inp.classList.add('bad'); inp.classList.remove('ok'); }
   });
+  // textareas (long-form open answers · never scored)
   // T/F buttons
   scope.querySelectorAll('.tf-row').forEach(row => {
     const correct = row.dataset.a;
@@ -1291,8 +1305,9 @@ document.addEventListener('click', function(ev){
     else if (picked){ picked.classList.add('wrong'); row.querySelectorAll('button.tf').forEach(b => { if (b.dataset.v === correct) b.classList.add('correct'); }); }
     else { row.querySelectorAll('button.tf').forEach(b => { if (b.dataset.v === correct) b.classList.add('correct'); }); }
   });
-  // pron-card picks
+  // pron-card picks + reveal transcription for every card in scope
   scope.querySelectorAll('.pron-card').forEach(c => {
+    c.classList.add('checked');
     const correct = c.dataset.a;
     if (!correct) return;
     total++;
