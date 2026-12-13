@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secrets of the Triangle · Discover &amp; speak · 12 flip-cards</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#0e1b44;font-family:Arial,sans-serif}
+main{max-width:1150px;margin:auto;padding:28px 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1{font:700 clamp(27px,4vw,42px) Georgia;margin:6px 0}
+.eyebrow,.tag,.num{font:700 11px monospace;letter-spacing:2px;text-transform:uppercase}
+.eyebrow{color:#387890}
+p{line-height:1.5;margin:8px 0}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls button{border:1px solid #c6bdab;background:white;border-radius:25px;padding:11px 17px;color:#0e1b44;font-weight:bold;cursor:pointer}
+.controls button:hover{background:#e7c86b}
+#progress{font:bold 14px monospace}
+.track{height:5px;border-radius:9px;background:#e5dece;margin:21px 0}
+#bar{height:100%;background:#c59c39;border-radius:9px;transition:width .4s;width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:block;position:relative;height:326px;perspective:1000px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:19px}
+.card:focus-visible{outline:3px solid #5fa6c1;outline-offset:5px}
+.inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.65,.3,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:19px;overflow:hidden;box-shadow:0 5px 14px #0e1b4412;display:flex;flex-direction:column}
+.front{background:white;border:1px solid #e6ddcb}
+.art{height:164px;flex-shrink:0;position:relative;overflow:hidden;background:#15294c}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.num{position:absolute;left:15px;top:14px;background:#0e1b44df;color:#f5efe5;padding:7px 10px;border-radius:7px;letter-spacing:1px}
+.copy{display:flex;flex-direction:column;flex:1;padding:15px 19px}
+.tag{color:#39758b;font-size:10px}
+.question{font:700 21px/1.19 Georgia;margin:8px 0}
+.hint{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#63768b}
+.arrow{font-size:22px;color:#a67b22}
+.back{transform:rotateY(180deg);background:#101f49;color:#f5efe5;padding:24px;justify-content:center;border:1px solid #293c67}
+.back:before{content:"";position:absolute;inset:9px;border:1px solid #e7c86b50;border-radius:13px;pointer-events:none}
+.back .tag{color:#e7c86b}
+.answer{font:700 24px/1.15 Georgia;color:#f1d783;margin:13px 0 18px}
+.fact{font-size:16px;line-height:1.45;margin-top:8px}
+.back .hint{color:#c4dcea;margin-top:18px}
+.back .arrow{color:#e7c86b}
+.seen .num{background:#e7c86b;color:#0e1b44}
+footer{text-align:center;padding:26px 6px 8px;font:italic 19px Georgia}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{height:330px}main{padding:20px 15px}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="eyebrow">Bermuda · Discover &amp; speak</div>
+<h1>Secrets of the Triangle</h1>
+<p>Make a guess. Flip a card. Discover the fact!</p>
+</div>
+<div class="controls">
+<span id="progress" aria-live="polite">0 / 12</span>
+<button id="shuffle">⇄ Shuffle</button>
+<button id="reset">↻ Reset</button>
+</div>
+</header>
+<div class="track"><div id="bar"></div></div>
+<div class="grid" id="grid"></div>
+<footer>Which fact surprised you the most? Why?</footer>
+</main>
+<script>
+const cards=[
+["Geography","01-triangle.png","Where is the Bermuda Triangle?","In the Atlantic Ocean.","It lies in the western part of the Atlantic, near the east coast of the United States."],
+["Island life","02-islands.png","Is Bermuda just one island?","No, it's a group of islands.","Bermuda has more than 100 islands. Bridges connect several of the main ones."],
+["Nature","03-pink-beach.png","Why is the sand in Bermuda pink?","Tiny pieces of red shells mix with the sand.","The shells come from very small sea creatures that live on coral reefs."],
+["Landmarks","04-lighthouse.png","Why do sailors watch for lighthouses?","They warn ships about dangerous coasts.","Bermuda's Gibbs Hill Lighthouse has been shining since 1846."],
+["Navigation","05-compass.png","What helps sailors find north?","A compass.","A compass has a magnetic needle. It usually points towards magnetic north."],
+["The mystery","06-sailboat.png","What can disappear in stories about the Triangle?","Ships and planes.","Some really did go missing. But a missing ship does not prove that something magical happened."],
+["Wild weather","07-hurricane.png","Can a sunny day at sea become dangerous?","Yes, the weather can change quickly.","Strong winds and heavy rain can make it difficult for sailors to see where they are going."],
+["Storms","08-storm.png","Are there many tropical storms in this area?","Yes, more than in many other seas.","The Atlantic hurricane season runs from June to November."],
+["Ocean power","09-gulf-stream.png","Is there a river inside the ocean?","In a way, yes!","The Gulf Stream is a strong current. It carries warm water through the Atlantic like a huge river."],
+["Air travel","10-airplane.png","Do many planes fly across the Triangle?","Hundreds every day.","Modern planes use GPS, radar and radio — not just the compass."],
+["Safety","11-lifebuoy.png","What helps sailors if a ship sinks?","Lifebuoys, life jackets and rescue boats.","Coast guard teams can reach most areas of the Triangle within hours."],
+["Detective time","12-mystery.png","Do we need magic to explain the mystery?","No. Nature and human mistakes can explain a lot.","Storms, strong currents and navigation mistakes can all cause accidents. Some cases are still a mystery."]
+];
+const grid=document.getElementById("grid");
+const progress=document.getElementById("progress");
+const bar=document.getElementById("bar");
+let order=cards.map((_,i)=>i);
+const seen=new Set();
+
+function render(){
+  grid.innerHTML="";
+  order.forEach((id,idx)=>{
+    const [tag,img,q,a,fact]=cards[id];
+    const btn=document.createElement("button");
+    btn.className="card"+(seen.has(id)?" seen":"");
+    btn.setAttribute("type","button");
+    btn.setAttribute("aria-pressed","false");
+    btn.innerHTML=`<div class="inner">
+      <div class="face front">
+        <div class="art"><img src="assets/img/cards/${img}" alt="${tag}" loading="lazy"><span class="num">${String(idx+1).padStart(2,"0")}</span></div>
+        <div class="copy">
+          <span class="tag">${tag}</span>
+          <div class="question">${q}</div>
+          <div class="hint"><span>Guess · tap to reveal</span><span class="arrow">↻</span></div>
+        </div>
+      </div>
+      <div class="face back">
+        <span class="tag">Answer</span>
+        <div class="answer">${a}</div>
+        <div class="fact">${fact}</div>
+        <div class="hint"><span>Tap to flip back</span><span class="arrow">↺</span></div>
+      </div>
+    </div>`;
+    btn.addEventListener("click",()=>{
+      const open=btn.classList.toggle("flipped");
+      btn.setAttribute("aria-pressed",open?"true":"false");
+      if(open && !seen.has(id)){seen.add(id);updateProgress();btn.classList.add("seen")}
+    });
+    grid.appendChild(btn);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  progress.textContent=`${seen.size} / ${cards.length}`;
+  bar.style.width=`${seen.size/cards.length*100}%`;
+}
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+}
+
+document.getElementById("shuffle").addEventListener("click",()=>{
+  shuffle(order);
+  render();
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  seen.clear();
+  order=cards.map((_,i)=>i);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
