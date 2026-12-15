@@ -38,21 +38,23 @@ CLIPS = [
     ("m2-talk1.mp3", "en-US-ChristopherNeural",
      "In today's lecture I want to walk you through the earliest writing system we know of: cuneiform. It emerged in southern Mesopotamia around thirty-two hundred BCE, in a region we now call Sumer. Before we look at what it recorded, let me stress something that students often miss. Cuneiform was not invented to write literature. It was invented to track accounts. The first clay tablets we have are receipts: so many jars of barley, so many sheep, so many workers paid. The script evolved out of a much older token system where small clay shapes stood for traded goods. When clerks started pressing those shapes onto wet clay, writing was born. Now, the word cuneiform itself comes from the Latin cuneus, meaning wedge, and it describes the wedge-shaped marks that reed styluses made in soft clay. Early signs were little pictures, pictograms of a cow or a sheaf of wheat, but over roughly five hundred years the signs became abstract wedge combinations. Why did this happen? Because clerks wrote faster and faster, and abstraction simply travels faster than pictures. The script was also borrowed by later cultures. Akkadians, Babylonians and Hittites all used cuneiform for completely different languages, in the same way that the Latin alphabet is used today for English, Spanish, Turkish and Vietnamese. Next time we'll look at the great literary texts that appear once the script is mature: the Epic of Gilgamesh, the Enuma Elish, and the royal annals of the Assyrian kings.", "-6%"),
 
-    # --- Listen and Repeat x7 · Archaeological fieldwork scene ---
+    # --- Listen and Repeat x7 · University first-week orientation (B1 -> B2+ everyday register) ---
+    # Rewritten to drop archaeology jargon. Progression: present simple -> imperative -> future
+    # -> 1st conditional -> unless-clause -> range phrase -> would-like-to + office hours.
     ("m2-lr1.mp3", "en-US-JennyNeural",
-     "Welcome to the archaeological field school.", "-4%"),
+     "Welcome to the university. We are glad you are here.", "-4%"),
     ("m2-lr2.mp3", "en-US-JennyNeural",
-     "Please wear sturdy boots and a wide-brimmed hat on site.", "-4%"),
+     "Please pick up your student card at the main reception desk.", "-4%"),
     ("m2-lr3.mp3", "en-US-JennyNeural",
-     "Every find must be photographed before it is lifted from the trench.", "-4%"),
+     "Your email address will be your student number followed by the university domain.", "-4%"),
     ("m2-lr4.mp3", "en-US-JennyNeural",
-     "Context tags are written in soft pencil, never in pen.", "-4%"),
+     "If you have any questions about your timetable, come to the office in Room 12.", "-4%"),
     ("m2-lr5.mp3", "en-US-JennyNeural",
-     "Pottery sherds go in a cloth bag, and metal objects go in a rigid container.", "-4%"),
+     "Library books are due three weeks after you borrow them, unless someone else has reserved them.", "-4%"),
     ("m2-lr6.mp3", "en-US-JennyNeural",
-     "If you find anything that looks organic, call a supervisor and do not touch it.", "-4%"),
+     "The campus shuttle bus runs every twenty minutes between the main gate and the student halls.", "-4%"),
     ("m2-lr7.mp3", "en-US-JennyNeural",
-     "At the end of each day, the finds register is checked against the trench log by two independent readers.", "-4%"),
+     "If you would like to change your study plan, please speak to your academic advisor during her office hours.", "-4%"),
 
     # --- Interview prompts x4 ---
     ("m2-int1.mp3", "en-US-AriaNeural",
