@@ -282,7 +282,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
     </span>
   </a>
   <span class="pill accent">L17 · Birds + Preps B1-B2</span>
-  <span class="pill brand">~ 90 min · full mock</span>
+  <span class="pill brand">~ 90 min · IELTS + TOEFL practice</span>
   <div class="spacer"></div>
   <a class="btn-sm" href="../varvara-16-universities-toefl/">← L16</a>
   <a class="btn-sm" href="../../index.html">All lessons</a>
@@ -290,17 +290,54 @@ footer a{color:var(--accent-2);text-decoration:underline}
 
 <section class="hero">
   <div class="hero-card">
-    <div class="eyebrow">Lesson 17 · Garden Birds · Prepositions B1-B2 · IELTS + TOEFL mock · Dec 2026</div>
+    <div class="eyebrow">Lesson 17 · Garden Birds · <strong>two tabs below:</strong> 📖 Урок (ornithology + B2 drills) · 📘 TOEFL Practice Set (2026 format)</div>
     <h1 class="hero-title">Robins, blue tits, wrens · <span class="grad">a full-skill workout in a British garden</span></h1>
-    <p class="hero-lead">Полный density-mock: <strong>IELTS + TOEFL side by side</strong>. Reading — CTW×20, Daily Life×3, Academic×2 <em>+</em> IELTS T/F/NS, Y/N/NG, Matching Headings. Listening — TOEFL Choose-a-Response, Conversation, Announcement, Academic Talk <em>+</em> IELTS Form & Section 3. <strong>Shadowing</strong> × 3 блока. Prepositions × 5. Articles + idioms + collocations + full Speaking & Writing.</p>
+    <p class="hero-lead"><b>Two tabs:</b> the <strong>📖 Урок</strong> tab is the ornithology-themed B2 teaching track — vocab, shadowing, prepositions, articles, idioms, collocations, plus optional IELTS-format extensions. The <strong>📘 TOEFL · Practice Set</strong> tab is a strict ETS iBT 2026 practice set, no mixing with IELTS, built around the 11 official task types (Complete the Words, Daily Life, Academic Passage, Choose a Response, Conversation, Announcement, Academic Talk, Build a Sentence, Email, Academic Discussion, Listen &amp; Repeat, Take an Interview). Scored by task-type, no fake band average.</p>
     <div class="hero-stats">
       <div class="stat"><div class="stat-k">Theme</div><div class="stat-v">British garden birds</div></div>
-      <div class="stat"><div class="stat-k">Grammar</div><div class="stat-v">Preps + articles</div></div>
-      <div class="stat"><div class="stat-k">Mock</div><div class="stat-v">IELTS + TOEFL full</div></div>
-      <div class="stat"><div class="stat-k">Length</div><div class="stat-v">38 sections · ~90 min</div></div>
+      <div class="stat"><div class="stat-k">📖 Урок tab</div><div class="stat-v">Vocab · shadowing · preps · articles · idioms · collocations · IELTS extension</div></div>
+      <div class="stat"><div class="stat-k">📘 TOEFL Practice Set tab</div><div class="stat-v">All 11 ETS 2026 task types · M01-M15</div></div>
+      <div class="stat"><div class="stat-k">Format source</div><div class="stat-v">ETS · <a href="https://www.ets.org/toefl/test-takers/ibt/upcoming-updates-jan-2026.html" target="_blank" rel="noopener">iBT 2026 (21 Jan 2026)</a></div></div>
     </div>
   </div>
 </section>
+
+<!-- ========== TAB BAR · 2 views · Урок + TOEFL · Practice Set ========== -->
+<style>
+  .lesson-tabs{display:flex;gap:10px;flex-wrap:wrap;max-width:1240px;margin:16px auto 10px;padding:8px clamp(16px,3vw,28px);justify-content:center;position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+  .ltab{background:var(--card);border:1.5px solid var(--line-2);color:var(--accent-2);padding:11px 22px;border-radius:50px;font-family:var(--mono);font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.18s;box-shadow:0 2px 8px rgba(78,124,62,.06)}
+  .ltab:hover:not(.is-active){border-color:var(--accent);background:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(78,124,62,.12)}
+  .ltab.is-active{background:linear-gradient(135deg,var(--accent) 0%,var(--brand-2) 100%);color:#fff;border-color:var(--accent-2);box-shadow:0 4px 14px rgba(78,124,62,.22)}
+  /* View filter: hide sections not belonging to the active tab */
+  body[data-tab-view="urok"] section[data-tab="tofl"]{display:none}
+  body[data-tab-view="tofl"] section[data-tab="urok"]{display:none}
+  @media(max-width:640px){
+    .lesson-tabs{gap:8px;padding:8px 14px}
+    .ltab{padding:9px 16px;font-size:.74rem;letter-spacing:.08em}
+  }
+</style>
+<nav class="lesson-tabs" id="lesson-tabs" role="tablist" aria-label="Lesson tab bar">
+  <button class="ltab is-active" data-view="urok" type="button" role="tab" aria-selected="true">📖 Урок · L17 · ornithology + B2</button>
+  <button class="ltab" data-view="tofl" type="button" role="tab" aria-selected="false">📘 TOEFL · Practice Set · 2026</button>
+</nav>
+<script>
+  (function(){
+    const btns = document.querySelectorAll('.lesson-tabs .ltab');
+    function setView(v){
+      document.body.setAttribute('data-tab-view', v);
+      btns.forEach(b=>{
+        const on = b.getAttribute('data-view')===v;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on?'true':'false');
+      });
+      try{ localStorage.setItem('l17-tab-view', v); }catch(e){}
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    btns.forEach(b => b.addEventListener('click', ()=>setView(b.getAttribute('data-view'))));
+    const saved = (function(){try{return localStorage.getItem('l17-tab-view')}catch(e){return null}})();
+    setView(saved==='tofl' ? 'tofl' : 'urok');
+  })();
+</script>
 
 <section class="section" id="intro">
   <div class="section-hdr"><span class="section-num">00 · INTRO</span><h2>How this lesson works</h2></div>
@@ -310,13 +347,13 @@ footer a{color:var(--accent-2);text-decoration:underline}
     <p>A fresh content domain — zero art history, zero architecture. You get <b>robins, blue tits, wrens, blackbirds, chaffinches, goldfinches</b> — British garden regulars you'll meet in any UK town. All reading passages, listening scripts, speaking cards and writing prompts live in this world.</p>
     <h3>🎯 What we train today</h3>
     <ul style="padding-left:22px;line-height:1.75;color:var(--text)">
-      <li><b>TOEFL full block</b> — Complete the Words, Daily Life, 2 Academic passages, Choose-a-Response, Conversation, Announcement, Academic Talk, Interview, Email, Academic Discussion, Build-a-Sentence.</li>
-      <li><b>IELTS full block</b> — T/F/NS, Y/N/NG, Matching Headings, Section 1 Form fill, Section 3 MCQ, Speaking Part 1/2/3, Writing Task 1 chart + Task 2 opinion.</li>
-      <li><b>🎤 Shadowing × 3</b> — Listen & Repeat × 10 sentences, 45-second paragraph shadow, pronunciation drill with minimal pairs + weak-form prepositions. <em>Это твоя главная боль — выделено отдельно, не пропускай.</em></li>
+      <li><b>TOEFL practice block</b> — Complete the Words, Daily Life, 2 Academic passages, Choose-a-Response, Conversation, Announcement, Academic Talk, Interview, Email, Academic Discussion, Build-a-Sentence. <em>Practice, not a mock — section timing is relaxed.</em></li>
+      <li><b>IELTS practice block</b> — T/F/NS, Y/N/NG, Matching Headings, Section 1 Form fill, Section 3 MCQ, Speaking Part 1/2/3, Writing Task 1 chart + Task 2 opinion. Scored separately from the TOEFL side.</li>
+      <li><b>🎤 Shadowing × 3</b> — Listen &amp; Repeat × 7 sentences, 45-second paragraph shadow, pronunciation drill with minimal pairs + weak-form prepositions. <em>This is the one you tend to skip — do not.</em></li>
       <li><b>Prepositions × 5 drills</b> — gap-fill, drag-into-collocation, RU→EN translation, correct-the-mistake, phrasal verbs.</li>
-      <li><b>Articles, idioms, collocations</b> — bird-themed, Band 8-9 register.</li>
+      <li><b>Articles, idioms, collocations</b> — bird-themed, upper-B2 register.</li>
     </ul>
-    <div class="strategy"><strong>Timing:</strong> нет жёсткого таймера. Можно разбить на 3 захода по 30 мин. На уроке пройдём shadowing + 1 reading + 1 listening + speaking вживую. Остальное — homework.</div>
+    <div class="strategy"><strong>Timing:</strong> no hard timer. You can split the lesson into three 30-minute passes. In the live lesson we cover shadowing + one reading + one listening + speaking live; the rest is homework.</div>
   </div>
 </section>
 
@@ -325,54 +362,413 @@ footer a{color:var(--accent-2);text-decoration:underline}
   <p class="section-sub">Click the play button to hear the word. Then type it below — build the muscle memory for spelling.</p>
   <img class="section-img" src="./assets/img/02-six-garden-birds.png" alt="Six common British garden birds: robin, blue tit, wren, goldfinch, blackbird, chaffinch" loading="lazy">
   <div class="cap-grid">
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab01.mp3')">▶</button><div><div class="cap-ph">robin</div><div class="cap-ipa">/ˈrɒbɪn/</div></div></div><div class="cap-ru">малиновка; красногрудка</div><div class="cap-ex">A robin perched on the garden fence, bold and territorial.</div><div class="cap-type"><input placeholder="type the word" data-ans="robin"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab02.mp3')">▶</button><div><div class="cap-ph">blue tit</div><div class="cap-ipa">/ˈbluː tɪt/</div></div></div><div class="cap-ru">лазоревка (мелкая синичка)</div><div class="cap-ex">Blue tits are acrobatic — they hang upside down to feed.</div><div class="cap-type"><input placeholder="type the word" data-ans="blue tit"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab03.mp3')">▶</button><div><div class="cap-ph">wren</div><div class="cap-ipa">/rɛn/</div></div></div><div class="cap-ru">крапивник (малюсенькая птица)</div><div class="cap-ex">The wren is tiny but has a surprisingly loud song.</div><div class="cap-type"><input placeholder="type the word" data-ans="wren"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab04.mp3')">▶</button><div><div class="cap-ph">perch</div><div class="cap-ipa">/pɜːtʃ/</div></div></div><div class="cap-ru">(v) сидеть/присаживаться (на ветку); (n) насест</div><div class="cap-ex">A goldfinch perched on the thistle for a few seconds.</div><div class="cap-type"><input placeholder="type the word" data-ans="perch"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab05.mp3')">▶</button><div><div class="cap-ph">nest</div><div class="cap-ipa">/nɛst/</div></div></div><div class="cap-ru">гнездо; (v) гнездиться</div><div class="cap-ex">Blue tits often nest in hollow trees or garden boxes.</div><div class="cap-type"><input placeholder="type the word" data-ans="nest"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab06.mp3')">▶</button><div><div class="cap-ph">beak</div><div class="cap-ipa">/biːk/</div></div></div><div class="cap-ru">клюв</div><div class="cap-ex">The wren's slender beak is adapted for picking insects from bark.</div><div class="cap-type"><input placeholder="type the word" data-ans="beak"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab07.mp3')">▶</button><div><div class="cap-ph">fledgling</div><div class="cap-ipa">/ˈflɛdʒlɪŋ/</div></div></div><div class="cap-ru">слёток (птенец, который только-только научился летать)</div><div class="cap-ex">Fledglings often sit on the lawn while parents still feed them.</div><div class="cap-type"><input placeholder="type the word" data-ans="fledgling"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab08.mp3')">▶</button><div><div class="cap-ph">plumage</div><div class="cap-ipa">/ˈpluːmɪdʒ/</div></div></div><div class="cap-ru">оперение</div><div class="cap-ex">The male chaffinch has striking pink plumage in spring.</div><div class="cap-type"><input placeholder="type the word" data-ans="plumage"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab09.mp3')">▶</button><div><div class="cap-ph">migrate</div><div class="cap-ipa">/maɪˈɡreɪt/</div></div></div><div class="cap-ru">мигрировать</div><div class="cap-ex">Swallows migrate from Britain to southern Africa each autumn.</div><div class="cap-type"><input placeholder="type the word" data-ans="migrate"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab10.mp3')">▶</button><div><div class="cap-ph">forage</div><div class="cap-ipa">/ˈfɒrɪdʒ/</div></div></div><div class="cap-ru">добывать корм; фуражировать</div><div class="cap-ex">Blackbirds forage among fallen leaves for worms and insects.</div><div class="cap-type"><input placeholder="type the word" data-ans="forage"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab11.mp3')">▶</button><div><div class="cap-ph">hedgerow</div><div class="cap-ipa">/ˈhɛdʒrəʊ/</div></div></div><div class="cap-ru">живая изгородь (ряд кустарников, типичный британский ландшафт)</div><div class="cap-ex">Hedgerows provide nesting sites for over 60 bird species.</div><div class="cap-type"><input placeholder="type the word" data-ans="hedgerow"><button onclick="checkCap(this)">OK</button></div></div>
-    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab12.mp3')">▶</button><div><div class="cap-ph">flock</div><div class="cap-ipa">/flɒk/</div></div></div><div class="cap-ru">стая</div><div class="cap-ex">A flock of goldfinches descended on the teasel heads in the meadow.</div><div class="cap-type"><input placeholder="type the word" data-ans="flock"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab01.mp3')">▶</button><div><div class="cap-ph">robin</div><div class="cap-ipa">/ˈrɒbɪn/</div></div></div><div class="cap-ex">A robin perched on the garden fence, bold and territorial.</div><div class="cap-type"><input placeholder="type the word" data-ans="robin"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab02.mp3')">▶</button><div><div class="cap-ph">blue tit</div><div class="cap-ipa">/ˈbluː tɪt/</div></div></div><div class="cap-ex">Blue tits are acrobatic — they hang upside down to feed.</div><div class="cap-type"><input placeholder="type the word" data-ans="blue tit"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab03.mp3')">▶</button><div><div class="cap-ph">wren</div><div class="cap-ipa">/rɛn/</div></div></div><div class="cap-ex">The wren is tiny but has a surprisingly loud song.</div><div class="cap-type"><input placeholder="type the word" data-ans="wren"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab04.mp3')">▶</button><div><div class="cap-ph">perch</div><div class="cap-ipa">/pɜːtʃ/</div></div></div><div class="cap-ex">A goldfinch perched on the thistle for a few seconds.</div><div class="cap-type"><input placeholder="type the word" data-ans="perch"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab05.mp3')">▶</button><div><div class="cap-ph">nest</div><div class="cap-ipa">/nɛst/</div></div></div><div class="cap-ex">Blue tits often nest in hollow trees or garden boxes.</div><div class="cap-type"><input placeholder="type the word" data-ans="nest"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab06.mp3')">▶</button><div><div class="cap-ph">beak</div><div class="cap-ipa">/biːk/</div></div></div><div class="cap-ex">The wren's slender beak is adapted for picking insects from bark.</div><div class="cap-type"><input placeholder="type the word" data-ans="beak"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab07.mp3')">▶</button><div><div class="cap-ph">fledgling</div><div class="cap-ipa">/ˈflɛdʒlɪŋ/</div></div></div><div class="cap-ex">Fledglings often sit on the lawn while parents still feed them.</div><div class="cap-type"><input placeholder="type the word" data-ans="fledgling"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab08.mp3')">▶</button><div><div class="cap-ph">plumage</div><div class="cap-ipa">/ˈpluːmɪdʒ/</div></div></div><div class="cap-ex">The male chaffinch has striking pink plumage in spring.</div><div class="cap-type"><input placeholder="type the word" data-ans="plumage"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab09.mp3')">▶</button><div><div class="cap-ph">migrate</div><div class="cap-ipa">/maɪˈɡreɪt/</div></div></div><div class="cap-ex">Swallows migrate from Britain to southern Africa each autumn.</div><div class="cap-type"><input placeholder="type the word" data-ans="migrate"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab10.mp3')">▶</button><div><div class="cap-ph">forage</div><div class="cap-ipa">/ˈfɒrɪdʒ/</div></div></div><div class="cap-ex">Blackbirds forage among fallen leaves for worms and insects.</div><div class="cap-type"><input placeholder="type the word" data-ans="forage"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab11.mp3')">▶</button><div><div class="cap-ph">hedgerow</div><div class="cap-ipa">/ˈhɛdʒrəʊ/</div></div></div><div class="cap-ex">Hedgerows provide nesting sites for over 60 bird species.</div><div class="cap-type"><input placeholder="type the word" data-ans="hedgerow"><button onclick="checkCap(this)">OK</button></div></div>
+    <div class="cap"><div class="cap-head"><button class="cap-play" onclick="playAudio('./assets/audio/vocab12.mp3')">▶</button><div><div class="cap-ph">flock</div><div class="cap-ipa">/flɒk/</div></div></div><div class="cap-ex">A flock of goldfinches descended on the teasel heads in the meadow.</div><div class="cap-type"><input placeholder="type the word" data-ans="flock"><button onclick="checkCap(this)">OK</button></div></div>
   </div>
 </section>
 
-<section class="section" id="toefl-ctw">
-  <div class="section-hdr"><span class="section-num">02 · TOEFL READING</span><h2>Complete the Words × 20 · fill the missing letters</h2></div>
+<!-- ======================================================================== -->
+<!-- ORNITHOLOGY SUBSTANTIVE BLOCKS · 01b-01g · Урок tab only                -->
+<!-- Real multi-plan content: migration, habitats, anatomy, dawn chorus,      -->
+<!-- citizen science methodology, conservation status. B2-C1 academic.       -->
+<!-- ======================================================================== -->
+
+<!-- ========== 01b · Curonian Spit · migration & ringing ========== -->
+<section class="section" data-tab="urok" id="orni-migration-rybachy">
+  <div class="section-hdr"><span class="section-num">01b · ORNITHOLOGY</span><h2>🗺 Curonian Spit · bird-ringing on the East Atlantic flyway</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · Reading + domain vocab</span>
+  <p class="section-sub">Why one narrow dune peninsula on the Baltic became the most-watched piece of coastline in European migration research — and the methodology that still runs there today.</p>
+  <div class="card">
+    <div class="passage">
+      <p class="p-title">The Curonian Spit and a century of ringing data</p>
+      <p>The Curonian Spit is a narrow 98-kilometre dune peninsula separating the Baltic Sea from a freshwater lagoon on the border between Lithuania and Russia. Each spring and autumn, between 10 and 20 million migratory birds funnel along its length, following the <em>East Atlantic flyway</em> that links northern Europe with wintering grounds in the Mediterranean and West Africa. The <em>bottleneck</em> geography of the spit concentrates species that would otherwise fly across a wide front — which is why ornithologists have been drawn to it for more than a century.</p>
+      <p>At the southern end of the spit, at the Russian village of Rybachy, <strong>Europe's first permanent bird-ringing station</strong> was founded in 1901. Modern operations at the <em>Fringilla</em> ringing site still rely on two traditional tools: tall V-shaped funnel traps modelled on Heligoland designs, and <em>mist nets</em> stretched between poles at forest edges. Birds captured in the traps are given a small aluminium ring stamped with a unique code, measured, weighed, and released — usually within fifteen minutes. If the same bird is later caught again — a <em>recapture</em> — researchers learn where it has been and how long it took to get there.</p>
+      <p>Over a century of ringing data from the spit has shaped our understanding of European migration more than any other single site: the timing of departure, the length of <em>stopover</em> periods, how fat reserves accumulate before long sea crossings, and the slow northward shift of several species in response to warming springs.</p>
+    </div>
+
+    <h3 style="margin-top:14px">Domain vocab · 6 methodology terms</h3>
+    <div class="cap-grid">
+      <div class="cap"><div class="cap-head"><div><div class="cap-ph">flyway</div><div class="cap-ipa">/ˈflaɪweɪ/</div></div></div><div class="cap-ex">The East Atlantic flyway runs from Iceland to West Africa.</div><div class="cap-type"><input placeholder="type the word" data-ans="flyway"><button onclick="checkCap(this)">OK</button></div></div>
+      <div class="cap"><div class="cap-head"><div><div class="cap-ph">bottleneck</div><div class="cap-ipa">/ˈbɒt(ə)lnek/</div></div></div><div class="cap-ex">The Strait of Gibraltar is a famous migration bottleneck for raptors.</div><div class="cap-type"><input placeholder="type the word" data-ans="bottleneck"><button onclick="checkCap(this)">OK</button></div></div>
+      <div class="cap"><div class="cap-head"><div><div class="cap-ph">stopover</div><div class="cap-ipa">/ˈstɒpˌəʊvə/</div></div></div><div class="cap-ex">Many warblers use the spit as a stopover for fat accumulation.</div><div class="cap-type"><input placeholder="type the word" data-ans="stopover"><button onclick="checkCap(this)">OK</button></div></div>
+      <div class="cap"><div class="cap-head"><div><div class="cap-ph">ringing</div><div class="cap-ipa">/ˈrɪŋɪŋ/</div></div></div><div class="cap-ex">Ringing data tells us the fine detail of migration routes.</div><div class="cap-type"><input placeholder="type the word" data-ans="ringing"><button onclick="checkCap(this)">OK</button></div></div>
+      <div class="cap"><div class="cap-head"><div><div class="cap-ph">recapture</div><div class="cap-ipa">/ˌriːˈkæptʃə/</div></div></div><div class="cap-ex">A recapture in Spain confirmed the bird had travelled 3,200 km in nine days.</div><div class="cap-type"><input placeholder="type the word" data-ans="recapture"><button onclick="checkCap(this)">OK</button></div></div>
+      <div class="cap"><div class="cap-head"><div><div class="cap-ph">mist net</div><div class="cap-ipa">/ˈmɪst net/</div></div></div><div class="cap-ex">Mist nets catch songbirds without harming them.</div><div class="cap-type"><input placeholder="type the word" data-ans="mist net"><button onclick="checkCap(this)">OK</button></div></div>
+    </div>
+
+    <h3 style="margin-top:14px">Comprehension · 5 T/F/NS (Not Stated)</h3>
+    <div class="ynng-list">
+      <div class="ynng-row"><div class="ynng-q"><span class="num">1.</span>The Curonian Spit lies on the border between Lithuania and Russia.</div><div class="ynng-opts"><button onclick="ynng(this,'T')">T</button><button onclick="ynng(this,'F')">F</button><button onclick="ynng(this,'NS')">NS</button></div></div>
+      <div class="ynng-row"><div class="ynng-q"><span class="num">2.</span>The Rybachy ringing station was founded in 1900.</div><div class="ynng-opts"><button onclick="ynng(this,'F')">T</button><button onclick="ynng(this,'F')">F</button><button onclick="ynng(this,'NS')">NS</button></div></div>
+      <div class="ynng-row"><div class="ynng-q"><span class="num">3.</span>Fringilla relies on mist nets only.</div><div class="ynng-opts"><button onclick="ynng(this,'F')">T</button><button onclick="ynng(this,'F')">F</button><button onclick="ynng(this,'NS')">NS</button></div></div>
+      <div class="ynng-row"><div class="ynng-q"><span class="num">4.</span>Most birds are held at the station for more than an hour before release.</div><div class="ynng-opts"><button onclick="ynng(this,'F')">T</button><button onclick="ynng(this,'F')">F</button><button onclick="ynng(this,'NS')">NS</button></div></div>
+      <div class="ynng-row"><div class="ynng-q"><span class="num">5.</span>Ringing data from the spit has detected a slow northward shift of several species linked to warming springs.</div><div class="ynng-opts"><button onclick="ynng(this,'T')">T</button><button onclick="ynng(this,'F')">F</button><button onclick="ynng(this,'NS')">NS</button></div></div>
+    </div>
+
+    <h3 style="margin-top:14px">Open answer · one sentence</h3>
+    <div class="write"><textarea placeholder="Why does ring-recapture data matter for climate research? (one sentence, ~30 words)"></textarea></div>
+    <details class="key-box"><summary>Sample answer · reveal AFTER you write your own</summary><div class="keys">Because recaptures date individual birds at two points in space and time, the accumulated record allows researchers to detect gradual shifts in arrival and departure dates that track decade-scale changes in spring temperature.</div></details>
+
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · adapted from <a href="https://en.wikipedia.org/wiki/Fringilla_biological_station" target="_blank" rel="noopener">Fringilla Biological Station</a> and <a href="https://www.bto.org/our-science/projects/ringing-scheme" target="_blank" rel="noopener">BTO Ringing Scheme</a> methodology notes. Figures (10–20 M birds/year) from Rybachy Biological Station annual reports.</p>
+  </div>
+</section>
+
+<!-- ========== 01c · UK habitats · GRID (not a text) ========== -->
+<section class="section" data-tab="urok" id="orni-habitats">
+  <div class="section-hdr"><span class="section-num">01c · ORNITHOLOGY</span><h2>🏡 UK habitats · 6-row habitat grid + match drill</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · fact grid + match + reveal</span>
+  <p class="section-sub">No long text. Study the 6-row grid below (habitat → where in UK → signature species → quick field mark), then run the match drill.</p>
+  <style>
+    .orni-grid{display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin:12px 0}
+    .orni-grid > div{background:var(--card);padding:10px 12px;font-size:.92rem;line-height:1.5}
+    .orni-grid .orni-h{background:var(--accent);color:#fff;font-family:var(--mono);font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .orni-grid .orni-habitat{font-weight:800;color:var(--accent-2)}
+    @media(max-width:720px){.orni-grid{grid-template-columns:1fr 1fr}.orni-grid .orni-h:nth-child(1),.orni-grid .orni-h:nth-child(3){display:none}}
+  </style>
+  <div class="card">
+    <div class="orni-grid">
+      <div class="orni-h">Habitat</div><div class="orni-h">Where in UK</div><div class="orni-h">Signature species</div><div class="orni-h">Quick field mark</div>
+
+      <div class="orni-habitat">🌿 Hedgerow</div><div>Farmland field edges, country lanes</div><div>Yellowhammer · Dunnock · Whitethroat · Bullfinch</div><div>Birds flitting from one bush to the next; song from inside the thickest part</div>
+
+      <div class="orni-habitat">💧 Reedbed</div><div>East Anglian fens, coastal marshes</div><div>Bittern · Bearded tit · Reed warbler</div><div>Heard more than seen; booming or metallic "ping" calls from inside the reeds</div>
+
+      <div class="orni-habitat">⛰ Moorland</div><div>Upland Scotland, Pennines, North York Moors</div><div>Red grouse · Golden plover · Hen harrier</div><div>Explosive flush from heather; quartering raptor flying low and slow</div>
+
+      <div class="orni-habitat">🌾 Chalk grassland</div><div>South Downs, Salisbury Plain</div><div>Corn bunting · Skylark · Stone-curlew</div><div>Hovering song-flight above open turf; calls carry far</div>
+
+      <div class="orni-habitat">🌳 Broadleaf wood</div><div>Ancient oak / ash / beech woodland, S &amp; W England, Wales</div><div>Willow warbler · Nuthatch · Pied flycatcher</div><div>Nuthatch runs head-down on bark; migrant warblers arrive late Apr</div>
+
+      <div class="orni-habitat">🏙 Urban park</div><div>City parks, residential gardens, suburbs</div><div>Blackbird · House sparrow · Feral pigeon · Swift</div><div>Swift screams in July evenings; blackbird song from a chimney pot</div>
+    </div>
+
+    <h3 style="margin-top:14px">Match · 6 species → 6 habitats</h3>
+    <div class="match-list">
+      <div class="match-row"><div class="match-q"><span class="num">1.</span>Reed warbler</div><div class="match-opts"><button onclick="matchAns(this,'Reedbed')">Hedgerow</button><button onclick="matchAns(this,'Reedbed')">Reedbed</button><button onclick="matchAns(this,'Reedbed')">Moorland</button><button onclick="matchAns(this,'Reedbed')">Urban park</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">2.</span>Red grouse</div><div class="match-opts"><button onclick="matchAns(this,'Moorland')">Moorland</button><button onclick="matchAns(this,'Moorland')">Broadleaf wood</button><button onclick="matchAns(this,'Moorland')">Reedbed</button><button onclick="matchAns(this,'Moorland')">Chalk grassland</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">3.</span>Corn bunting</div><div class="match-opts"><button onclick="matchAns(this,'Chalk grassland')">Broadleaf wood</button><button onclick="matchAns(this,'Chalk grassland')">Chalk grassland</button><button onclick="matchAns(this,'Chalk grassland')">Reedbed</button><button onclick="matchAns(this,'Chalk grassland')">Moorland</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">4.</span>Pied flycatcher</div><div class="match-opts"><button onclick="matchAns(this,'Broadleaf wood')">Chalk grassland</button><button onclick="matchAns(this,'Broadleaf wood')">Reedbed</button><button onclick="matchAns(this,'Broadleaf wood')">Broadleaf wood</button><button onclick="matchAns(this,'Broadleaf wood')">Urban park</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">5.</span>Swift</div><div class="match-opts"><button onclick="matchAns(this,'Urban park')">Moorland</button><button onclick="matchAns(this,'Urban park')">Broadleaf wood</button><button onclick="matchAns(this,'Urban park')">Urban park</button><button onclick="matchAns(this,'Urban park')">Chalk grassland</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">6.</span>Yellowhammer</div><div class="match-opts"><button onclick="matchAns(this,'Hedgerow')">Hedgerow</button><button onclick="matchAns(this,'Hedgerow')">Moorland</button><button onclick="matchAns(this,'Hedgerow')">Reedbed</button><button onclick="matchAns(this,'Hedgerow')">Urban park</button></div></div>
+    </div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1. Reed warbler → <b>Reedbed</b> · 2. Red grouse → <b>Moorland</b> · 3. Corn bunting → <b>Chalk grassland</b> · 4. Pied flycatcher → <b>Broadleaf wood</b> · 5. Swift → <b>Urban park</b> · 6. Yellowhammer → <b>Hedgerow</b>.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · <a href="https://www.bto.org/our-science/species-focus" target="_blank" rel="noopener">BTO species-focus guides</a> + RSPB habitat-management handbook.</p>
+  </div>
+</section>
+
+<!-- ========== 01d · Beaks / wings / plumage · 3 comparison tables (no reading) ========== -->
+<section class="section" data-tab="urok" id="orni-anatomy">
+  <div class="section-hdr"><span class="section-num">01d · ORNITHOLOGY</span><h2>🪶 Form follows diet · 3 comparison tables + quick-check MCQ</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · fact tables + MCQ + reveal</span>
+  <p class="section-sub">Three one-glance tables. Not a text to read — a grid to memorise. Each row is one adaptation rule.</p>
+  <div class="card">
+
+    <h3 style="margin-top:6px">A · Beak × diet × example species</h3>
+    <div class="orni-grid" style="grid-template-columns:150px 1fr 1fr 1fr">
+      <div class="orni-h">Beak type</div><div class="orni-h">Shape</div><div class="orni-h">What it eats / how</div><div class="orni-h">Example species</div>
+      <div class="orni-habitat">Seed-eater</div><div>Short, conical, deep</div><div>Cracks husks; hawfinch ≈ 40 kg crush force</div><div>Finch · bunting · hawfinch</div>
+      <div class="orni-habitat">Insect-eater</div><div>Long, slender, tweezer-like</div><div>Picks aphids off leaves, snatches midges in flight</div><div>Warbler · flycatcher · tit</div>
+      <div class="orni-habitat">Nectar-feeder</div><div>Curved, narrow, matches flower shape</div><div>Hollow straw-tongue sips nectar</div><div>Sunbird (Old World) · hummingbird (New World)</div>
+      <div class="orni-habitat">Raptor</div><div>Curved upper mandible + hooked tip</div><div>Cuts flesh; main killing force = foot &amp; talon, not bill</div><div>Hawk · falcon · eagle</div>
+    </div>
+
+    <h3 style="margin-top:14px">B · Wing × flight style × example species</h3>
+    <div class="orni-grid" style="grid-template-columns:150px 1fr 1fr 1fr">
+      <div class="orni-h">Wing shape</div><div class="orni-h">Flight style</div><div class="orni-h">Why this shape works</div><div class="orni-h">Example species</div>
+      <div class="orni-habitat">Narrow + pointed</div><div>Fast, long-distance, continuous</div><div>Low drag at high speed</div><div>Swift · swallow · peregrine falcon</div>
+      <div class="orni-habitat">Short + rounded</div><div>Quick manoeuvres between trees</div><div>Instant acceleration, tight turns</div><div>Sparrowhawk · woodpecker</div>
+      <div class="orni-habitat">Broad + soaring</div><div>Riding thermals with little flapping</div><div>Big surface area catches rising warm air</div><div>Buzzard · eagle · vulture</div>
+    </div>
+
+    <h3 style="margin-top:14px">C · Plumage × function × example</h3>
+    <div class="orni-grid" style="grid-template-columns:150px 1fr 1fr 1fr">
+      <div class="orni-h">Logic</div><div class="orni-h">What it does</div><div class="orni-h">Who looks like what</div><div class="orni-h">Example</div>
+      <div class="orni-habitat">Cryptic</div><div>Hides the bird against its background</div><div>Browns, mottled greys, countershaded belly</div><div>Nightjar roosting on dead wood</div>
+      <div class="orni-habitat">Aposematic</div><div>Warns of toxicity</div><div>Bright red/yellow/orange contrast</div><div>Pitohui of New Guinea (feathers carry neurotoxin)</div>
+    </div>
+
+    <h3 style="margin-top:14px">Quick-check MCQ × 5</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which beak belongs to a seed-eater?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Long slender tweezer-like</button><button onclick="mcq(this,1)">Short conical crushing</button><button onclick="mcq(this,1)">Curved hooked</button><button onclick="mcq(this,1)">Straw-shaped curved</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>What does the main killing force come from in raptors?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Bill pressure</button><button onclick="mcq(this,2)">Wing speed</button><button onclick="mcq(this,2)">Foot and talon</button><button onclick="mcq(this,2)">Hover-dive impact</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>Which wing fits a bird of sudden short-distance manoeuvres between trees?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Short, rounded</button><button onclick="mcq(this,0)">Narrow, pointed</button><button onclick="mcq(this,0)">Broad, soaring</button><button onclick="mcq(this,0)">Long, angled</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>What is the function of <em>cryptic</em> plumage?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Signal toxicity</button><button onclick="mcq(this,2)">Attract a mate</button><button onclick="mcq(this,2)">Hide the bird against its background</button><button onclick="mcq(this,2)">Reduce heat loss</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">5.</span>The pitohui's bright red breast is an example of…</div><div class="mcq-opts"><button onclick="mcq(this,3)">Cryptic camouflage</button><button onclick="mcq(this,3)">Countershading</button><button onclick="mcq(this,3)">Sexual dimorphism</button><button onclick="mcq(this,3)">Aposematic warning colour</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>B</b> short conical · 2 <b>C</b> foot &amp; talon · 3 <b>A</b> short rounded · 4 <b>C</b> hide against background · 5 <b>D</b> aposematic warning colour.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · Gill &amp; Prum, <em>Ornithology</em> (4th ed., Freeman 2019); Birds of the World (Cornell Lab).</p>
+  </div>
+</section>
+
+<!-- ========== 01e · Dawn chorus · TIMELINE (visual, not reading) ========== -->
+<section class="section" data-tab="urok" id="orni-dawn-chorus">
+  <div class="section-hdr"><span class="section-num">01e · ORNITHOLOGY</span><h2>🌅 Dawn chorus · timeline + two mechanisms</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · timeline + 3 fact cards + MCQ</span>
+  <p class="section-sub">On a typical British spring morning, species join the chorus in this order. Times are minutes before (–) or after (+) sunrise.</p>
+  <style>
+    .orni-tl{position:relative;background:linear-gradient(90deg,#1a2a3a 0%,#4a6a84 55%,#f4c84b 92%,#ffe4a0 100%);border-radius:14px;padding:30px 20px 60px;margin:16px 0;color:#fff}
+    .orni-tl-axis{position:absolute;left:4%;right:4%;bottom:34px;height:3px;background:rgba(255,255,255,.4);border-radius:3px}
+    .orni-tl-mark{position:absolute;bottom:0;transform:translateX(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:rgba(255,255,255,.75)}
+    .orni-tl-mark::before{content:"";position:absolute;left:50%;bottom:34px;width:1px;height:8px;background:rgba(255,255,255,.4);transform:translateX(-50%)}
+    .orni-tl-pin{position:absolute;bottom:42px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+    .orni-tl-pin .dot{width:14px;height:14px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+    .orni-tl-pin .name{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);padding:3px 8px;border-radius:50px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    .orni-tl-pin.lvl2{bottom:88px}
+    .orni-fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+    .orni-fact{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px}
+    .orni-fact h4{font-family:var(--display);font-weight:800;font-size:.94rem;color:var(--accent-2);margin:0 0 4px 0}
+    .orni-fact p{font-size:.88rem;line-height:1.5;margin:0}
+  </style>
+  <div class="card">
+    <!-- Timeline: axis from -70 to +0 min, species pinned by typical start time -->
+    <div class="orni-tl">
+      <div style="font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:8px">Who sings when · minutes to sunrise</div>
+      <!-- pins; horizontal position in % of width from left -->
+      <div class="orni-tl-pin"      style="left:8%"><div class="name">Robin</div><div class="dot"></div></div>
+      <div class="orni-tl-pin lvl2" style="left:22%"><div class="name">Blackbird</div><div class="dot"></div></div>
+      <div class="orni-tl-pin"      style="left:28%"><div class="name">Song thrush</div><div class="dot"></div></div>
+      <div class="orni-tl-pin lvl2" style="left:45%"><div class="name">Wren</div><div class="dot"></div></div>
+      <div class="orni-tl-pin"      style="left:52%"><div class="name">Chaffinch</div><div class="dot"></div></div>
+      <div class="orni-tl-pin lvl2" style="left:70%"><div class="name">Great tit</div><div class="dot"></div></div>
+      <div class="orni-tl-pin"      style="left:85%"><div class="name">House sparrow</div><div class="dot"></div></div>
+
+      <div class="orni-tl-axis"></div>
+      <div class="orni-tl-mark" style="left:8%">−70 min</div>
+      <div class="orni-tl-mark" style="left:28%">−50 min</div>
+      <div class="orni-tl-mark" style="left:50%">−30 min</div>
+      <div class="orni-tl-mark" style="left:72%">−15 min</div>
+      <div class="orni-tl-mark" style="left:92%">☀ sunrise</div>
+    </div>
+
+    <!-- Three mechanism fact-cards -->
+    <div class="orni-fact-grid">
+      <div class="orni-fact">
+        <h4>📣 Mechanism 1 · sound propagation</h4>
+        <p>Still cool humid dawn air carries song further. The ground-level inversion layer reflects sound; wind and road noise are at a minimum.</p>
+      </div>
+      <div class="orni-fact">
+        <h4>🏴 Mechanism 2 · territorial signal</h4>
+        <p>The first males to sing announce presence to neighbours and quality to potential mates. Early singers are often the ones that survive and breed.</p>
+      </div>
+      <div class="orni-fact" style="border-left-color:var(--brand-2)">
+        <h4>🏙 Urban drift</h4>
+        <p>In loud cities, the dawn chorus has shifted <strong>≈20 min earlier</strong> over the last three decades — one of the clearest behavioural responses to human noise.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">MCQ × 4 · inference</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>What explains the robin's position at the start of the chorus?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Louder voice than other species</button><button onclick="mcq(this,2)">Smaller body size</button><button onclick="mcq(this,2)">Eyes that adapt more quickly to low light</button><button onclick="mcq(this,2)">Higher-pitched song</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>Which is NOT a mechanism given on this page for the dawn-chorus timing?</div><div class="mcq-opts"><button onclick="mcq(this,3)">Lower background noise at dawn</button><button onclick="mcq(this,3)">Better sound propagation in still, cool air</button><button onclick="mcq(this,3)">Territorial signalling to neighbouring males</button><button onclick="mcq(this,3)">Insect peak just after sunrise</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>What does the urban-noise finding suggest?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Fewer species now sing at dawn</button><button onclick="mcq(this,1)">The chorus has shifted earlier over three decades</button><button onclick="mcq(this,1)">Their songs have become shorter but louder</button><button onclick="mcq(this,1)">They no longer sing at all in central cities</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>What function do early-singing males most plausibly signal?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Survival and breeding quality</button><button onclick="mcq(this,0)">Location of food</button><button onclick="mcq(this,0)">An approaching predator</button><button onclick="mcq(this,0)">Changes in the weather</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>C</b> faster low-light adaptation · 2 <b>D</b> insect peak (not given) · 3 <b>B</b> chorus has shifted ~20 min earlier · 4 <b>A</b> survival and breeding quality.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · Catchpole &amp; Slater, <em>Bird Song</em> (CUP 2008) + Nemeth &amp; Brumm <em>Behavioral Ecology</em> (2010) on urban song shifts.</p>
+  </div>
+</section>
+
+<!-- ========== 01f · Citizen science · SCHEME COMPARISON TABLE ========== -->
+<section class="section" data-tab="urok" id="orni-citizen-science">
+  <div class="section-hdr"><span class="section-num">01f · ORNITHOLOGY</span><h2>📊 Citizen science · 3-scheme comparison grid</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · comparison table + fact card + MCQ + open + reveal</span>
+  <p class="section-sub">How three UK schemes collect and clean amateur bird data. Compare in the grid; one fact card explains the shared methodological problem.</p>
+  <div class="card">
+    <div class="orni-grid" style="grid-template-columns:140px 1fr 1fr 1fr 1fr">
+      <div class="orni-h">Scheme</div><div class="orni-h">Run by</div><div class="orni-h">Method</div><div class="orni-h">Strictness</div><div class="orni-h">Main limitation</div>
+      <div class="orni-habitat">Big Garden Birdwatch</div><div>RSPB</div><div>Count every species visiting 1 m² of garden for 1 hour on 1 late-Jan weekend</div><div>Low — any member of the public</div><div>Single one-hour window misses morning &amp; evening peaks</div>
+      <div class="orni-habitat">Breeding Bird Survey (BBS)</div><div>BTO</div><div>Walk 2 × 1-km transects through a randomly allocated square, twice between April &amp; June, in fixed distance bands</div><div>Medium — trained volunteers</div><div>Volunteer availability skews to south &amp; east England</div>
+      <div class="orni-habitat">BTO Ringing Scheme</div><div>BTO (licensed ringers)</div><div>Catch in mist nets &amp; funnel traps; ring, measure, release</div><div>High — licensed, scientifically supervised</div><div>Small sample of total population; mortality bias in recaptures</div>
+    </div>
+
+    <div class="orni-fact-grid">
+      <div class="orni-fact">
+        <h4>⚠ Shared problem · observer effort</h4>
+        <p>One keen observer in a species-rich garden produces more records than three inexperienced ones in a species-poor garden, even if real bird numbers are identical.</p>
+      </div>
+      <div class="orni-fact" style="border-left-color:var(--brand-2)">
+        <h4>🔧 How it's corrected</h4>
+        <p>Modern analyses treat each observer as a separate detection probability and average effort over repeated visits. Corrected trends for common species match professional-survey trends within a few per cent.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">Quick MCQ × 4</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which scheme uses randomly allocated 1-km transects walked twice a season?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Big Garden Birdwatch</button><button onclick="mcq(this,2)">BTO Ringing Scheme</button><button onclick="mcq(this,2)">Breeding Bird Survey</button><button onclick="mcq(this,2)">Garden BirdWatch</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>What is the shared main methodological problem the grid names?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Mis-identification of species</button><button onclick="mcq(this,1)">Observer effort varying between people and sites</button><button onclick="mcq(this,1)">Equipment differences between regions</button><button onclick="mcq(this,1)">Weather affecting detection rates</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>How well do carefully corrected citizen-science trends match professional ones for common species?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Within a few per cent</button><button onclick="mcq(this,0)">Over-report rare species by a factor of ten</button><button onclick="mcq(this,0)">Cannot be used for population research</button><button onclick="mcq(this,0)">Only in urban areas</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>Which scheme has the HIGHEST strictness in this grid?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Big Garden Birdwatch</button><button onclick="mcq(this,2)">Breeding Bird Survey</button><button onclick="mcq(this,2)">BTO Ringing Scheme</button><button onclick="mcq(this,2)">Garden BirdWatch</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>C</b> BBS · 2 <b>B</b> observer effort · 3 <b>A</b> within a few per cent · 4 <b>C</b> Ringing Scheme (licensed).</div></details>
+
+    <h3 style="margin-top:14px">Open · one strength + one limitation</h3>
+    <div class="write"><textarea placeholder="One strength + one limitation of Big Garden Birdwatch as a scientific method (~40 words)."></textarea></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal sample answer (after you've written)</summary><div class="keys">Strength: half-a-million one-hour counts on the same January weekend give unmatched spatial coverage for common garden species. Limitation: an untrained observer counting from a kitchen window undercounts secretive species and over-counts the loud ones; a single one-hour window also misses morning-and-evening activity peaks.</div></details>
+
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · <a href="https://www.bto.org/our-science/projects/breeding-bird-survey" target="_blank" rel="noopener">BTO BBS methods</a> + <a href="https://www.rspb.org.uk/whats-happening/big-garden-birdwatch" target="_blank" rel="noopener">RSPB Big Garden Birdwatch</a> reports.</p>
+  </div>
+</section>
+
+<!-- ========== 01g · Conservation · 6 SPECIES FACT CARDS ========== -->
+<section class="section" data-tab="urok" id="orni-conservation">
+  <div class="section-hdr"><span class="section-num">01g · ORNITHOLOGY</span><h2>🔴 BoCC5 red list · 6 species cards + 5 drivers</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · species cards + driver list + MCQ + reveal</span>
+  <p class="section-sub">Not a text — six fact cards and a drivers panel. BoCC5 (2021) places 70 of 245 regularly occurring species on the UK red list. Below: five on the red list + one amber success.</p>
+  <style>
+    .orni-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+    .orni-sp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;display:flex;flex-direction:column;gap:6px}
+    .orni-sp.red{border-top:5px solid #d9425a}
+    .orni-sp.amber{border-top:5px solid #e8a73a}
+    .orni-sp .name{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--accent-2);line-height:1.2}
+    .orni-sp .delta{font-family:var(--mono);font-size:1.1rem;font-weight:800;letter-spacing:.02em}
+    .orni-sp .delta.down{color:#c94a3e}
+    .orni-sp .delta.up{color:#3f8c52}
+    .orni-sp .status{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:50px;align-self:flex-start}
+    .orni-sp.red .status{background:rgba(217,66,90,.14);color:#a83347}
+    .orni-sp.amber .status{background:rgba(232,167,58,.18);color:#8b621f}
+    .orni-sp .driver{font-size:.84rem;line-height:1.5;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
+  </style>
+  <div class="card">
+    <div class="orni-cards">
+      <div class="orni-sp red"><span class="status">RED</span><div class="name">Turtle dove</div><div class="delta down">−98% since 1970</div><div class="driver"><strong>Main driver:</strong> hedgerow loss on migration route + hunting in southern Europe + habitat change on African wintering grounds.</div></div>
+      <div class="orni-sp red"><span class="status">RED</span><div class="name">Cuckoo</div><div class="delta down">−65% since 1970</div><div class="driver"><strong>Main driver:</strong> climate-driven mismatch with host-species nesting + insect decline en route in sub-Saharan Africa.</div></div>
+      <div class="orni-sp red"><span class="status">RED</span><div class="name">Swift</div><div class="delta down">−58% since 1995</div><div class="driver"><strong>Main driver:</strong> loss of eaves-cavity nest sites during roof renovation + aerial-insect decline over cities.</div></div>
+      <div class="orni-sp red"><span class="status">RED</span><div class="name">House sparrow</div><div class="delta down">long-term decline, –70% in cities</div><div class="driver"><strong>Main driver:</strong> fewer invertebrates for chicks + loss of untidy garden corners + lead/unleaded fuel chemistry changes.</div></div>
+      <div class="orni-sp red"><span class="status">RED</span><div class="name">Starling</div><div class="delta down">long decline, –66% since 1995</div><div class="driver"><strong>Main driver:</strong> reduced short-sward grassland for ground-feeding + pesticide-driven invertebrate decline on pasture.</div></div>
+      <div class="orni-sp amber"><span class="status">AMBER · recovery</span><div class="name">Bittern</div><div class="delta up">from 11 booming males (1997) to 228 (2023)</div><div class="driver"><strong>Why recovery:</strong> reedbed re-creation under EU LIFE schemes + wet-grassland management + protection of key RSPB reserves.</div></div>
+    </div>
+
+    <div class="orni-fact-grid" style="margin-top:4px">
+      <div class="orni-fact"><h4>🏞 Habitat loss</h4><p>Hedgerow removal on farms + drainage of wet meadows; leaves nesting cover for farmland birds too thin.</p></div>
+      <div class="orni-fact"><h4>🐛 Pesticides</h4><p>Reduce the insect biomass chicks need to fledge; neonicotinoids particularly implicated.</p></div>
+      <div class="orni-fact"><h4>🌡 Climate mismatch</h4><p>Caterpillar peak arrives before nesting time; broods underfed. Hits migratory warblers especially.</p></div>
+      <div class="orni-fact"><h4>🐈 Urban predation</h4><p>UK cats kill ≈27 M songbirds a year. Not the top driver for most species, but adds significant mortality on sparrows and tits.</p></div>
+      <div class="orni-fact"><h4>🪟 Glass collisions</h4><p>Reflective building glass kills several million birds a year in the UK, mostly young birds in autumn.</p></div>
+    </div>
+
+    <h3 style="margin-top:14px">MCQ × 5</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which organisation is NOT among the joint authors of BoCC5?</div><div class="mcq-opts"><button onclick="mcq(this,1)">RSPB</button><button onclick="mcq(this,1)">WWF</button><button onclick="mcq(this,1)">BTO</button><button onclick="mcq(this,1)">JNCC</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>How has the UK red list changed since the first assessment in 1996?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Halved</button><button onclick="mcq(this,2)">Stayed roughly constant</button><button onclick="mcq(this,2)">Doubled</button><button onclick="mcq(this,2)">Grown tenfold</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>Which driver listed above is a <strong>climate</strong> factor, not habitat loss?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Hedgerow removal on farms</button><button onclick="mcq(this,2)">Pesticide-driven insect decline</button><button onclick="mcq(this,2)">Mismatch between caterpillar peak and nesting time</button><button onclick="mcq(this,2)">Drainage of wet meadows</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>Which card on this page is a <strong>recovery</strong> example?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Turtle dove</button><button onclick="mcq(this,2)">Cuckoo</button><button onclick="mcq(this,2)">Bittern</button><button onclick="mcq(this,2)">Swift</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">5.</span>What do the house-sparrow and starling cards suggest?</div><div class="mcq-opts"><button onclick="mcq(this,1)">They are now extinct in the UK</button><button onclick="mcq(this,1)">They remain common in gardens but have been in long decline</button><button onclick="mcq(this,1)">They are increasing in rural areas and declining only in cities</button><button onclick="mcq(this,1)">They breed only on chalk grassland</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>B</b> WWF (not a BoCC5 author) · 2 <b>C</b> doubled since 1996 · 3 <b>C</b> caterpillar-peak mismatch · 4 <b>C</b> bittern · 5 <b>B</b> common in gardens but in long decline.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · <a href="https://britishbirds.co.uk/content/birds-conservation-concern-5" target="_blank" rel="noopener">British Birds · BoCC5 2021</a> + <a href="https://www.rspb.org.uk/birds-and-wildlife/advice/how-you-can-help-birds/the-state-of-birds-in-the-uk" target="_blank" rel="noopener">RSPB State of UK Birds</a>.</p>
+  </div>
+</section>
+
+<!-- ========== 01d · Bird anatomy & adaptation ========== -->
+<section class="section" data-tab="urok" id="orni-anatomy">
+  <div class="section-hdr"><span class="section-num">01d · ORNITHOLOGY</span><h2>🪶 Beaks, wings, plumage · form follows diet</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · Reading + 5 MCQ</span>
+  <div class="card">
+    <div class="passage">
+      <p class="p-title">Form follows diet</p>
+      <p>Look at a bird's beak and you often know what it eats. <strong>Seed-eaters</strong> such as finches and buntings have short, conical beaks built to crack husks; the hawfinch can apply pressure equal to about forty kilograms through its massive bill — enough to split a cherry stone. <strong>Insect-eaters</strong> such as warblers and flycatchers carry long, slender tweezer-like bills to pick aphids off leaves and catch midges in the air. <strong>Nectar-feeders</strong> — sunbirds in the Old World tropics, hummingbirds in the New — have hollow, straw-shaped tongues and curved beaks the shape of the flowers they visit. <strong>Raptors</strong> combine a curved upper mandible with a hooked tip; the bill is a cutting tool, not a crusher, and the main force comes from the foot and talon.</p>
+      <p>Wing shape is a similar fingerprint. <strong>Narrow, pointed wings</strong> — swifts, swallows, falcons — allow long-distance fast flight; <strong>short, rounded wings</strong> — sparrowhawks, woodpeckers — favour sudden manoeuvres between trees; <strong>broad soaring wings</strong> — buzzards, eagles — exploit rising thermals with almost no flapping. Plumage, finally, is coloured by two logics: <strong>cryptic</strong> patterns hide a bird from predators, while <strong>aposematic</strong> contrasts warn of toxicity, as in the bright red breast of the pitohui of New Guinea.</p>
+    </div>
+
+    <h3 style="margin-top:14px">MCQ × 5</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which beak shape belongs to a seed-eater?</div><div class="mcq-opts"><button onclick="mcq(this,1)">A long slender tweezer-like bill</button><button onclick="mcq(this,1)">A short conical crushing bill</button><button onclick="mcq(this,1)">A curved hooked raptor bill</button><button onclick="mcq(this,1)">A straw-shaped nectar bill</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>What is the main force in how raptors kill prey?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Bill pressure</button><button onclick="mcq(this,2)">Wing speed</button><button onclick="mcq(this,2)">Foot and talon</button><button onclick="mcq(this,2)">Hover-dive impact</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>Which wing shape fits a bird of sudden short-distance manoeuvres among trees?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Short, rounded</button><button onclick="mcq(this,0)">Narrow, pointed</button><button onclick="mcq(this,0)">Broad, soaring</button><button onclick="mcq(this,0)">Long, angled</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>What is the function of <em>cryptic</em> plumage?</div><div class="mcq-opts"><button onclick="mcq(this,2)">To signal toxicity to predators</button><button onclick="mcq(this,2)">To attract a mate</button><button onclick="mcq(this,2)">To hide the bird against its background</button><button onclick="mcq(this,2)">To reduce heat loss</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">5.</span>The pitohui's bright red breast is given as an example of…</div><div class="mcq-opts"><button onclick="mcq(this,3)">Cryptic camouflage</button><button onclick="mcq(this,3)">Countershading</button><button onclick="mcq(this,3)">Sexual dimorphism</button><button onclick="mcq(this,3)">Aposematic warning colour</button></div></div>
+
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · adapted from Gill &amp; Prum, <em>Ornithology</em> (4th ed., Freeman 2019) and the Birds of the World (Cornell Lab) species accounts.</p>
+  </div>
+</section>
+
+<!-- ========== 01e · Dawn chorus mechanics ========== -->
+<section class="section" data-tab="urok" id="orni-dawn-chorus">
+  <div class="section-hdr"><span class="section-num">01e · ORNITHOLOGY</span><h2>🌅 Dawn chorus · timing, physics, and why cities push it earlier</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · Reading + 4 inference MCQ</span>
+  <div class="card">
+    <div class="passage">
+      <p class="p-title">Why birds sing before sunrise</p>
+      <p>The dawn chorus is the burst of bird song that peaks about half an hour before sunrise and tapers off by full daylight. The order in which species join is highly consistent and surprisingly predictable. On a typical British spring morning the <strong>robin</strong> opens around seventy minutes before sunrise — its large eyes adapt faster to low light than those of smaller species. <strong>Blackbird</strong> and <strong>song thrush</strong> follow after about ten minutes; then <strong>wren</strong> and <strong>chaffinch</strong>; and by sunrise the full community is in song.</p>
+      <p>Why so early, and why so compressed? Two mechanisms dominate the current explanation. First, <em>sound propagation</em> is physically better in the still, cool, humid air of dawn: the inversion layer close to the ground reflects song farther, and background noise from wind and road traffic is at a minimum. Second, <em>male birds signal territorial presence</em> to neighbours and quality to potential mates; the first males to sing are often the ones most likely to survive and breed. One recent urban study has shown that in cities loud enough to mask the quietest species, the dawn chorus has gradually shifted an estimated twenty minutes earlier over the last three decades — a rare behavioural response to human noise that is already measurable at the species level.</p>
+    </div>
+
+    <h3 style="margin-top:14px">MCQ × 4 · inference</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>What explains the robin's position at the start of the chorus?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Louder voice than other species</button><button onclick="mcq(this,2)">Smaller body size</button><button onclick="mcq(this,2)">Eyes that adapt more quickly to low light</button><button onclick="mcq(this,2)">Higher-pitched song</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>Which of the following is NOT given in the text as a reason for the dawn-chorus timing?</div><div class="mcq-opts"><button onclick="mcq(this,3)">Lower background noise at dawn</button><button onclick="mcq(this,3)">Better sound propagation in still, cool air</button><button onclick="mcq(this,3)">Territorial signalling to neighbouring males</button><button onclick="mcq(this,3)">Insect peak just after sunrise</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>What does the urban-noise study suggest about city birds?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Fewer species now sing at dawn</button><button onclick="mcq(this,1)">The chorus has shifted earlier over three decades</button><button onclick="mcq(this,1)">Their songs have become louder but shorter</button><button onclick="mcq(this,1)">They no longer sing at all in central cities</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>What function do early-singing males most plausibly signal?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Survival and breeding quality</button><button onclick="mcq(this,0)">The location of food</button><button onclick="mcq(this,0)">An approaching predator</button><button onclick="mcq(this,0)">Changes in the weather</button></div></div>
+
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · adapted from Catchpole &amp; Slater, <em>Bird Song: Biological Themes and Variations</em> (CUP 2008), and Nemeth &amp; Brumm (<em>Behavioral Ecology</em> 2010) on urban song shifts.</p>
+  </div>
+</section>
+
+<!-- ========== 01f · Citizen science methodology ========== -->
+<section class="section" data-tab="urok" id="orni-citizen-science">
+  <div class="section-hdr"><span class="section-num">01f · ORNITHOLOGY</span><h2>📊 Citizen science · three UK schemes and the observer-effort problem</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · Reading + 4 MCQ + open</span>
+  <div class="card">
+    <div class="passage">
+      <p class="p-title">How amateur data is turned into population trends</p>
+      <p>Three major schemes between them collect most of the UK's amateur bird data. The <strong>Big Garden Birdwatch</strong>, organised by the RSPB, asks participants to count every species visiting one square metre of their garden for exactly one hour on a single late-January weekend. Over half a million households take part, producing the richest one-day snapshot of garden-bird populations in the world. The <strong>Breeding Bird Survey (BBS)</strong>, run by the BTO, is methodologically stricter: volunteers walk two one-kilometre transects through a randomly allocated square twice between April and June, recording every bird seen or heard within fixed distance bands. The <strong>BTO Ringing Scheme</strong> is a professional-amateur hybrid — several thousand licensed ringers catch, measure, and release birds under scientific supervision.</p>
+      <p>The methodological problem common to all three is <em>observer effort</em>. One keen observer in a species-rich garden produces more records than three inexperienced ones in a species-poor garden, even if the underlying bird numbers are the same. Modern analyses correct for this with statistical models that treat each observer as a separate detection probability, and with repeated visits that average out effort over time. Done carefully, citizen-science trends for common species match professional-survey trends within a few per cent.</p>
+    </div>
+
+    <h3 style="margin-top:14px">MCQ × 4</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which scheme uses randomly allocated 1-km transects walked twice a season?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Big Garden Birdwatch</button><button onclick="mcq(this,2)">BTO Ringing Scheme</button><button onclick="mcq(this,2)">Breeding Bird Survey (BBS)</button><button onclick="mcq(this,2)">Garden BirdWatch</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>Which of the following is the <strong>main</strong> methodological problem the text identifies?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Mis-identification of species</button><button onclick="mcq(this,1)">Observer effort varying between people and sites</button><button onclick="mcq(this,1)">Equipment differences between regions</button><button onclick="mcq(this,1)">Weather affecting detection rates</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>What claim does the text make about carefully corrected citizen-science trends?</div><div class="mcq-opts"><button onclick="mcq(this,0)">They match professional-survey trends for common species within a few per cent</button><button onclick="mcq(this,0)">They over-report rare species by a factor of ten</button><button onclick="mcq(this,0)">They cannot be used for population research</button><button onclick="mcq(this,0)">They are limited to urban areas</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>Which of these is a <strong>hybrid</strong> of professional and amateur participation?</div><div class="mcq-opts"><button onclick="mcq(this,3)">Big Garden Birdwatch</button><button onclick="mcq(this,3)">Breeding Bird Survey</button><button onclick="mcq(this,3)">Garden BirdWatch</button><button onclick="mcq(this,3)">BTO Ringing Scheme</button></div></div>
+
+    <h3 style="margin-top:14px">Open · name one strength and one limitation</h3>
+    <div class="write"><textarea placeholder="One strength + one limitation of Big Garden Birdwatch as a scientific method (~40 words)."></textarea></div>
+    <details class="key-box"><summary>Sample answer · reveal AFTER you write your own</summary><div class="keys">Strength: half-a-million one-hour counts on the same January weekend give unmatched spatial coverage for common garden species. Limitation: an untrained observer counting from a kitchen window undercounts secretive species and over-counts the loud ones; a single one-hour window also misses morning-and-evening activity peaks.</div></details>
+
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · adapted from <a href="https://www.bto.org/our-science/projects/breeding-bird-survey" target="_blank" rel="noopener">BTO Breeding Bird Survey</a> methods page and <a href="https://www.rspb.org.uk/whats-happening/big-garden-birdwatch" target="_blank" rel="noopener">RSPB Big Garden Birdwatch</a> reports.</p>
+  </div>
+</section>
+
+<!-- ========== 01g · Conservation · BoCC5 red list ========== -->
+<section class="section" data-tab="urok" id="orni-conservation">
+  <div class="section-hdr"><span class="section-num">01g · ORNITHOLOGY</span><h2>🔴 Birds of Conservation Concern · the UK red list and its drivers</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ornithology · Reading + 5 MCQ</span>
+  <div class="card">
+    <div class="passage">
+      <p class="p-title">BoCC5 and why the red list keeps growing</p>
+      <p>Every six years, four conservation organisations — RSPB, BTO, JNCC and the Rare Breeding Birds Panel — jointly review the UK list and sort each bird into a <strong>red</strong>, <strong>amber</strong> or <strong>green</strong> category. The current edition, BoCC5 (Birds of Conservation Concern 5, 2021), places 70 of the UK's 245 regularly occurring species on the red list — a figure that has doubled since the first assessment in 1996.</p>
+      <p>Red-listed species include the <strong>turtle dove</strong>, down 98% since 1970; the <strong>cuckoo</strong>, down 65%; the <strong>swift</strong>, down 58%; and the <strong>house sparrow</strong> and <strong>starling</strong>, both in long decline despite still being common in many gardens. Behind these headlines lie a small number of recurring drivers. <em>Habitat loss</em> — specifically the removal of hedgerows and the drainage of wet meadows — removes nesting cover for farmland birds. <em>Pesticides</em> reduce the insect biomass that chicks need to fledge. <em>Climate-driven mismatches</em> between caterpillar peaks and nesting times leave broods underfed. In cities, <em>cat predation</em> and <em>building-glass collisions</em> add several million deaths a year. Each driver is addressable in principle; in practice, recovery schemes have worked for some species — cirl bunting and bittern are modern successes — and failed for others.</p>
+    </div>
+
+    <h3 style="margin-top:14px">MCQ × 5</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which organisation is NOT listed as a joint author of BoCC5?</div><div class="mcq-opts"><button onclick="mcq(this,1)">RSPB</button><button onclick="mcq(this,1)">WWF</button><button onclick="mcq(this,1)">BTO</button><button onclick="mcq(this,1)">JNCC</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>The number of red-listed species in BoCC5 has:</div><div class="mcq-opts"><button onclick="mcq(this,2)">Halved since 1996</button><button onclick="mcq(this,2)">Stayed roughly constant since 1996</button><button onclick="mcq(this,2)">Doubled since 1996</button><button onclick="mcq(this,2)">Grown tenfold since 1996</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>Which driver described in the text is a <strong>climate</strong>-driven factor, not habitat loss?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Hedgerow removal on farms</button><button onclick="mcq(this,2)">Pesticide-driven insect decline</button><button onclick="mcq(this,2)">Mismatch between caterpillar peak and nesting time</button><button onclick="mcq(this,2)">Drainage of wet meadows</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>Which species is named in the text as a <strong>conservation success</strong>?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Turtle dove</button><button onclick="mcq(this,2)">Cuckoo</button><button onclick="mcq(this,2)">Bittern</button><button onclick="mcq(this,2)">Swift</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">5.</span>What does the text suggest about house sparrows and starlings?</div><div class="mcq-opts"><button onclick="mcq(this,1)">They are now extinct in the UK</button><button onclick="mcq(this,1)">They remain common in gardens but have been in long decline</button><button onclick="mcq(this,1)">They are increasing in rural areas but declining in cities</button><button onclick="mcq(this,1)">They only breed on the chalk grassland</button></div></div>
+
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · adapted from <a href="https://britishbirds.co.uk/content/birds-conservation-concern-5" target="_blank" rel="noopener">British Birds 2021 · BoCC5</a> and the <a href="https://www.rspb.org.uk/birds-and-wildlife/advice/how-you-can-help-birds/the-state-of-birds-in-the-uk" target="_blank" rel="noopener">RSPB State of UK Birds</a> annual report.</p>
+  </div>
+</section>
+
+<section class="section" data-tab="tofl" id="toefl-ctw">
+  <div class="section-hdr"><span class="section-num">02 · TOEFL READING</span><h2>Complete the Words × 10 · type the missing letters</h2></div>
   <img class="section-img" src="./assets/img/02-six-garden-birds.png" alt="Six garden birds for the Complete-the-Words drill" loading="lazy">
-  <p class="section-sub">TOEFL Reading Part 1 — все пропущенные слова из темы сад/птицы.</p>
+  <p class="section-sub">TOEFL Reading Part 1 (2026 format) — one connected passage of ~80 words. First sentence intact. 10 words have their second half removed; type just the missing letters into each gap. Case and extra spaces are ignored.</p>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Reading · CTW</span>
   <div class="card">
-    <div class="ctw-grid">
-      <div class="ctw"><span class="num">1.</span>The robin b__lt a tiny nest behind the ivy.<input data-ans="built"></div>
-      <div class="ctw"><span class="num">2.</span>Sparrows often ga__er in noisy flocks near the feeder.<input data-ans="gather"></div>
-      <div class="ctw"><span class="num">3.</span>Blue tits feed their young m__nly on caterpillars.<input data-ans="mainly"></div>
-      <div class="ctw"><span class="num">4.</span>A goldfinch has a bright red face and yellow wi__gs.<input data-ans="wings"></div>
-      <div class="ctw"><span class="num">5.</span>Many British birds m__r__te south in autumn.<input data-ans="migrate"></div>
-      <div class="ctw"><span class="num">6.</span>Owls hunt silently, thanks to their soft fea__ers.<input data-ans="feathers"></div>
-      <div class="ctw"><span class="num">7.</span>Blackbirds love to fo__ge among leaf litter.<input data-ans="forage"></div>
-      <div class="ctw"><span class="num">8.</span>The wren has a loud song despite its small s__ze.<input data-ans="size"></div>
-      <div class="ctw"><span class="num">9.</span>Hedge__ows provide shelter for many species.<input data-ans="hedgerows"></div>
-      <div class="ctw"><span class="num">10.</span>Fledglings often sit on the la__n while parents feed them.<input data-ans="lawn"></div>
-      <div class="ctw"><span class="num">11.</span>Chaffinches pr__fer wooded gardens with mature trees.<input data-ans="prefer"></div>
-      <div class="ctw"><span class="num">12.</span>Great tits can learn to open m__lk bottles — a famous British story.<input data-ans="milk"></div>
-      <div class="ctw"><span class="num">13.</span>The RSPB is the UK's leading bird conser__ation charity.<input data-ans="conservation"></div>
-      <div class="ctw"><span class="num">14.</span>A nut__ch walks head-down along tree trunks.<input data-ans="nuthatch"></div>
-      <div class="ctw"><span class="num">15.</span>Starlings form huge swi__ing clouds called murmurations.<input data-ans="swirling"></div>
-      <div class="ctw"><span class="num">16.</span>Robins are intensely terr__torial, especially in spring.<input data-ans="territorial"></div>
-      <div class="ctw"><span class="num">17.</span>Bird feeders attract species that would otherwise st__y hidden.<input data-ans="stay"></div>
-      <div class="ctw"><span class="num">18.</span>The dawn c__orus is loudest about half an hour before sunrise.<input data-ans="chorus"></div>
-      <div class="ctw"><span class="num">19.</span>Cuckoos lay eggs in the nests of smaller host sp__cies.<input data-ans="species"></div>
-      <div class="ctw"><span class="num">20.</span>Urban gardens can be surprisingly rich in bio__versity.<input data-ans="diversity"></div>
+    <div class="ctw" style="grid-column:1/-1;line-height:2.1;font-size:1rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px">
+      <p>British gardens attract a surprising variety of birds, from robins and blue tits to the occasional nuthatch. Regular watch<input data-ans="ers" style="width:4em" placeholder="letters"> at the feeders help the RSPB build an accur<input data-ans="ate" style="width:4em" placeholder="letters"> picture of popul<input data-ans="ation" style="width:5em" placeholder="letters"> trends. Resident volun<input data-ans="teers" style="width:5em" placeholder="letters"> record more sight<input data-ans="ings" style="width:5em" placeholder="letters"> across local hab<input data-ans="itat" style="width:5em" placeholder="letters"> than the staff of professional reser<input data-ans="ves" style="width:4em" placeholder="letters">, because counts shift with the season: in winter, ground-feed<input data-ans="ing" style="width:4em" placeholder="letters"> blackbirds are easier to see; in spring, territ<input data-ans="orial" style="width:5em" placeholder="letters"> song reveals species that otherwise stay hidd<input data-ans="en" style="width:4em" placeholder="letters">; and fledglings on the lawn often give away where parents are nesting.</p>
     </div>
-    <div style="margin-top:14px"><button class="check-btn" onclick="checkCTW(this)">Check All</button> <span class="score-badge"><span class="lbl">Score:</span> <span class="val ctw-score">0</span><span class="max">/20</span></span></div>
+    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <button class="check-btn" onclick="checkCTW(this)">Check All</button>
+      <span class="score-badge"><span class="lbl">Score:</span> <span class="val ctw-score">0</span><span class="max">/10</span></span>
+      <span style="font-size:.85rem;color:var(--muted)">Source · school-authored practice passage, adapted from RSPB <em>Garden BirdWatch</em> materials · <a href="https://www.rspb.org.uk/birds-and-wildlife/advice/gardening-for-wildlife/" target="_blank" rel="noopener">rspb.org.uk</a></span>
+    </div>
   </div>
 </section>
 
-<section class="section" id="toefl-daily">
+<section class="section" data-tab="tofl" id="toefl-daily">
   <div class="section-hdr"><span class="section-num">03 · TOEFL READING</span><h2>Read in Daily Life × 3 passages · 8 MCQ</h2></div>
   <img class="section-img" src="./assets/img/03-bird-feeder.png" alt="A classic British bird feeder hanging from an apple tree, blue tits and goldfinches queuing" loading="lazy">
   <p class="section-sub">Three short everyday-register texts: a bird-feeder product review, a garden centre poster, and a village newsletter notice.</p>
@@ -403,7 +799,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   <details class="key-box"><summary>Keys · Daily Life</summary><div class="keys"><b>1.</b> 2nd option &nbsp; <b>2.</b> Every three days &nbsp; <b>3.</b> Cracking + squirrel &nbsp; <b>4.</b> 1 Dec – 31 Jan &nbsp; <b>5.</b> Robin Special &nbsp; <b>6.</b> Lay a hedgerow &nbsp; <b>7.</b> Gloves and sturdy boots &nbsp; <b>8.</b> 12.30 p.m.</div></details>
 </section>
 
-<section class="section" id="toefl-acad1">
+<section class="section" data-tab="tofl" id="toefl-acad1">
   <div class="section-hdr"><span class="section-num">04 · TOEFL READING</span><h2>Academic Passage 1 · Urban Adaptation in the European Blackbird · 6 MCQ</h2></div>
   <img class="section-img" src="./assets/img/04-urban-blackbird.png" alt="A European blackbird (Turdus merula) singing from a lamp-post in a city park at dawn" loading="lazy">
   <p class="section-sub">TOEFL-style academic passage, ~400 words, biology register.</p>
@@ -428,7 +824,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-acad2">
+<section class="section" data-tab="tofl" id="toefl-acad2">
   <div class="section-hdr"><span class="section-num">05 · TOEFL READING</span><h2>Academic Passage 2 · Why Birds Sing at Dawn · 6 MCQ</h2></div>
   <img class="section-img" src="./assets/img/05-dawn-chorus.png" alt="Sunrise through a dewy British wood — dawn chorus of robins, wrens, blackbirds" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Reading · Academic</span>
@@ -453,7 +849,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-headings">
+<section class="section" data-tab="urok" id="ielts-headings">
   <div class="section-hdr"><span class="section-num">06 · IELTS READING</span><h2>Matching Headings × 6 · Hedgerow habitats</h2></div>
   <img class="section-img" src="./assets/img/06-hedgerows.png" alt="A dense British hedgerow in spring along a country lane, with hawthorn, blackthorn and bramble" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Reading · Matching Headings</span>
@@ -489,7 +885,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-tfns">
+<section class="section" data-tab="urok" id="ielts-tfns">
   <div class="section-hdr"><span class="section-num">07 · IELTS READING</span><h2>T / F / Not Given × 8 · Blue tit nesting behaviour</h2></div>
   <img class="section-img" src="./assets/img/02-six-garden-birds.png" alt="Blue tit — the subject of this T/F/NS passage" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Reading · T/F/NS</span>
@@ -510,7 +906,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-ynng">
+<section class="section" data-tab="urok" id="ielts-ynng">
   <div class="section-hdr"><span class="section-num">08 · IELTS READING</span><h2>Yes / No / Not Given × 6 · The case for feeding garden birds</h2></div>
   <img class="section-img" src="./assets/img/03-bird-feeder.png" alt="A bird feeder in use — the debate the writer joins in this opinion piece" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Reading · Y/N/NG</span>
@@ -529,7 +925,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-cr">
+<section class="section" data-tab="tofl" id="toefl-cr">
   <div class="section-hdr"><span class="section-num">09 · TOEFL LISTENING</span><h2>Choose a Response × 5 · short conversations about birds &amp; parks</h2></div>
   <img class="section-img" src="./assets/img/01-british-garden.png" alt="A British garden scene — context for the short-response conversations" loading="lazy">
   <p class="section-sub">Listen to each short line, pick the best natural reply.</p>
@@ -584,7 +980,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-conv">
+<section class="section" data-tab="tofl" id="toefl-conv">
   <div class="section-hdr"><span class="section-num">10 · TOEFL LISTENING</span><h2>Conversation · Booking a birdwatching tour · 5 MCQ</h2></div>
   <img class="section-img" src="./assets/img/07-birdwatching-tour.png" alt="A guided birdwatching walk at a reserve — wooden gate, meadow, people with binoculars" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · Conversation</span>
@@ -635,7 +1031,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-ann">
+<section class="section" data-tab="tofl" id="toefl-ann">
   <div class="section-hdr"><span class="section-num">11 · TOEFL LISTENING</span><h2>Announcement · RSPB reserve · 4 MCQ</h2></div>
   <img class="section-img" src="./assets/img/06-hedgerows.png" alt="An RSPB reserve landscape — paths and hedgerows mentioned in the announcement" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · Announcement</span>
@@ -671,7 +1067,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-talk">
+<section class="section" data-tab="tofl" id="toefl-talk">
   <div class="section-hdr"><span class="section-num">12 · TOEFL LISTENING</span><h2>Academic Talk · Robin territory &amp; song · 5 MCQ</h2></div>
   <img class="section-img" src="./assets/img/09-robin.png" alt="A European robin (Erithacus rubecula) perched on a garden spade handle, bold and alert" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · Academic Talk</span>
@@ -713,7 +1109,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-section1">
+<section class="section" data-tab="urok" id="ielts-section1">
   <div class="section-hdr"><span class="section-num">13 · IELTS LISTENING</span><h2>Section 1 · Form fill · Guided bird walk booking · 10 gaps</h2></div>
   <img class="section-img" src="./assets/img/07-birdwatching-tour.png" alt="A guided bird-walk at the reserve — the booking scenario" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Listening · Section 1</span>
@@ -739,7 +1135,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-section3">
+<section class="section" data-tab="urok" id="ielts-section3">
   <div class="section-hdr"><span class="section-num">14 · IELTS LISTENING</span><h2>Section 3 · Discussion · Bird survey methodology · 6 MCQ</h2></div>
   <img class="section-img" src="./assets/img/08-bird-survey.png" alt="A student volunteer with a clipboard walking a transect at dawn, counting bird songs" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Listening · Section 3</span>
@@ -785,10 +1181,10 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="shadow-sentences">
+<section class="section" data-tab="urok" id="shadow-sentences">
   <div class="section-hdr"><span class="section-num">15 · 🎤 SHADOWING</span><h2>Listen &amp; Repeat × 10 sentences · native rhythm, record your voice</h2></div>
   <img class="section-img" src="./assets/img/09-robin.png" alt="A robin on a garden spade — rhythm partner for your shadow sentences" loading="lazy">
-  <p class="section-sub">Это твоя главная боль. Процесс: ▶ Play — пауза — 🔴 Rec — повтори вслух — ⏹ Stop — ▶ Play back и сравни. Цель — ритм и weak-forms, не идеальное произношение каждой фонемы.</p>
+  <p class="section-sub">This is your sticking point — do not skip it. Process: ▶ Play — pause — 🔴 Rec — repeat aloud — ⏹ Stop — ▶ Play back and compare. The target is rhythm and weak-forms, not a perfect realisation of every phoneme.</p>
   <span class="type-badge"><span class="num">S</span>Shadowing · Listen &amp; Repeat</span>
   <div class="card">
 
@@ -815,10 +1211,10 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="shadow-paragraph">
+<section class="section" data-tab="urok" id="shadow-paragraph">
   <div class="section-hdr"><span class="section-num">16 · 🎤 SHADOWING</span><h2>Paragraph shadow · 45 seconds · Nat Geo narration style</h2></div>
   <img class="section-img" src="./assets/img/05-dawn-chorus.png" alt="Dawn in a British wood — the scene of the shadowing paragraph" loading="lazy">
-  <p class="section-sub">Слушай и говори ОДНОВРЕМЕННО с диктором — не ждёшь конца фразы. Начни с одной пробы на 30%, потом догоняй темп.</p>
+  <p class="section-sub">Speak <em>at the same time</em> as the narrator — do not wait until the end of a phrase. Start with one pass at 30% volume, then catch the full tempo on the second attempt.</p>
   <span class="type-badge"><span class="num">S</span>Shadowing · Paragraph</span>
   <div class="card">
     <div class="shadow-row">
@@ -830,11 +1226,11 @@ footer a{color:var(--accent-2);text-decoration:underline}
         <span class="status">target: stay within ½ beat of narrator</span>
       </div>
     </div>
-    <div class="strategy"><strong>Что проверяем:</strong> weak-forms <em>of / to / at / for</em> (должны звучать как /əv/ /tə/ /ət/ /fə/), link "far_louder", не обрывать фразы <em>через</em> запятые.</div>
+    <div class="strategy"><strong>What we listen for:</strong> weak-forms <em>of / to / at / for</em> (should sound like /əv/ /tə/ /ət/ /fə/); the link "far_louder"; and keeping the phrase intact across commas instead of chopping it up.</div>
   </div>
 </section>
 
-<section class="section" id="shadow-pron">
+<section class="section" data-tab="urok" id="shadow-pron">
   <div class="section-hdr"><span class="section-num">17 · 🎤 SHADOWING</span><h2>Pronunciation drill · minimal pairs + weak-form prepositions</h2></div>
   <span class="type-badge"><span class="num">S</span>Shadowing · Pronunciation</span>
   <div class="card">
@@ -851,7 +1247,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="prep1">
+<section class="section" data-tab="urok" id="prep1">
   <div class="section-hdr"><span class="section-num">18 · PREPOSITIONS · DRILL 1 / 5</span><h2>Gap-fill × 15 · prepositions of place B1-B2</h2></div>
   <img class="section-img" src="./assets/img/03-bird-feeder.png" alt="Garden feeder scene — many prepositions of place in context" loading="lazy">
   <p class="section-sub">Bank: on · in · at · above · among · beside · behind · over · around · beneath · across · between · inside · near · through</p>
@@ -877,7 +1273,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="prep2">
+<section class="section" data-tab="urok" id="prep2">
   <div class="section-hdr"><span class="section-num">19 · PREPOSITIONS · DRILL 2 / 5</span><h2>Drag preps into collocations × 10</h2></div>
   <p class="section-sub">Click a chip, then click a slot. Used chips grey out.</p>
   <div class="card">
@@ -909,7 +1305,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="prep3">
+<section class="section" data-tab="urok" id="prep3">
   <div class="section-hdr"><span class="section-num">20 · PREPOSITIONS · DRILL 3 / 5</span><h2>Translate RU → EN × 10 · focus on prepositions</h2></div>
   <img class="section-img" src="./assets/img/02-six-garden-birds.png" alt="Six garden birds — the species you'll translate about" loading="lazy">
   <div class="card">
@@ -928,7 +1324,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="prep4">
+<section class="section" data-tab="urok" id="prep4">
   <div class="section-hdr"><span class="section-num">21 · PREPOSITIONS · DRILL 4 / 5</span><h2>Correct the mistake × 10 · click the wrong preposition, type the fix</h2></div>
   <div class="card">
     <div class="correct-row"><div class="sentence"><span class="num">1.</span>The robin perched <span class="word" onclick="selWord(this)">in</span> the garden fence.</div><div class="fix"><input placeholder="correct prep" data-ans="on"><button class="check-btn" onclick="checkCorrect(this)">Check</button></div></div>
@@ -944,7 +1340,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="prep5">
+<section class="section" data-tab="urok" id="prep5">
   <div class="section-hdr"><span class="section-num">22 · PREPOSITIONS · DRILL 5 / 5</span><h2>Phrasal verbs with birds × 10 · match verb to meaning</h2></div>
   <img class="section-img" src="./assets/img/01-british-garden.png" alt="British garden setting for bird phrasal verbs" loading="lazy">
   <div class="card">
@@ -975,7 +1371,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="articles1">
+<section class="section" data-tab="urok" id="articles1">
   <div class="section-hdr"><span class="section-num">23 · ARTICLES · DRILL 1 / 2</span><h2>Gap-fill × 12 · zero / a / the with species &amp; generalisations</h2></div>
   <img class="section-img" src="./assets/img/04-urban-blackbird.png" alt="Species in context — a blackbird on a lamp-post, useful for article choice" loading="lazy">
   <p class="section-sub">Type <b>a</b>, <b>the</b>, or <b>—</b> (for zero article).</p>
@@ -999,7 +1395,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="articles2">
+<section class="section" data-tab="urok" id="articles2">
   <div class="section-hdr"><span class="section-num">24 · ARTICLES · DRILL 2 / 2</span><h2>Transformation × 10 · rewrite the sentence with the correct article</h2></div>
   <div class="card">
     <div class="translate-row"><div class="ru"><span class="num">1.</span>Rewrite with generic article: "Blue tit is small bird." → <em>(correct the article use)</em></div><input data-ans="the blue tit is a small bird."></div>
@@ -1016,29 +1412,29 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="idioms1">
+<section class="section" data-tab="urok" id="idioms1">
   <div class="section-hdr"><span class="section-num">25 · IDIOMS · BAND 8-9</span><h2>Bird idioms × 12 · flip to reveal</h2></div>
   <img class="section-img" src="./assets/img/09-robin.png" alt="A robin — the bird most referenced in English idioms" loading="lazy">
   <p class="section-sub">Click any card to flip. Memorize and reuse in Speaking P2/P3.</p>
   <div class="card">
     <div class="flip-grid">
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">a little bird told me</div><div class="f-back"><span class="ru">мне тут нашептали / сорока на хвосте принесла</span>used when you don't want to reveal your source · <em>A little bird told me you got the scholarship.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">the early bird catches the worm</div><div class="f-back"><span class="ru">кто рано встаёт, тому бог подаёт</span>success comes to those who act first · <em>I always revise at 6 a.m. — the early bird catches the worm.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">kill two birds with one stone</div><div class="f-back"><span class="ru">одним выстрелом двух зайцев</span>achieve two goals with one action · <em>Walking to work kills two birds with one stone — exercise and commute.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">birds of a feather flock together</div><div class="f-back"><span class="ru">рыбак рыбака видит издалека</span>similar people stay together · <em>They're all history-of-art graduates — birds of a feather flock together.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">a bird in the hand is worth two in the bush</div><div class="f-back"><span class="ru">лучше синица в руках, чем журавль в небе</span>a certain small gain beats a doubtful big one · <em>Take the job offer — a bird in the hand is worth two in the bush.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">as free as a bird</div><div class="f-back"><span class="ru">свободен как птица</span>completely free · <em>After submitting the thesis I felt as free as a bird.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">to take someone under your wing</div><div class="f-back"><span class="ru">взять под крыло</span>guide / mentor a less-experienced person · <em>My professor took me under her wing in my first year.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">to watch like a hawk</div><div class="f-back"><span class="ru">следить как ястреб / зорко</span>observe closely · <em>The invigilators watched the candidates like hawks.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">as proud as a peacock</div><div class="f-back"><span class="ru">важный как павлин</span>very proud · <em>He walked out of the interview as proud as a peacock.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">a night owl</div><div class="f-back"><span class="ru">полуночник / сова</span>someone who prefers late hours · <em>I write best as a night owl, between midnight and three.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">to have a bird's-eye view</div><div class="f-back"><span class="ru">с высоты птичьего полёта / общая панорама</span>a broad overview · <em>The intro chapter gives a bird's-eye view of the field.</em></div></div>
-      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">chickens come home to roost</div><div class="f-back"><span class="ru">что посеешь, то и пожнёшь / аукнется</span>past actions return as consequences · <em>Years of ignoring maintenance — the chickens finally came home to roost.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">a little bird told me</div><div class="f-back">used when you don't want to reveal your source · <em>A little bird told me you got the scholarship.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">the early bird catches the worm</div><div class="f-back">success comes to those who act first · <em>I always revise at 6 a.m. — the early bird catches the worm.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">kill two birds with one stone</div><div class="f-back">achieve two goals with one action · <em>Walking to work kills two birds with one stone — exercise and commute.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">birds of a feather flock together</div><div class="f-back">similar people stay together · <em>They're all history-of-art graduates — birds of a feather flock together.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">a bird in the hand is worth two in the bush</div><div class="f-back">a certain small gain beats a doubtful big one · <em>Take the job offer — a bird in the hand is worth two in the bush.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">as free as a bird</div><div class="f-back">completely free · <em>After submitting the thesis I felt as free as a bird.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">to take someone under your wing</div><div class="f-back">guide / mentor a less-experienced person · <em>My professor took me under her wing in my first year.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">to watch like a hawk</div><div class="f-back">observe closely · <em>The invigilators watched the candidates like hawks.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">as proud as a peacock</div><div class="f-back">very proud · <em>He walked out of the interview as proud as a peacock.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">a night owl</div><div class="f-back">someone who prefers late hours · <em>I write best as a night owl, between midnight and three.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">to have a bird's-eye view</div><div class="f-back">a broad overview · <em>The intro chapter gives a bird's-eye view of the field.</em></div></div>
+      <div class="flip" onclick="this.classList.toggle('open')"><div class="f-front">chickens come home to roost</div><div class="f-back">past actions return as consequences · <em>Years of ignoring maintenance — the chickens finally came home to roost.</em></div></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="idioms2">
+<section class="section" data-tab="urok" id="idioms2">
   <div class="section-hdr"><span class="section-num">26 · IDIOMS · GAP-FILL × 12</span><h2>Use the same idioms in context</h2></div>
   <div class="card">
     <div class="form-fill" style="line-height:2.4">
@@ -1059,7 +1455,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="colls1">
+<section class="section" data-tab="urok" id="colls1">
   <div class="section-hdr"><span class="section-num">27 · COLLOCATIONS · B2-C1</span><h2>Nature &amp; observation collocations × 15 · flip</h2></div>
   <img class="section-img" src="./assets/img/06-hedgerows.png" alt="Hedgerow habitat — context for the nature collocations" loading="lazy">
   <div class="card">
@@ -1083,7 +1479,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="colls2">
+<section class="section" data-tab="urok" id="colls2">
   <div class="section-hdr"><span class="section-num">28 · COLLOCATIONS · GAP-FILL × 12</span><h2>Use the collocations in sentences</h2></div>
   <img class="section-img" src="./assets/img/10-citizen-science.png" alt="Citizen-science birdwatching — many of these collocations in action" loading="lazy">
   <div class="card">
@@ -1105,11 +1501,11 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-bas">
-  <div class="section-hdr"><span class="section-num">29 · TOEFL WRITING</span><h2>Build a Sentence × 10 · use the given word</h2></div>
+<section class="section" data-tab="urok" id="toefl-vocab-in-use">
+  <div class="section-hdr"><span class="section-num">29 · VOCABULARY IN USE</span><h2>Vocabulary in Use × 10 · write one sentence per keyword</h2></div>
   <img class="section-img" src="./assets/img/01-british-garden.png" alt="British garden — source context for your 10 sentences" loading="lazy">
-  <p class="section-sub">Each item gives a prompt word in CAPS. Write one sentence using it, bird-themed.</p>
-  <span class="type-badge toefl"><span class="num">T</span>TOEFL Writing · Build-a-Sentence</span>
+  <p class="section-sub">Each item gives a prompt word in CAPS. Write one natural sentence that uses it, bird-themed. <em>This is school vocabulary practice, not the TOEFL Build-a-Sentence task — the real ETS task uses token re-ordering (see §29a below).</em></p>
+  <span class="type-badge toefl"><span class="num">V</span>Vocabulary practice · open answers</span>
   <div class="card">
     <div class="translate-row"><div class="ru"><span class="num">1.</span>PERCH (v)</div><input placeholder="your sentence"></div>
     <div class="translate-row"><div class="ru"><span class="num">2.</span>HEDGEROW</div><input placeholder="your sentence"></div>
@@ -1125,8 +1521,164 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-email">
-  <div class="section-hdr"><span class="section-num">29b · TOEFL WRITING</span><h2>Email · 7 min · 100–150 words · to the RSPB survey coordinator</h2></div>
+<section class="section" data-tab="tofl" id="toefl-bas">
+  <div class="section-hdr"><span class="section-num">29a · TOEFL WRITING</span><h2>Build a Sentence × 5 · re-order the tokens</h2></div>
+  <p class="section-sub">TOEFL 2026 · Writing Task 1 (official ETS task name). You see one intact sentence (context) and a second sentence with its words in the wrong order. Click a token, then click the slot where it belongs. Reset and try again if needed. Open <b>👁 Reveal target</b> only after you have checked.</p>
+  <span class="type-badge toefl"><span class="num">T</span>TOEFL Writing · Build a Sentence</span>
+  <div class="card">
+    <!-- BAS 1 -->
+    <div class="drag-zone">
+      <div class="builder-prompt" style="font-weight:700;color:var(--accent);margin-bottom:6px">1. <em>Context:</em> The team came back to the same gardens every weekend. Why?</div>
+      <div class="drag-bank">
+        <span class="chip" onclick="dragChip(this)">counts</span>
+        <span class="chip" onclick="dragChip(this)">see</span>
+        <span class="chip" onclick="dragChip(this)">to</span>
+        <span class="chip" onclick="dragChip(this)">wanted</span>
+        <span class="chip" onclick="dragChip(this)">They</span>
+        <span class="chip" onclick="dragChip(this)">the</span>
+        <span class="chip" onclick="dragChip(this)">stayed</span>
+        <span class="chip" onclick="dragChip(this)">consistent.</span>
+        <span class="chip" onclick="dragChip(this)">if</span>
+      </div>
+      <div class="drag-item" style="line-height:2.2">
+        <span class="slot" data-ans="They" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="wanted" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="to" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="see" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="if" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="the" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="counts" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="stayed" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="consistent." onclick="dropChip(this)">___</span>
+      </div>
+      <div style="margin-top:10px"><button class="check-btn" onclick="checkDrag(this)">Check</button> <button class="check-btn" style="background:var(--muted);margin-left:6px" onclick="resetDrag(this)">Reset</button></div>
+      <details class="key-box" style="margin-top:10px"><summary>👁 Reveal target</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">They wanted to see if the counts stayed consistent.</div></details>
+    </div>
+
+    <!-- BAS 2 -->
+    <div class="drag-zone">
+      <div class="builder-prompt" style="font-weight:700;color:var(--accent);margin-bottom:6px">2. <em>Context:</em> You've tried uploading six times and the portal keeps crashing. The coordinator replies:</div>
+      <div class="drag-bank">
+        <span class="chip" onclick="dragChip(this)">email</span>
+        <span class="chip" onclick="dragChip(this)">a</span>
+        <span class="chip" onclick="dragChip(this)">PDF</span>
+        <span class="chip" onclick="dragChip(this)">of</span>
+        <span class="chip" onclick="dragChip(this)">sheet</span>
+        <span class="chip" onclick="dragChip(this)">could</span>
+        <span class="chip" onclick="dragChip(this)">count</span>
+        <span class="chip" onclick="dragChip(this)">instead.</span>
+        <span class="chip" onclick="dragChip(this)">You</span>
+        <span class="chip" onclick="dragChip(this)">your</span>
+      </div>
+      <div class="drag-item" style="line-height:2.2">
+        <span class="slot" data-ans="You" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="could" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="email" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="a" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="PDF" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="of" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="your" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="count" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="sheet" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="instead." onclick="dropChip(this)">___</span>
+      </div>
+      <div style="margin-top:10px"><button class="check-btn" onclick="checkDrag(this)">Check</button> <button class="check-btn" style="background:var(--muted);margin-left:6px" onclick="resetDrag(this)">Reset</button></div>
+      <details class="key-box" style="margin-top:10px"><summary>👁 Reveal target</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">You could email a PDF of your count sheet instead.</div></details>
+    </div>
+
+    <!-- BAS 3 -->
+    <div class="drag-zone">
+      <div class="builder-prompt" style="font-weight:700;color:var(--accent);margin-bottom:6px">3. <em>Context:</em> Urban gardens often show surprisingly high bird diversity. Why?</div>
+      <div class="drag-bank">
+        <span class="chip" onclick="dragChip(this)">Mature</span>
+        <span class="chip" onclick="dragChip(this)">trees</span>
+        <span class="chip" onclick="dragChip(this)">and</span>
+        <span class="chip" onclick="dragChip(this)">dense</span>
+        <span class="chip" onclick="dragChip(this)">shrubs</span>
+        <span class="chip" onclick="dragChip(this)">offer</span>
+        <span class="chip" onclick="dragChip(this)">varied</span>
+        <span class="chip" onclick="dragChip(this)">habitat.</span>
+      </div>
+      <div class="drag-item" style="line-height:2.2">
+        <span class="slot" data-ans="Mature" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="trees" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="and" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="dense" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="shrubs" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="offer" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="varied" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="habitat." onclick="dropChip(this)">___</span>
+      </div>
+      <div style="margin-top:10px"><button class="check-btn" onclick="checkDrag(this)">Check</button> <button class="check-btn" style="background:var(--muted);margin-left:6px" onclick="resetDrag(this)">Reset</button></div>
+      <details class="key-box" style="margin-top:10px"><summary>👁 Reveal target</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">Mature trees and dense shrubs offer varied habitat.</div></details>
+    </div>
+
+    <!-- BAS 4 -->
+    <div class="drag-zone">
+      <div class="builder-prompt" style="font-weight:700;color:var(--accent);margin-bottom:6px">4. <em>Context:</em> Birdwatchers say summer counts are harder than spring counts. A classmate explains:</div>
+      <div class="drag-bank">
+        <span class="chip" onclick="dragChip(this)">Dense</span>
+        <span class="chip" onclick="dragChip(this)">foliage</span>
+        <span class="chip" onclick="dragChip(this)">hides</span>
+        <span class="chip" onclick="dragChip(this)">them</span>
+        <span class="chip" onclick="dragChip(this)">even</span>
+        <span class="chip" onclick="dragChip(this)">when</span>
+        <span class="chip" onclick="dragChip(this)">they</span>
+        <span class="chip" onclick="dragChip(this)">are</span>
+        <span class="chip" onclick="dragChip(this)">singing</span>
+        <span class="chip" onclick="dragChip(this)">nearby.</span>
+      </div>
+      <div class="drag-item" style="line-height:2.2">
+        <span class="slot" data-ans="Dense" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="foliage" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="hides" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="them" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="even" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="when" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="they" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="are" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="singing" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="nearby." onclick="dropChip(this)">___</span>
+      </div>
+      <div style="margin-top:10px"><button class="check-btn" onclick="checkDrag(this)">Check</button> <button class="check-btn" style="background:var(--muted);margin-left:6px" onclick="resetDrag(this)">Reset</button></div>
+      <details class="key-box" style="margin-top:10px"><summary>👁 Reveal target</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">Dense foliage hides them even when they are singing nearby.</div></details>
+    </div>
+
+    <!-- BAS 5 -->
+    <div class="drag-zone">
+      <div class="builder-prompt" style="font-weight:700;color:var(--accent);margin-bottom:6px">5. <em>Context:</em> Citizen-science data covers a huge area, but there is a catch. What is it?</div>
+      <div class="drag-bank">
+        <span class="chip" onclick="dragChip(this)">Observer</span>
+        <span class="chip" onclick="dragChip(this)">effort</span>
+        <span class="chip" onclick="dragChip(this)">varies</span>
+        <span class="chip" onclick="dragChip(this)">widely</span>
+        <span class="chip" onclick="dragChip(this)">across</span>
+        <span class="chip" onclick="dragChip(this)">different</span>
+        <span class="chip" onclick="dragChip(this)">regions</span>
+        <span class="chip" onclick="dragChip(this)">of</span>
+        <span class="chip" onclick="dragChip(this)">the</span>
+        <span class="chip" onclick="dragChip(this)">country.</span>
+      </div>
+      <div class="drag-item" style="line-height:2.2">
+        <span class="slot" data-ans="Observer" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="effort" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="varies" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="widely" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="across" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="different" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="regions" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="of" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="the" onclick="dropChip(this)">___</span>
+        <span class="slot" data-ans="country." onclick="dropChip(this)">___</span>
+      </div>
+      <div style="margin-top:10px"><button class="check-btn" onclick="checkDrag(this)">Check</button> <button class="check-btn" style="background:var(--muted);margin-left:6px" onclick="resetDrag(this)">Reset</button></div>
+      <details class="key-box" style="margin-top:10px"><summary>👁 Reveal target</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">Observer effort varies widely across different regions of the country.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-tab="tofl" id="toefl-email">
+  <div class="section-hdr"><span class="section-num">29b · TOEFL WRITING</span><h2>Email · 7 min · to the RSPB survey coordinator</h2></div>
   <img class="section-img" src="./assets/img/10-citizen-science.png" alt="A citizen-scientist counting birds — the context of your email to the coordinator" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Writing · Email</span>
   <div class="card">
@@ -1139,19 +1691,19 @@ footer a{color:var(--accent-2);text-decoration:underline}
         <li>Ask about an alternative way to submit before the deadline.</li>
       </ul>
     </div>
-    <div class="writing-box"><textarea placeholder="Dear Rachel, ... (100–150 words)"></textarea><div class="w-meter">Words: <b class="w-count">0</b> / target 100–150</div></div>
-    <details class="key-box"><summary>Band 5 model (≈128 words) · reveal AFTER you write your own</summary><div class="keys" style="font-family:var(--body);font-size:.95rem;line-height:1.65;letter-spacing:0">
+    <div class="writing-box"><textarea placeholder="Dear Rachel, ..."></textarea><div class="w-meter">Words: <b class="w-count">0</b> · school target 100–150 (ETS publishes no word gate for Email; instruction is "write as much as you can in complete sentences")</div></div>
+    <details class="key-box"><summary>Sample response (≈128 words) · reveal AFTER you write your own</summary><div class="keys" style="font-family:var(--body);font-size:.95rem;line-height:1.65;letter-spacing:0">
       <p>Dear Rachel,</p>
       <p>I am writing about my Big Garden Birdwatch submission, which is due this Sunday at midnight. As you may remember, my garden sits on the edge of a farmland area that the briefing described as <em>under-sampled</em>, so I know these counts matter for this year's dataset.</p>
       <p>Over the past week I have tried to upload my records through the portal at least six times, from two different browsers and both a laptop and a phone. Each attempt ends with the same message: <q>Session expired — please log in again.</q> I have cleared cookies and reset my password, but the error returns within a minute.</p>
       <p>Could I email you the completed count sheet as a PDF, or is there a back-up upload link I could use instead? Thank you for your help.</p>
       <p>Best wishes,<br>Varya Sules</p>
-      <p style="margin-top:10px;color:var(--muted);font-size:.86rem"><b>Why Band 5:</b> all three points covered; polite register with greeting + sign-off; concrete detail (two browsers, two devices, exact error quote, number of attempts, remedial steps already taken); clear ask <em>with a fallback</em>. Sentence variety (participial <em>which is due</em>; present perfect <em>have tried</em>; conditional <em>Could I</em>). No grammar slips. <b>Push to 6:</b> add one closing goodwill line (<em>Many thanks in advance — happy to hop on a quick call if easier.</em>)</p>
+      <p style="margin-top:10px;color:var(--muted);font-size:.86rem"><b>Teacher notes.</b> Strengths: all three task points covered; polite register with greeting + sign-off; concrete detail (two browsers, two devices, exact error quote, number of attempts, remedial steps already taken); clear ask with a fallback; sentence variety (participial <em>which is due</em>; present perfect <em>have tried</em>; conditional <em>Could I</em>). Next steps: one goodwill closer (<em>Many thanks in advance — happy to hop on a quick call if easier.</em>) would round the tone off. <b>ETS Writing rubric is 0–5 per task; the overall test is banded 1–6</b> — this sample would sit in the upper half of that rubric, but the specific score is a holistic judgement, not a formula.</p>
     </div></details>
   </div>
 </section>
 
-<section class="section" id="ielts-task1">
+<section class="section" data-tab="urok" id="ielts-task1">
   <div class="section-hdr"><span class="section-num">30 · IELTS WRITING TASK 1</span><h2>Bar chart · UK garden bird population trends 1995 – 2025 · ≥ 150 words</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Writing · Task 1</span>
   <div class="card">
@@ -1204,7 +1756,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-task2">
+<section class="section" data-tab="urok" id="ielts-task2">
   <div class="section-hdr"><span class="section-num">31 · IELTS WRITING TASK 2</span><h2>Opinion essay · Urban biodiversity · ≥ 250 words</h2></div>
   <img class="section-img" src="./assets/img/01-british-garden.png" alt="A British suburban garden — the very biodiversity you'll argue about" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Writing · Task 2</span>
@@ -1223,7 +1775,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="toefl-discuss">
+<section class="section" data-tab="tofl" id="toefl-discuss">
   <div class="section-hdr"><span class="section-num">32 · TOEFL WRITING</span><h2>Academic Discussion · 10 min · 100 + words</h2></div>
   <img class="section-img" src="./assets/img/10-citizen-science.png" alt="Citizen-science data collection — the subject of this academic discussion" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Writing · Academic Discussion</span>
@@ -1233,30 +1785,31 @@ footer a{color:var(--accent-2);text-decoration:underline}
       <strong>Sofia:</strong> I think the data-quality concern is overdone — researchers can model observer skill statistically, and the sheer size of the dataset compensates.<br><br>
       <strong>Marco:</strong> I partly agree, but I'd worry about bias: more volunteers live near cities, so rural areas are under-sampled.
     </div>
-    <div class="writing-box"><textarea placeholder="Write a 100+ word reply that references BOTH classmates and adds your own point."></textarea><div class="w-meter">Words: <b class="w-count">0</b> / target 100+</div></div>
-    <details class="key-box"><summary>Sample reply (110 w)</summary><div class="keys">
-      I find Sofia's point more convincing overall, but Marco's objection is a crucial caveat. Modern citizen-science datasets are big enough — Garden BirdWatch, for instance, draws on over 15,000 UK gardens weekly — that statistical corrections for observer skill and effort are now routine, and the resulting trends closely track professional surveys for common species. That said, Marco is right that geographic bias remains a real problem: urban areas are heavily over-sampled, while uplands and remote farmland are not. The fix is not to abandon citizen science but to <b>combine it with targeted professional transects</b> in under-sampled regions. Used together, the two approaches produce richer data than either could alone.
+    <div class="writing-box"><textarea placeholder="Write a reply of at least 100 words that references BOTH classmates and adds your own point."></textarea><div class="w-meter">Words: <b class="w-count">0</b> · ETS target: "effective response ≥ 100 words"</div></div>
+    <details class="key-box"><summary>Sample reply (~110 w)</summary><div class="keys">
+      I find Sofia's point more convincing overall, but Marco's objection is a crucial caveat. Modern citizen-science datasets are large enough that statistical corrections for observer skill and effort are now routine, and the resulting trends closely track professional surveys for common species. That said, Marco is right that geographic bias remains a real problem: urban areas are heavily over-sampled, while uplands and remote farmland are not. The fix is not to abandon citizen science but to <b>combine it with targeted professional transects</b> in under-sampled regions. Used together, the two approaches produce richer data than either could alone.
     </div></details>
   </div>
 </section>
 
-<section class="section" id="toefl-listen-repeat">
+<section class="section" data-tab="tofl" id="toefl-listen-repeat">
   <div class="section-hdr"><span class="section-num">32b · TOEFL SPEAKING</span><h2>Listen and Repeat × 7 · new 2026 TOEFL task · garden-birds scene</h2></div>
   <img class="section-img" src="./assets/img/09-robin.png" alt="A robin on a spade handle — rhythm cue for Listen-and-Repeat" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Speaking · Listen-and-Repeat</span>
-  <p class="section-sub"><b>How this works.</b> Listen <em>once</em>, then repeat the sentence verbatim — same words, same rhythm. The target text is hidden on purpose: open <b>👁 Reveal target</b> only AFTER you have spoken and played back your own recording. Progressive length: 6 → 20 words.</p>
+  <p class="section-sub"><b>How this works.</b> Listen <em>once</em>, then repeat the sentence verbatim — same words, same rhythm. The target text is hidden on purpose: open <b>👁 Reveal target</b> only AFTER you have spoken and played back your own recording. Everyday register. Length and grammar step up gradually from B1 to B2+.</p>
   <div class="card">
-    <div class="shadow-row"><div><span class="num">1.</span><span class="status">8 s · short · 6 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr1.mp3"></audio><button class="rec" onclick="recToggle(this,700)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 A robin landed on the fence.</div></details></div>
-    <div class="shadow-row"><div><span class="num">2.</span><span class="status">8 s · short · 8 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr2.mp3"></audio><button class="rec" onclick="recToggle(this,701)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 Two blue tits were feeding at the window.</div></details></div>
-    <div class="shadow-row"><div><span class="num">3.</span><span class="status">10 s · medium · 11 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr3.mp3"></audio><button class="rec" onclick="recToggle(this,702)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 Most species sing most intensely in the hour after sunrise.</div></details></div>
-    <div class="shadow-row"><div><span class="num">4.</span><span class="status">10 s · medium · 13 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr4.mp3"></audio><button class="rec" onclick="recToggle(this,703)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 Volunteers are asked to count birds for exactly one hour at a time.</div></details></div>
-    <div class="shadow-row"><div><span class="num">5.</span><span class="status">10 s · medium · 15 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr5.mp3"></audio><button class="rec" onclick="recToggle(this,704)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 Hedgerows planted on farmland provide essential nesting cover for small songbirds in spring.</div></details></div>
-    <div class="shadow-row"><div><span class="num">6.</span><span class="status">12 s · long · 17 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr6.mp3"></audio><button class="rec" onclick="recToggle(this,705)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 If you'd like to join the survey, please register online at least two days before the count weekend.</div></details></div>
-    <div class="shadow-row"><div><span class="num">7.</span><span class="status">12 s · long · 20 w</span></div><div class="controls"><audio controls src="./assets/audio/tlr7.mp3"></audio><button class="rec" onclick="recToggle(this,706)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 Although many common garden birds are still widespread, several familiar species have declined sharply since the mid-nineteen-seventies.</div></details></div>
+    <div class="shadow-row"><div><span class="num">1.</span><span class="status">8 s · B1 · 7 w · present continuous</span></div><div class="controls"><audio controls src="./assets/audio/tlr1.mp3"></audio><button class="rec" onclick="recToggle(this,700)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 A little bird is sitting on my windowsill.</div></details></div>
+    <div class="shadow-row"><div><span class="num">2.</span><span class="status">8 s · B1 · 9 w · present simple</span></div><div class="controls"><audio controls src="./assets/audio/tlr2.mp3"></audio><button class="rec" onclick="recToggle(this,701)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 My cat spends hours watching the birds in the garden.</div></details></div>
+    <div class="shadow-row"><div><span class="num">3.</span><span class="status">10 s · B1+ · 12 w · past simple + "trying to"</span></div><div class="controls"><audio controls src="./assets/audio/tlr3.mp3"></audio><button class="rec" onclick="recToggle(this,702)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 I spent an hour this morning trying to photograph a robin.</div></details></div>
+    <div class="shadow-row"><div><span class="num">4.</span><span class="status">10 s · B2 · 14 w · first conditional</span></div><div class="controls"><audio controls src="./assets/audio/tlr4.mp3"></audio><button class="rec" onclick="recToggle(this,703)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 If you put out a few sunflower seeds, you'll see more visitors in the garden.</div></details></div>
+    <div class="shadow-row"><div><span class="num">5.</span><span class="status">12 s · B2 · 17 w · relative clause + habit</span></div><div class="controls"><audio controls src="./assets/audio/tlr5.mp3"></audio><button class="rec" onclick="recToggle(this,704)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 My grandmother always says you can tell the weather by how the swallows are flying.</div></details></div>
+    <div class="shadow-row"><div><span class="num">6.</span><span class="status">12 s · B2 · 19 w · present perfect + reporting</span></div><div class="controls"><audio controls src="./assets/audio/tlr6.mp3"></audio><button class="rec" onclick="recToggle(this,705)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 A friend of mine has been keeping a little notebook of every bird she has seen this year.</div></details></div>
+    <div class="shadow-row"><div><span class="num">7.</span><span class="status">14 s · B2+ · 24 w · "used to" + but-clause</span></div><div class="controls"><audio controls src="./assets/audio/tlr7.mp3"></audio><button class="rec" onclick="recToggle(this,706)">🔴 Rec</button><audio class="playback" controls style="display:none"></audio></div><details class="key-box" style="margin-top:10px"><summary>👁 Reveal target (AFTER you speak)</summary><div class="keys" style="font-family:var(--body);font-size:1rem;letter-spacing:0">🔊 When I was a child we used to put bread out for the birds, but my daughter says that isn't really good for them.</div></details></div>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">⚠ Audio files <code>tlr1.mp3</code>–<code>tlr7.mp3</code> need regeneration — the sentences have been rewritten to everyday B1→B2+ register. Run <code>_gen_audio.py</code> from the lesson folder after deleting the old seven files.</p>
   </div>
 </section>
 
-<section class="section" id="toefl-interview">
+<section class="section" data-tab="tofl" id="toefl-interview">
   <div class="section-hdr"><span class="section-num">33 · TOEFL SPEAKING</span><h2>Interview × 4 · Nature &amp; time outdoors</h2></div>
   <img class="section-img" src="./assets/img/10-citizen-science.png" alt="A citizen-scientist on a garden bench recording a one-hour bird count with pen and clipboard" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Speaking · Interview</span>
@@ -1268,7 +1821,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-p1">
+<section class="section" data-tab="urok" id="ielts-p1">
   <div class="section-hdr"><span class="section-num">34 · IELTS SPEAKING PART 1</span><h2>× 6 questions · Nature &amp; birds</h2></div>
   <img class="section-img" src="./assets/img/01-british-garden.png" alt="A British garden — speak about nature and birds using this scene" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Speaking · Part 1</span>
@@ -1282,7 +1835,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-p2">
+<section class="section" data-tab="urok" id="ielts-p2">
   <div class="section-hdr"><span class="section-num">35 · IELTS SPEAKING PART 2</span><h2>Cue card · Describe a bird or animal that interests you</h2></div>
   <img class="section-img" src="./assets/img/09-robin.png" alt="A robin — easy go-to subject for the cue card" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Speaking · Part 2 cue card</span>
@@ -1306,7 +1859,7 @@ footer a{color:var(--accent-2);text-decoration:underline}
   </div>
 </section>
 
-<section class="section" id="ielts-p3">
+<section class="section" data-tab="urok" id="ielts-p3">
   <div class="section-hdr"><span class="section-num">36 · IELTS SPEAKING PART 3</span><h2>Follow-ups × 4 · nature, cities, and wildlife</h2></div>
   <img class="section-img" src="./assets/img/06-hedgerows.png" alt="Hedgerow landscape — a concrete anchor for Part 3 abstract questions" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Speaking · Part 3</span>
@@ -1338,20 +1891,20 @@ footer a{color:var(--accent-2);text-decoration:underline}
         <tr><td style="padding:8px;border:1px solid var(--line-2)"><b>🎤 Shadowing (self-eval)</b></td><td style="padding:8px;border:1px solid var(--line-2);text-align:center">—</td><td style="padding:8px;border:1px solid var(--line-2);text-align:center">—</td><td style="padding:8px;border:1px solid var(--line-2)">listen back · weak forms clear? rhythm within ½ beat?</td></tr>
       </tbody>
     </table>
-    <div class="strategy" style="margin-top:14px"><strong>Что приношу с собой на следующий урок:</strong> (а) запись shadow-paragraph (сравним с диктором); (б) написанная Task 1; (в) 2 слабых предлога — разбираем вживую.</div>
+    <div class="strategy" style="margin-top:14px"><strong>Bring to the next lesson:</strong> (a) your shadow-paragraph recording (we compare it with the speaker side by side); (b) your written Task 1; (c) two prepositions you felt least sure about — we will drill them live.</div>
   </div>
 </section>
 
 <section class="section" id="homework">
   <div class="section-hdr"><span class="section-num">38 · HOMEWORK</span><h2>Homework + next lesson preview</h2></div>
   <div class="card">
-    <h3>🏠 Домашка на 7 дней</h3>
+    <h3>🏠 One-week homework</h3>
     <ol style="padding-left:24px;line-height:1.8">
-      <li><b>🎤 Shadowing paragraph (§16)</b> — записать 3 попытки, прислать голосом в Telegram лучшую.</li>
-      <li><b>Prepositions × 5 (§18-22)</b> — все 55 пунктов. Score после первого прохода.</li>
-      <li><b>IELTS Task 1</b> — написать (§30) и прислать до вечера пятницы.</li>
-      <li><b>Daily Life Reading (§3) + Academic Passage 2 (§5)</b> — пройти ещё раз на скорость.</li>
-      <li><b>Idioms + collocations gap-fill (§26, 28)</b> — закрыть на 100%.</li>
+      <li><b>🎤 Shadowing paragraph (§16)</b> — record three attempts and send the best as a Telegram voice message.</li>
+      <li><b>Prepositions × 5 (§18-22)</b> — all 55 items. Note your first-pass score.</li>
+      <li><b>IELTS Task 1</b> (§30) — write and send by Friday evening.</li>
+      <li><b>Daily Life Reading (§3) + Academic Passage 2 (§5)</b> — re-read for speed.</li>
+      <li><b>Idioms + collocations gap-fill (§26, §28)</b> — finish at 100%.</li>
     </ol>
     <h3>➡️ Next lesson · L18 preview</h3>
     <p><b>Topic:</b> Honey bees &amp; bumblebees — pollinator biology.<br>
