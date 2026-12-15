@@ -169,14 +169,17 @@ TASKS = [
     ("p3_3.mp3", "What role should governments play in protecting bird populations, compared with the role of ordinary citizens?", LIBBY, "+0%"),
     ("p3_4.mp3", "If a scientist told you that one species in your area is likely to disappear within ten years, how do you think your community would react?", LIBBY, "+0%"),
 
-    # TOEFL Speaking · Listen and Repeat × 7 (new 2026 task) — progressive length, bird-themed
-    ("tlr1.mp3", "A robin landed on the fence.", SONIA, "+0%"),
-    ("tlr2.mp3", "Two blue tits were feeding at the window.", SONIA, "+0%"),
-    ("tlr3.mp3", "Most species sing most intensely in the hour after sunrise.", SONIA, "+0%"),
-    ("tlr4.mp3", "Volunteers are asked to count birds for exactly one hour at a time.", SONIA, "+0%"),
-    ("tlr5.mp3", "Hedgerows planted on farmland provide essential nesting cover for small songbirds in spring.", SONIA, "+0%"),
-    ("tlr6.mp3", "If you'd like to join the survey, please register online at least two days before the count weekend.", SONIA, "-3%"),
-    ("tlr7.mp3", "Although many common garden birds are still widespread, several familiar species have declined sharply since the mid-nineteen-seventies.", SONIA, "-3%"),
+    # TOEFL Speaking · Listen and Repeat × 7 — everyday B1 → B2+ register, bird-themed
+    # Rewritten to drop ornithology jargon (hedgerows, songbirds, nineteen-seventies)
+    # Progression: present continuous -> present simple -> past simple -> 1st conditional
+    #              -> relative clause + habit -> present perfect reporting -> used-to + but-clause.
+    ("tlr1.mp3", "A little bird is sitting on my windowsill.", SONIA, "+0%"),
+    ("tlr2.mp3", "My cat spends hours watching the birds in the garden.", SONIA, "+0%"),
+    ("tlr3.mp3", "I spent an hour this morning trying to photograph a robin.", SONIA, "+0%"),
+    ("tlr4.mp3", "If you put out a few sunflower seeds, you'll see more visitors in the garden.", SONIA, "+0%"),
+    ("tlr5.mp3", "My grandmother always says you can tell the weather by how the swallows are flying.", SONIA, "-3%"),
+    ("tlr6.mp3", "A friend of mine has been keeping a little notebook of every bird she has seen this year.", SONIA, "-3%"),
+    ("tlr7.mp3", "When I was a child we used to put bread out for the birds, but my daughter says that isn't really good for them.", SONIA, "-4%"),
 ]
 
 
