@@ -253,19 +253,53 @@ footer a{color:var(--accent-2);font-weight:700}
 
 <section class="hero">
   <div class="hero-card">
-    <div class="eyebrow">Lesson 18 · TOEFL iBT 2026 · Science Skills Practice · ocean + climate · Dec 2026</div>
+    <div class="eyebrow">Lesson 18 · <strong>two tabs below:</strong> 📖 Урок (ocean &amp; climate science) · 📘 TOEFL · Practice Set (strict ETS 2026)</div>
     <h1 class="hero-title">Many sciences in one room · <span class="grad">a C1 workout, not a mock exam</span></h1>
-    <p class="hero-lead">
-      Ocean currents, extinct giants, child language, meteorite dust, graphene, glowing fungi and forest networks — spread across a single 90-minute <em>practice</em> block. Primary thread: <strong>ocean currents and climate</strong>, with a paleontology warm-up. Reading, Listening, Writing and Speaking follow the <strong>TOEFL iBT 2026</strong> task types; an optional IELTS sub-tab lives at the end and is scored on its own. This is skills practice — <em>not</em> a mock, and the lesson timing is relaxed.
-    </p>
+    <p class="hero-lead"><b>Two tabs.</b> The <strong>📖 Урок</strong> tab is the ocean-and-climate science track: AMOC weakening, Milankovitch cycles, greenhouse gases, paleoclimate proxies, K-Pg mass extinction. Plus shadowing, hedging drills, articles, idioms, and an IELTS extension. The <strong>📘 TOEFL · Practice Set</strong> tab is a strict ETS iBT 2026 practice set built around the 11 official task types. Scored by task-type, no fake band average.</p>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-k">Register</div><div class="stat-v">B2+ → C1 academic</div></div>
-      <div class="stat"><div class="stat-k">Grammar focus</div><div class="stat-v">hedging + articles</div></div>
-      <div class="stat"><div class="stat-k">Format source</div><div class="stat-v">ETS · TOEFL iBT 2026 (<a href="https://www.ets.org/toefl/test-takers/ibt/upcoming-updates-jan-2026.html" target="_blank" rel="noopener">official</a>)</div></div>
-      <div class="stat"><div class="stat-k">IELTS add-on</div><div class="stat-v">separate block · own score</div></div>
+      <div class="stat"><div class="stat-k">Theme</div><div class="stat-v">Ocean currents &amp; climate (+ paleontology warm-up)</div></div>
+      <div class="stat"><div class="stat-k">📖 Урок tab</div><div class="stat-v">AMOC · Milankovitch · GHGs · proxies · K-Pg · hedging</div></div>
+      <div class="stat"><div class="stat-k">📘 TOEFL Practice Set</div><div class="stat-v">All 11 ETS 2026 task types</div></div>
+      <div class="stat"><div class="stat-k">Format source</div><div class="stat-v">ETS · <a href="https://www.ets.org/toefl/test-takers/ibt/upcoming-updates-jan-2026.html" target="_blank" rel="noopener">iBT 2026 (21 Jan 2026)</a></div></div>
     </div>
   </div>
 </section>
+
+<!-- ========== TAB BAR · 2 views · Урок + TOEFL · Practice Set ========== -->
+<style>
+  .lesson-tabs{display:flex;gap:10px;flex-wrap:wrap;max-width:none;width:100%;margin:0 auto;padding:10px clamp(16px,3vw,28px);justify-content:center;position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .ltab{background:var(--card);border:1.5px solid var(--line-2);color:var(--accent-2);padding:11px 22px;border-radius:50px;font-family:var(--mono);font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.18s;box-shadow:0 2px 8px rgba(59,110,166,.06)}
+  .ltab:hover:not(.is-active){border-color:var(--accent);background:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(59,110,166,.12)}
+  .ltab.is-active{background:linear-gradient(135deg,var(--accent) 0%,var(--brand-2) 100%);color:#fff;border-color:var(--accent-2);box-shadow:0 4px 14px rgba(59,110,166,.22)}
+  body[data-tab-view="urok"] section[data-tab="tofl"]{display:none}
+  body[data-tab-view="tofl"] section[data-tab="urok"]{display:none}
+  @media(max-width:640px){
+    .lesson-tabs{gap:8px;padding:8px 14px}
+    .ltab{padding:9px 16px;font-size:.74rem;letter-spacing:.08em}
+  }
+</style>
+<nav class="lesson-tabs" id="lesson-tabs" role="tablist" aria-label="Lesson tab bar">
+  <button class="ltab is-active" data-view="urok" type="button" role="tab" aria-selected="true">📖 Урок · L18 · ocean + climate</button>
+  <button class="ltab" data-view="tofl" type="button" role="tab" aria-selected="false">📘 TOEFL · Practice Set · 2026</button>
+</nav>
+<script>
+  (function(){
+    const btns = document.querySelectorAll('.lesson-tabs .ltab');
+    function setView(v){
+      document.body.setAttribute('data-tab-view', v);
+      btns.forEach(b=>{
+        const on = b.getAttribute('data-view')===v;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on?'true':'false');
+      });
+      try{ localStorage.setItem('l18-tab-view', v); }catch(e){}
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    btns.forEach(b => b.addEventListener('click', ()=>setView(b.getAttribute('data-view'))));
+    const saved = (function(){try{return localStorage.getItem('l18-tab-view')}catch(e){return null}})();
+    setView(saved==='tofl' ? 'tofl' : 'urok');
+  })();
+</script>
 
 <section class="section" id="intro">
   <div class="section-hdr"><span class="section-num">00 · INTRO</span><h2>How this lesson works</h2></div>
@@ -302,7 +336,175 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-ctw">
+<!-- ============================================================= -->
+<!-- OCEAN & CLIMATE SUBSTANTIVE BLOCKS · s01b-s01f · Урок tab only  -->
+<!-- Multi-plan content: AMOC timeline, Milankovitch comparison,    -->
+<!-- greenhouse-gas cards, paleoclimate proxies grid, K-Pg timeline.-->
+<!-- B2+ → C1 register; every block has a visual + drill + Reveal.  -->
+<!-- ============================================================= -->
+<style>
+  .oc-grid{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin:12px 0}
+  .oc-grid > div{background:var(--card);padding:10px 12px;font-size:.92rem;line-height:1.5}
+  .oc-grid .oc-h{background:var(--accent);color:#fff;font-family:var(--mono);font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .oc-grid .oc-axis{font-weight:800;color:var(--accent-2)}
+  .oc-grid.col5{grid-template-columns:150px repeat(4,1fr)}
+  @media(max-width:720px){.oc-grid,.oc-grid.col5{grid-template-columns:1fr 1fr}.oc-grid .oc-h:first-child{display:none}}
+
+  .oc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+  .oc-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
+  .oc-card.hot{border-top:4px solid #c94a3e}
+  .oc-card.warm{border-top:4px solid var(--brand)}
+  .oc-card.cool{border-top:4px solid var(--accent)}
+  .oc-card .name{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--accent-2);line-height:1.2}
+  .oc-card .meta{font-family:var(--mono);font-size:1.02rem;font-weight:800;letter-spacing:.02em}
+  .oc-card .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;align-self:flex-start;padding:2px 8px;border-radius:50px;background:rgba(59,110,166,.14);color:var(--accent-2)}
+  .oc-card .body{font-size:.86rem;line-height:1.5;color:var(--text)}
+  .oc-card .foot{font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+
+  .oc-tl{position:relative;background:linear-gradient(90deg,#0f1e2f 0%,#2b4663 40%,#4a6a84 65%,#9fb9d1 90%,#ffe4a0 100%);border-radius:14px;padding:30px 20px 70px;margin:16px 0;color:#fff;min-height:320px}
+  .oc-tl-axis{position:absolute;left:4%;right:4%;bottom:38px;height:3px;background:rgba(255,255,255,.4);border-radius:3px}
+  .oc-tl-mark{position:absolute;bottom:0;transform:translateX(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:rgba(255,255,255,.85);white-space:nowrap;padding-top:8px}
+  .oc-tl-mark::before{content:"";position:absolute;left:50%;bottom:34px;width:1px;height:8px;background:rgba(255,255,255,.4);transform:translateX(-50%)}
+  .oc-tl-pin{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+  .oc-tl-pin .dot{width:12px;height:12px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);flex-shrink:0}
+  .oc-tl-pin .name{background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);padding:3px 7px;border-radius:8px;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.02em;line-height:1.3;max-width:130px;text-align:center;white-space:normal}
+  .oc-tl-pin.lane1{bottom:50px}
+  .oc-tl-pin.lane2{bottom:115px}
+  .oc-tl-pin.lane3{bottom:185px}
+  .oc-tl-pin.lane4{bottom:245px}
+</style>
+
+<!-- ========== S01b · AMOC timeline (visual) ========== -->
+<section class="section" data-tab="urok" id="oce-amoc-timeline">
+  <div class="section-hdr"><span class="section-num">01b · OCEAN &amp; CLIMATE</span><h2>🌊 AMOC weakening · six evidence points over 20 years</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ocean &amp; climate · timeline + MCQ + 🔑 Reveal</span>
+  <p class="section-sub">The Atlantic Meridional Overturning Circulation (AMOC) is the engine behind the warm Gulf Stream. Below is a visual of six published findings that shaped our current view of its slowdown.</p>
+  <div class="card">
+    <div class="oc-tl">
+      <div style="font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:8px">AMOC evidence · 2004 → 2024</div>
+      <div class="oc-tl-pin lane1" style="left:8%"><div class="name">RAPID array launched (2004) · continuous 26 N measurement</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane3" style="left:24%"><div class="name">Rahmstorf: proxy data suggest multi-decade weakening (2015)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane2" style="left:42%"><div class="name">RAPID shows ~15% drop since start (2018)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane4" style="left:56%"><div class="name">Caesar et al.: AMOC weakest in a millennium (2021)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane1" style="left:72%"><div class="name">Ditlevsen: possible collapse by mid-21st c. (2023, contested)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane3" style="left:90%"><div class="name">IPCC AR6-WG1: weakening "very likely"; collapse "low confidence" (2024)</div><div class="dot"></div></div>
+      <div class="oc-tl-axis"></div>
+      <div class="oc-tl-mark" style="left:8%">2004</div>
+      <div class="oc-tl-mark" style="left:30%">2015</div>
+      <div class="oc-tl-mark" style="left:56%">2021</div>
+      <div class="oc-tl-mark" style="left:90%">2024</div>
+    </div>
+    <h3 style="margin-top:14px">MCQ × 3 · inference</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which 2023 paper suggested possible AMOC collapse by mid-century — a claim later described as "low confidence" by the IPCC?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Rahmstorf (2015)</button><button onclick="mcq(this,2)">Caesar et al. (2021)</button><button onclick="mcq(this,2)">Ditlevsen (2023)</button><button onclick="mcq(this,2)">RAPID initial report (2004)</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>What is the RAPID array?</div><div class="mcq-opts"><button onclick="mcq(this,1)">A proxy reconstruction using ice cores</button><button onclick="mcq(this,1)">A continuous measurement system at 26°N launched in 2004</button><button onclick="mcq(this,1)">An IPCC working group</button><button onclick="mcq(this,1)">A climate model developed at Exeter</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>What word best captures the IPCC AR6 position on near-term AMOC collapse?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Low confidence</button><button onclick="mcq(this,0)">Virtually certain</button><button onclick="mcq(this,0)">Already underway</button><button onclick="mcq(this,0)">Ruled out</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>C</b> Ditlevsen · 2 <b>B</b> continuous 26°N measurement · 3 <b>A</b> low confidence.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Sources · <a href="https://rapid.ac.uk/" target="_blank" rel="noopener">RAPID monitoring array</a>; Caesar et al. <em>Nature</em> 593 (2021); Ditlevsen &amp; Ditlevsen <em>Nature Communications</em> 14 (2023); <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC AR6 WG1</a> Chapter 9.</p>
+  </div>
+</section>
+
+<!-- ========== S01c · Milankovitch cycles (comparison grid) ========== -->
+<section class="section" data-tab="urok" id="oce-milankovitch">
+  <div class="section-hdr"><span class="section-num">01c · OCEAN &amp; CLIMATE</span><h2>🧊 Milankovitch cycles · three astronomical drivers of ice ages</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ocean &amp; climate · comparison grid + MCQ + 🔑 Reveal</span>
+  <p class="section-sub">Three slow orbital changes — in combination — set the pacing of glacial and interglacial periods over the last million years. Memorise the grid; the MCQ below rests on it.</p>
+  <div class="card">
+    <div class="oc-grid">
+      <div class="oc-h">Cycle</div><div class="oc-h">What changes</div><div class="oc-h">Period</div><div class="oc-h">Climate effect</div>
+      <div class="oc-axis">Eccentricity</div><div>Shape of Earth's orbit (circular ↔ slightly elliptical)</div><div>~100 000 years</div><div>Modulates total annual sunlight by ~0.1 %; dominant pacing of recent ice ages</div>
+      <div class="oc-axis">Obliquity</div><div>Tilt of Earth's axis (22.1° ↔ 24.5°)</div><div>~41 000 years</div><div>Controls seasonal contrast — higher tilt = hotter summers, colder winters at high latitudes</div>
+      <div class="oc-axis">Precession</div><div>Direction the axis points in space ("wobble")</div><div>~26 000 years</div><div>Shifts which hemisphere gets closest to the Sun during its summer</div>
+    </div>
+    <h3 style="margin-top:14px">MCQ × 3</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which cycle has the longest period, roughly 100 000 years?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Eccentricity</button><button onclick="mcq(this,0)">Obliquity</button><button onclick="mcq(this,0)">Precession</button><button onclick="mcq(this,0)">All three together</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>Hotter summers and colder winters at high latitudes are produced by which cycle?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Eccentricity</button><button onclick="mcq(this,1)">Obliquity</button><button onclick="mcq(this,1)">Precession</button><button onclick="mcq(this,1)">None — it is caused by solar activity</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>The direction the Earth's axis points shifts slowly across ~26 000 years. This is called:</div><div class="mcq-opts"><button onclick="mcq(this,2)">Eccentricity</button><button onclick="mcq(this,2)">Obliquity</button><button onclick="mcq(this,2)">Precession</button><button onclick="mcq(this,2)">Nutation</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>A</b> eccentricity · 2 <b>B</b> obliquity · 3 <b>C</b> precession.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · Hays, Imbrie &amp; Shackleton (<em>Science</em> 194, 1976) + IPCC AR6 WG1 Chapter 2 Box 2.1.</p>
+  </div>
+</section>
+
+<!-- ========== S01d · Greenhouse gas fact cards ========== -->
+<section class="section" data-tab="urok" id="oce-ghg">
+  <div class="section-hdr"><span class="section-num">01d · OCEAN &amp; CLIMATE</span><h2>🌡 Greenhouse gases · six cards + warming potential</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ocean &amp; climate · fact cards + MCQ + 🔑 Reveal</span>
+  <p class="section-sub">Not every greenhouse gas warms the planet in the same way. The two numbers to notice on each card: <em>GWP</em> (global warming potential over 100 years, per mass; CO₂ = 1) and <em>atmospheric lifetime</em>.</p>
+  <div class="card">
+    <div class="oc-cards">
+      <div class="oc-card hot"><span class="tag">GWP · 1 · lifetime: centuries</span><div class="name">Carbon dioxide (CO₂)</div><div class="meta">+418 ppm (2024)</div><div class="body">Released mainly from fossil-fuel combustion + cement + deforestation. Reference gas: all other GHG warming is quoted <em>relative to CO₂</em>.</div></div>
+      <div class="oc-card hot"><span class="tag">GWP · 28 · lifetime: ~12 yr</span><div class="name">Methane (CH₄)</div><div class="meta">+1930 ppb (2024)</div><div class="body">Short lifetime but 28× stronger per molecule than CO₂ over 100 years. Sources: wetlands, livestock, gas &amp; oil leaks, landfills.</div></div>
+      <div class="oc-card warm"><span class="tag">GWP · 265 · lifetime: ~114 yr</span><div class="name">Nitrous oxide (N₂O)</div><div class="meta">+336 ppb (2024)</div><div class="body">Mainly from agriculture — synthetic nitrogen fertiliser applied to soil. Long lifetime makes it hard to reverse quickly.</div></div>
+      <div class="oc-card cool"><span class="tag">feedback gas · varies locally</span><div class="name">Water vapour (H₂O)</div><div class="meta">atmospheric concentration follows temperature</div><div class="body">The strongest natural greenhouse gas, but acts as a <em>feedback</em>, not a <em>forcing</em>: higher temperatures let the atmosphere hold more H₂O, which warms further.</div></div>
+      <div class="oc-card warm"><span class="tag">GWP · ~1800 · lifetime: ~15 yr (CFC-12)</span><div class="name">CFCs / HCFCs / HFCs</div><div class="meta">phased out under Montreal Protocol</div><div class="body">Industrial refrigerants and solvents. The Montreal Protocol (1987) cut production — a rare successful global treaty — but legacy stocks remain.</div></div>
+      <div class="oc-card cool"><span class="tag">short-lived · regional</span><div class="name">Tropospheric ozone (O₃)</div><div class="meta">GWP ~ not stable</div><div class="body">Not emitted directly: forms from NOₓ + VOCs in sunlight. Short-lived (weeks), but a significant warmer at regional scale.</div></div>
+    </div>
+    <h3 style="margin-top:14px">MCQ × 4</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>Which gas is the <strong>reference</strong> gas for global warming potential (GWP = 1 by definition)?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Methane</button><button onclick="mcq(this,1)">Carbon dioxide</button><button onclick="mcq(this,1)">Nitrous oxide</button><button onclick="mcq(this,1)">Water vapour</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>Why is water vapour described as a feedback rather than a forcing?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Because it has GWP of 1</button><button onclick="mcq(this,2)">Because it forms ozone</button><button onclick="mcq(this,2)">Because its concentration responds to temperature, so it amplifies other warming</button><button onclick="mcq(this,2)">Because it is measured in ppb not ppm</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>Which gas has a short lifetime (≈12 years) but a 100-year GWP of about 28?</div><div class="mcq-opts"><button onclick="mcq(this,2)">CO₂</button><button onclick="mcq(this,2)">N₂O</button><button onclick="mcq(this,2)">CH₄</button><button onclick="mcq(this,2)">O₃</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">4.</span>Which treaty succeeded in phasing out CFCs?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Kyoto Protocol</button><button onclick="mcq(this,1)">Montreal Protocol</button><button onclick="mcq(this,1)">Paris Agreement</button><button onclick="mcq(this,1)">Rio Declaration</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>B</b> CO₂ (reference, GWP=1) · 2 <b>C</b> water vapour rises with temperature → amplifies warming · 3 <b>C</b> methane · 4 <b>B</b> Montreal (1987 — CFCs). Kyoto / Paris / Rio address the broader climate agenda.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/" target="_blank" rel="noopener">IPCC AR6 WG1 Chapter 7</a> + <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">NOAA Global Monitoring Laboratory</a> (CO₂ / CH₄ / N₂O data).</p>
+  </div>
+</section>
+
+<!-- ========== S01e · Paleoclimate proxies (comparison grid) ========== -->
+<section class="section" data-tab="urok" id="oce-proxies">
+  <div class="section-hdr"><span class="section-num">01e · OCEAN &amp; CLIMATE</span><h2>🏔 Paleoclimate proxies · five records, five time-depths</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ocean &amp; climate · comparison grid + match drill + 🔑 Reveal</span>
+  <p class="section-sub">Every climate statement about the deep past comes from a <em>proxy</em> — a natural recorder. Five classic ones, side by side.</p>
+  <div class="card">
+    <div class="oc-grid col5">
+      <div class="oc-h">Proxy</div><div class="oc-h">What is measured</div><div class="oc-h">What it tells us</div><div class="oc-h">Time range</div><div class="oc-h">Resolution</div>
+      <div class="oc-axis">Ice cores</div><div>Air bubbles + ¹⁸O/¹⁶O ratio</div><div>Direct CO₂ &amp; CH₄; local temperature</div><div>Up to ~800 000 years (Antarctic)</div><div>Annual to decadal</div>
+      <div class="oc-axis">Tree rings</div><div>Width, density, isotopes in each ring</div><div>Summer temperature, precipitation, drought</div><div>Up to ~12 000 years (bristlecone)</div><div>Annual</div>
+      <div class="oc-axis">Corals</div><div>Sr/Ca ratio + ¹⁸O in CaCO₃</div><div>Sea-surface temperature + salinity</div><div>Up to ~1000 years (living); longer with fossils</div><div>Monthly to annual</div>
+      <div class="oc-axis">Pollen</div><div>Pollen grains in lake &amp; bog sediments</div><div>Vegetation changes → climate zones</div><div>Up to ~1 million years</div><div>Centennial to millennial</div>
+      <div class="oc-axis">Marine sediments</div><div>Foraminifera shells + ¹⁸O/¹⁶O</div><div>Deep-sea temperature, ice volume</div><div>Up to ~100 million years</div><div>Millennial</div>
+    </div>
+    <h3 style="margin-top:14px">Match · which proxy for which question? · 4 items</h3>
+    <div class="match-list">
+      <div class="match-row"><div class="match-q"><span class="num">1.</span>"What was the exact CO₂ concentration 400 000 years ago?"</div><div class="match-opts"><button onclick="matchAns(this,'Ice cores')">Tree rings</button><button onclick="matchAns(this,'Ice cores')">Ice cores</button><button onclick="matchAns(this,'Ice cores')">Corals</button><button onclick="matchAns(this,'Ice cores')">Pollen</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">2.</span>"How bad was the drought in Arizona in 1200 AD?"</div><div class="match-opts"><button onclick="matchAns(this,'Tree rings')">Ice cores</button><button onclick="matchAns(this,'Tree rings')">Tree rings</button><button onclick="matchAns(this,'Tree rings')">Marine sediments</button><button onclick="matchAns(this,'Tree rings')">Corals</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">3.</span>"What was the sea-surface temperature of the Great Barrier Reef in 1650?"</div><div class="match-opts"><button onclick="matchAns(this,'Corals')">Ice cores</button><button onclick="matchAns(this,'Corals')">Corals</button><button onclick="matchAns(this,'Corals')">Pollen</button><button onclick="matchAns(this,'Corals')">Tree rings</button></div></div>
+      <div class="match-row"><div class="match-q"><span class="num">4.</span>"Was there ice at the poles 50 million years ago?"</div><div class="match-opts"><button onclick="matchAns(this,'Marine sediments')">Ice cores</button><button onclick="matchAns(this,'Marine sediments')">Tree rings</button><button onclick="matchAns(this,'Marine sediments')">Pollen</button><button onclick="matchAns(this,'Marine sediments')">Marine sediments</button></div></div>
+    </div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>Ice cores</b> (trap air bubbles with ancient CO₂) · 2 <b>Tree rings</b> (annual resolution; width = drought) · 3 <b>Corals</b> (monthly/annual sea-surface temperature) · 4 <b>Marine sediments</b> (foram shells extend to ~100 M yr).</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Source · PAGES (Past Global Changes) working-group reports + IPCC AR6 WG1 Chapter 2.</p>
+  </div>
+</section>
+
+<!-- ========== S01f · K-Pg impact timeline ========== -->
+<section class="section" data-tab="urok" id="oce-kpg">
+  <div class="section-hdr"><span class="section-num">01f · OCEAN &amp; CLIMATE</span><h2>🦕 K-Pg mass extinction · how the asteroid hypothesis moved from "contested" to "accepted"</h2></div>
+  <span class="type-badge"><span class="num">O</span>Ocean &amp; climate · timeline + 3 MCQ + 🔑 Reveal</span>
+  <p class="section-sub">A case study in how a scientific claim gains confidence over four decades. The timeline below tracks the key evidence steps between the first proposal (1980) and the current consensus.</p>
+  <div class="card">
+    <div class="oc-tl">
+      <div style="font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:8px">K-Pg impact hypothesis · 1980 → 2020</div>
+      <div class="oc-tl-pin lane1" style="left:7%"><div class="name">Alvarez: iridium spike in the K-Pg clay layer (1980)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane3" style="left:28%"><div class="name">Shocked quartz &amp; tektites found at the boundary (1984)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane2" style="left:42%"><div class="name">Chicxulub crater identified under Yucatán (1990)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane4" style="left:55%"><div class="name">Radiometric dating confirms crater = extinction age (1991)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane1" style="left:72%"><div class="name">High-resolution dating narrows impact + extinction to &lt;33 000 yr (2013)</div><div class="dot"></div></div>
+      <div class="oc-tl-pin lane3" style="left:90%"><div class="name">Schulte et al. (2010) &amp; Hull et al. (2020): broad consensus</div><div class="dot"></div></div>
+      <div class="oc-tl-axis"></div>
+      <div class="oc-tl-mark" style="left:7%">1980</div>
+      <div class="oc-tl-mark" style="left:30%">1984</div>
+      <div class="oc-tl-mark" style="left:50%">1990</div>
+      <div class="oc-tl-mark" style="left:72%">2013</div>
+      <div class="oc-tl-mark" style="left:90%">2020</div>
+    </div>
+    <h3 style="margin-top:14px">MCQ × 3 · scientific reasoning</h3>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">1.</span>What was the original 1980 observation that started the hypothesis?</div><div class="mcq-opts"><button onclick="mcq(this,0)">Iridium anomaly in the thin clay layer at the K-Pg boundary</button><button onclick="mcq(this,0)">The discovery of the Chicxulub crater</button><button onclick="mcq(this,0)">Shocked quartz in the Deccan Traps</button><button onclick="mcq(this,0)">A gap in the fossil record</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">2.</span>Why did radiometric dating of the Chicxulub crater (1991) strengthen the hypothesis so much?</div><div class="mcq-opts"><button onclick="mcq(this,1)">Because it proved an asteroid had hit</button><button onclick="mcq(this,1)">Because the crater's age matched the extinction age, closing a timing gap</button><button onclick="mcq(this,1)">Because it ruled out volcanism entirely</button><button onclick="mcq(this,1)">Because it dated the asteroid itself</button></div></div>
+    <div class="mcq-row"><div class="mcq-q"><span class="num">3.</span>By 2020, what is the mainstream position on the asteroid as the <strong>sole</strong> cause of the K-Pg extinction?</div><div class="mcq-opts"><button onclick="mcq(this,2)">Impact ruled out — volcanism did it</button><button onclick="mcq(this,2)">Impact was the sole cause</button><button onclick="mcq(this,2)">Impact was the trigger; volcanic stress still contributes to the pattern</button><button onclick="mcq(this,2)">Scientists have abandoned the question</button></div></div>
+    <details class="key-box" style="margin-top:10px"><summary>🔑 Reveal answers</summary><div class="keys">1 <b>A</b> iridium anomaly (the 1980 paper) · 2 <b>B</b> matching ages closes the timing gap between the impact and the extinction · 3 <b>C</b> impact is the trigger but Deccan volcanism contributes to the extinction pattern.</div></details>
+    <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Sources · Alvarez et al. <em>Science</em> 208 (1980); Schulte et al. <em>Science</em> 327 (2010); Hull et al. <em>Science</em> 367 (2020).</p>
+  </div>
+</section>
+
+<section class="section" data-tab="tofl" id="toefl-ctw">
   <div class="section-hdr"><span class="section-num">02 · TOEFL CTW</span><h2>Complete the Words × 10 · type the missing letters</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Reading · CTW (2026 format)</span>
   <p class="section-sub"><strong>Rebuilt to the ETS 2026 spec:</strong> one connected passage of ~85 words, first sentence intact, ten later words have their second half removed. Type ONLY the missing letters. Case and extra spaces are ignored. Theme: ocean currents and climate — a thematic warm-up for §04.</p>
@@ -318,7 +520,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-daily">
+<section class="section" data-tab="tofl" id="toefl-daily">
   <div class="section-hdr"><span class="section-num">03 · TOEFL DAILY LIFE</span><h2>Three short passages · 8 MCQ</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Reading · Daily Life</span>
   <p class="section-sub">A field-trip notice, a café review, a museum exhibit page — real-world campus English.</p>
@@ -417,7 +619,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-acad1">
+<section class="section" data-tab="tofl" id="toefl-acad1">
   <div class="section-hdr"><span class="section-num">04 · TOEFL ACADEMIC 1</span><h2><span class="sci-tag oce">🌊 oce</span>The Great Ocean Conveyor · 6 MCQ</h2></div>
   <img class="section-img" src="./assets/img/03-oceanography.jpg" alt="Ocean currents forming the global conveyor belt" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Reading · Academic</span>
@@ -489,7 +691,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-acad2">
+<section class="section" data-tab="tofl" id="toefl-acad2">
   <div class="section-hdr"><span class="section-num">05 · TOEFL ACADEMIC 2</span><h2><span class="sci-tag pal">🧬 pal</span>Dating the K-Pg Boundary · 6 MCQ</h2></div>
   <img class="section-img" src="./assets/img/04-paleontology.jpg" alt="Paleontologist examining fossils at a stratigraphic boundary" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Reading · Academic</span>
@@ -561,7 +763,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-headings">
+<section class="section" data-tab="urok" id="ielts-headings">
   <div class="section-hdr"><span class="section-num">06 · IELTS MATCHING HEADINGS</span><h2><span class="sci-tag mat">🔬 mat</span>Small Machines, Giant Promise · 6 paragraphs · 8 headings</h2></div>
   <img class="section-img" src="./assets/img/07-materials.jpg" alt="Materials scientist inspecting a graphene sample" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Reading · Matching Headings</span>
@@ -628,7 +830,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-tfns">
+<section class="section" data-tab="urok" id="ielts-tfns">
   <div class="section-hdr"><span class="section-num">07 · IELTS T/F/NS</span><h2>True / False / Not Stated · 10 statements · on §04 (oceans) + §05 (K-Pg)</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Reading · T/F/NS</span>
   <div class="card">
@@ -645,7 +847,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-ynng">
+<section class="section" data-tab="urok" id="ielts-ynng">
   <div class="section-hdr"><span class="section-num">08 · IELTS Y/N/NG</span><h2>Yes / No / Not Given · 10 claims about the author's view · on §06 nano</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Reading · Y/N/NG</span>
   <div class="card">
@@ -662,7 +864,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-cr">
+<section class="section" data-tab="tofl" id="toefl-cr">
   <div class="section-hdr"><span class="section-num">09 · TOEFL CHOOSE-A-RESPONSE</span><h2>× 6 · hear prompt · pick the reply</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · 2026 format</span>
   <p class="section-sub">Short academic statement → four possible responses. One is natural, three are wrong register or non-sequitur.</p>
@@ -717,7 +919,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-conv">
+<section class="section" data-tab="tofl" id="toefl-conv">
   <div class="section-hdr"><span class="section-num">10 · TOEFL CONVERSATION × 2</span><h2>Campus dialogues · 2 questions each</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · Conversation</span>
   <div class="card">
@@ -754,7 +956,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-ann">
+<section class="section" data-tab="tofl" id="toefl-ann">
   <div class="section-hdr"><span class="section-num">11 · TOEFL ANNOUNCEMENT × 2</span><h2>Two campus announcements · 2 questions each</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · Announcement</span>
   <div class="card">
@@ -792,7 +994,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-talk">
+<section class="section" data-tab="tofl" id="toefl-talk">
   <div class="section-hdr"><span class="section-num">12 · TOEFL ACADEMIC TALK</span><h2><span class="sci-tag psy">🧠 psy</span>The Critical-Period Hypothesis · 6 MCQ</h2></div>
   <img class="section-img" src="./assets/img/05-psycholinguistics.jpg" alt="A child in a psycholinguistics lab during a phoneme discrimination test" loading="lazy">
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Listening · Academic Talk</span>
@@ -845,7 +1047,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-section1">
+<section class="section" data-tab="urok" id="ielts-section1">
   <div class="section-hdr"><span class="section-num">13 · IELTS LISTENING SECTION 1</span><h2><span class="sci-tag vol">🌋 vol</span>Volcano Tour Booking · Form Fill · 12 blanks</h2></div>
   <img class="section-img" src="./assets/img/02-volcanology.jpg" alt="An active volcano with a tour group at a safe distance" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Listening · Section 1</span>
@@ -884,7 +1086,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-section3">
+<section class="section" data-tab="urok" id="ielts-section3">
   <div class="section-hdr"><span class="section-num">14 · IELTS LISTENING SECTION 3</span><h2><span class="sci-tag myc">🍄 myc</span>Tutorial on a bioluminescent-fungi project · 4 MCQ</h2></div>
   <img class="section-img" src="./assets/img/08-mycology.jpg" alt="Bioluminescent fungi glowing on a forest log at night" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Listening · Section 3</span>
@@ -926,7 +1128,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="shadow-sentences">
+<section class="section" data-tab="urok" id="shadow-sentences">
   <div class="section-hdr"><span class="section-num">15 · SHADOW SENTENCES × 7</span><h2>One per science · listen & repeat</h2></div>
   <span class="type-badge"><span class="num">S</span>Speaking · Shadowing</span>
   <p class="section-sub">Listen, then speak over the model. Click 🔴 Rec to record yourself. Compare your rhythm to the narrator's — stay within half a beat.</p>
@@ -941,7 +1143,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="shadow-para">
+<section class="section" data-tab="urok" id="shadow-para">
   <div class="section-hdr"><span class="section-num">16 · SHADOW PARAGRAPH</span><h2><span class="sci-tag myc">🍄 myc</span>Foxfire · ~45 seconds · long shadow</h2></div>
   <span class="type-badge"><span class="num">S</span>Speaking · Paragraph shadow</span>
   <div class="card">
@@ -949,7 +1151,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="shadow-pron">
+<section class="section" data-tab="urok" id="shadow-pron">
   <div class="section-hdr"><span class="section-num">17 · PRONUNCIATION DRILL</span><h2>Schwa in multisyllabic academic words · minimal pairs</h2></div>
   <span class="type-badge"><span class="num">P</span>Pronunciation · C1 academic</span>
   <div class="card">
@@ -971,7 +1173,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="hedge1">
+<section class="section" data-tab="urok" id="hedge1">
   <div class="section-hdr"><span class="section-num">18 · HEDGING DRILL 1</span><h2>Modal insertion · soften 10 overconfident claims</h2></div>
   <span class="type-badge"><span class="num">G</span>Grammar · Academic hedging</span>
   <p class="section-sub">Fill the gap with ONE hedge from the bank. Each may be used only once. Bank: <b>may · might · could · appears to · tends to · suggests · is likely to · seems to · one possible explanation is · there is some evidence that</b></p>
@@ -992,7 +1194,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="hedge2">
+<section class="section" data-tab="urok" id="hedge2">
   <div class="section-hdr"><span class="section-num">19 · HEDGING DRILL 2</span><h2>Soften the claim · rewrite 6 flat statements in C1 register · open writing</h2></div>
   <span class="type-badge"><span class="num">G</span>Grammar · Academic hedging · open rewrite</span>
   <p class="section-sub"><strong>Open writing · not auto-scored.</strong> Rewrite each sentence to make the claim appropriately cautious. Many wordings are valid — the <em>meaning</em> and the <em>degree of uncertainty</em> must be preserved, and the hedging construction must do the work. Use the rubric below for self-check.</p>
@@ -1022,7 +1224,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="articles">
+<section class="section" data-tab="urok" id="articles">
   <div class="section-hdr"><span class="section-num">20 · ARTICLES</span><h2>Generalisation vs specific instance · 11 gaps</h2></div>
   <span class="type-badge"><span class="num">G</span>Grammar · Articles B2-C1</span>
   <p class="section-sub">Fill each gap with <b>a / an / the / —</b> (zero article). Science-themed sentences.</p>
@@ -1042,7 +1244,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="idioms">
+<section class="section" data-tab="urok" id="idioms">
   <div class="section-hdr"><span class="section-num">21 · ACADEMIC IDIOMS · FLIP</span><h2>× 12 register-shifters for Writing &amp; Speaking</h2></div>
   <span class="type-badge"><span class="num">V</span>Vocab · Register idioms</span>
   <p class="section-sub">Flip to reveal meaning + example. These are the idioms examiners reward at Band 8+.</p>
@@ -1064,7 +1266,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="collocations">
+<section class="section" data-tab="urok" id="collocations">
   <div class="section-hdr"><span class="section-num">22 · ACADEMIC COLLOCATIONS · FLIP</span><h2>× 12 verb + noun academic pairings</h2></div>
   <span class="type-badge"><span class="num">V</span>Vocab · Collocations</span>
   <div class="card">
@@ -1085,7 +1287,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-bas">
+<section class="section" data-tab="tofl" id="toefl-bas">
   <div class="section-hdr"><span class="section-num">23 · TOEFL BUILD-A-SENTENCE</span><h2>× 10 scrambled science sentences</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Writing · Build</span>
   <p class="section-sub">Type the full sentence in correct order. Punctuation and capitalisation count.</p>
@@ -1106,7 +1308,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="toefl-email">
+<section class="section" data-tab="tofl" id="toefl-email">
   <div class="section-hdr"><span class="section-num">24 · TOEFL EMAIL</span><h2><span class="sci-tag psy">🧠 psy</span>Ask the professor · 7 min</h2></div>
   <span class="type-badge toefl"><span class="num">T</span>TOEFL Writing · Email · 7 min</span>
   <div class="card">
@@ -1129,7 +1331,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-task1">
+<section class="section" data-tab="urok" id="ielts-task1">
   <div class="section-hdr"><span class="section-num">25 · IELTS WRITING TASK 1</span><h2><span class="sci-tag bot">🌱 bot</span>Table · forest cover by continent, 1990 vs 2020 · 150+ words</h2></div>
   <img class="section-img" src="./assets/img/09-botany.jpg" alt="Forest canopy illustrating global forest cover theme" loading="lazy">
   <span class="type-badge"><span class="num">I</span>IELTS Writing · Task 1 · <em>Note: this block uses the real IELTS Task 1 format; it is scored separately and does not feed the TOEFL summary.</em></span>
@@ -1163,7 +1365,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-task2">
+<section class="section" data-tab="urok" id="ielts-task2">
   <div class="section-hdr"><span class="section-num">26 · IELTS WRITING TASK 2</span><h2><span class="sci-tag pal">🧬 pal</span>Opinion essay · de-extinction · 250+ words</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Writing · Task 2</span>
   <div class="card">
@@ -1185,7 +1387,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-p1">
+<section class="section" data-tab="urok" id="ielts-p1">
   <div class="section-hdr"><span class="section-num">27 · IELTS SPEAKING PART 1</span><h2>× 6 personal questions · science &amp; learning</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Speaking · Part 1</span>
   <div class="card">
@@ -1198,7 +1400,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-p2">
+<section class="section" data-tab="urok" id="ielts-p2">
   <div class="section-hdr"><span class="section-num">28 · IELTS SPEAKING PART 2</span><h2>Cue card · Describe a scientific discovery you find fascinating</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Speaking · Part 2</span>
   <div class="card">
@@ -1222,7 +1424,7 @@ footer a{color:var(--accent-2);font-weight:700}
   </div>
 </section>
 
-<section class="section" id="ielts-p3">
+<section class="section" data-tab="urok" id="ielts-p3">
   <div class="section-hdr"><span class="section-num">29 · IELTS SPEAKING PART 3</span><h2>Follow-ups × 4 · science, funding, ethics</h2></div>
   <span class="type-badge"><span class="num">I</span>IELTS Speaking · Part 3</span>
   <div class="card">
