@@ -28,8 +28,9 @@
       '.lab-qs-h{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px;flex-wrap:wrap}'+
       '.lab-qs-h .ttl{font:800 .82rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent, #fbbf24);display:flex;align-items:center;gap:8px}'+
       '.lab-qs-h .meta{font:600 .72rem/1 "JetBrains Mono",monospace;opacity:.6}'+
-      '.lab-qs-body{display:none;margin-top:10px}'+
-      '.lab-qs.open .lab-qs-body{display:block}'+
+      '.lab-qs-body{display:block;margin-top:10px}'+
+      '.lab-qs.collapsed .lab-qs-body{display:none}'+
+      '.lab-qs-h{cursor:default}'+
       '.lab-qs ul{margin:8px 0 4px 18px;padding:0}'+
       '.lab-qs li{margin:4px 0;font:600 .92rem/1.55 "Manrope",sans-serif}'+
       '.lab-qs .hint{margin-top:6px;font:500 .78rem/1.5 "Manrope",sans-serif;opacity:.65;font-style:italic}'+
