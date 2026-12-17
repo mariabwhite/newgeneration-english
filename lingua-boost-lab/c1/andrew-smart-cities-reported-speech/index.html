@@ -43,6 +43,8 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
                    radial-gradient(ellipse at 10% 90%,rgba(200,138,61,.06),transparent 55%);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:28px clamp(16px,3vw,28px) 80px}
+@media(max-width:1300px){.wrap{padding-left:60px}}
+@media(max-width:900px){.wrap{padding-left:42px}}
 
 /* Topbar */
 .topbar{max-width:1040px;margin:18px auto 0;padding:0 clamp(16px,3vw,28px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -517,10 +519,10 @@ details.pruned > .card{border-top-left-radius:0;border-top-right-radius:0;margin
 .new-frame-nav a{background:#FFFDF9;border:1.5px solid #1E3A5F;color:#13273E;padding:7px 14px;border-radius:50px;
   font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:.15s}
 .new-frame-nav a:hover{background:#1E3A5F;color:#FFF}
-.new-frame{margin:30px 0}
+.new-frame{margin:30px auto}
 /* Align nested exam-speak blocks (inside s00b / s00 / new-vocab) with top-level new-frame width */
 #s00b .new-frame[id$="-sp"],#s00 .new-frame[id$="-sp"],#new-vocab .new-frame[id$="-sp"]{margin-left:0;margin-right:0;width:100%;box-sizing:border-box;display:block}
-.new-frame[id$="-sp"]{width:100%;box-sizing:border-box;max-width:none}
+.new-frame[id$="-sp"]{width:100%;box-sizing:border-box;max-width:1040px}
 .new-frame > .section-hdr{background:linear-gradient(135deg,#E7ECF4 0%,#D4DDEF 100%);
   border-color:#1E3A5F;border-width:3px;box-shadow:0 10px 26px rgba(122,63,191,.22)}
 .new-frame > .section-hdr h2{color:#13273E}
@@ -614,10 +616,9 @@ details.pruned.c1-ext > section{margin-top:14px}
 .key-list{margin:0;padding-left:24px}
 .key-list li{font-family:var(--mono);font-size:13px;color:#13273E;padding:3px 0;line-height:1.5}
 
-/* Yellow highlight for all NEW (17 Dec) content so Maria sees what was added */
-.new-frame{outline:3px solid #f4c84b;outline-offset:4px;border-radius:14px;position:relative}
-.new-frame::before{content:'★ NEW · 17 Dec';position:absolute;top:-14px;right:14px;background:#f4c84b;color:#2b1e05;padding:4px 14px;border-radius:999px;font:800 11px/1.4 var(--mono);letter-spacing:.14em;z-index:2;box-shadow:0 2px 8px rgba(203,150,30,.35)}
-.new-date-badge{background:#f4c84b !important;color:#2b1e05 !important;box-shadow:0 2px 6px rgba(203,150,30,.3)}
+/* Minimal yellow corner-pill — purely cosmetic, no layout override */
+.new-frame[id$="-sp"]{position:relative}
+.new-frame[id$="-sp"]::after{content:'★ NEW · 17 Dec';position:absolute;top:8px;right:14px;background:#f4c84b;color:#2b1e05;padding:3px 10px;border-radius:999px;font:800 10px/1.4 var(--mono);letter-spacing:.1em;z-index:2;box-shadow:0 2px 6px rgba(203,150,30,.3);pointer-events:none}
 </style>
 </head>
 <body>
@@ -672,7 +673,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ NEW 01 · What did they say? ═══════════ -->
 <section class="section new-frame" id="new-01">
-  <div class="section-hdr"><span class="section-num new-badge">NEW&nbsp;01</span><h2>What did they say? &middot; <em>statements with said</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">NEW&nbsp;01</span><h2>What did they say? &middot; <em>statements with said</em></h2></div>
   <p class="section-sub"><strong>Goal.</strong> Report a plain statement using <em>said (that)</em>. One example, four drills, one line of your own.</p>
   <div class="card">
     <h3>Pattern</h3>
@@ -709,7 +710,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 01 · TOEFL · Listen & Repeat -->
 <section class="section new-frame" id="new-01-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 01 · Speak</span><h2>TOEFL · Listen &amp; Repeat · 1 sentence · reported statement</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 01 · Speak</span><h2>TOEFL · Listen &amp; Repeat · 1 sentence · reported statement</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · task type 1 of 2 · <em>7 items on the real exam</em>. You hear a sentence played <strong>once</strong>, you repeat it exactly — no prep, no replay. Record immediately after the beep.</p>
   <div class="card">
     <div class="audio-row"><span class="audio-label">Prompt · ~9 s</span><audio controls src="./audio/speak-01-lr.mp3"></audio></div>
@@ -756,7 +757,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 02 · IELTS · Part 1 -->
 <section class="section new-frame" id="new-02-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 02 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 02 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 1 · short, personal, 20–40 seconds, 2–3 sentences. Use at least one <em>said</em> and at least one <em>told me</em> in your answer.</p>
   <div class="card">
     <div class="rs-stem"><strong>Examiner:</strong> "Has anyone recently <em>told you</em> about an interesting new technology in your city? Who was it, and what did they <em>say</em>?"</div>
@@ -808,7 +809,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 03 · TOEFL · Take an Interview -->
 <section class="section new-frame" id="new-03-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 03 · Speak</span><h2>TOEFL · Take an Interview · 1 question · 45 s · no prep</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 03 · Speak</span><h2>TOEFL · Take an Interview · 1 question · 45 s · no prep</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · task type 2 of 2 · <em>4 questions on the real exam</em>, 45 s each, <strong>no separate prep time</strong>. The earlier questions ask about facts or your own experience — report what someone asked / said.</p>
   <div class="card">
     <div class="audio-row"><span class="audio-label">Interviewer · ~12 s</span><audio controls src="./audio/speak-03-iv.mp3"></audio></div>
@@ -861,7 +862,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 04 · IELTS · Part 1 (follow-up) -->
 <section class="section new-frame" id="new-04-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 04 · Speak</span><h2>IELTS Speaking · Part 1 · a follow-up question (20–40 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 04 · Speak</span><h2>IELTS Speaking · Part 1 · a follow-up question (20–40 s)</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 1 · a shorter follow-up on the same topic. Report at least one WH-question in your answer with no auxiliary and statement word order.</p>
   <div class="card">
     <div class="rs-stem"><strong>Examiner:</strong> "When you have a question about city services, where do you usually go first — a website, an app, or a person?"</div>
@@ -908,7 +909,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 05 · TOEFL · Listen & Repeat -->
 <section class="section new-frame" id="new-05-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 05 · Speak</span><h2>TOEFL · Listen &amp; Repeat · reported request</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 05 · Speak</span><h2>TOEFL · Listen &amp; Repeat · reported request</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Listen &amp; Repeat · a one-sentence reported request. Hear it once, say it back exactly.</p>
   <div class="card">
     <div class="audio-row"><span class="audio-label">Prompt · ~7 s</span><audio controls src="./audio/speak-05-lr.mp3"></audio></div>
@@ -958,7 +959,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 06 · IELTS · Part 2 · cue card -->
 <section class="section new-frame" id="new-06-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 06 · Speak</span><h2>IELTS Speaking · Part 2 · cue card · 1 min prep + 1–2 min monologue</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 06 · Speak</span><h2>IELTS Speaking · Part 2 · cue card · 1 min prep + 1–2 min monologue</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 2 · a 2-minute monologue after 1 minute of silent prep. Hit every bullet. Chain at least three reporting verbs (<em>said · told me · asked whether · warned me · promised</em>).</p>
   <div class="card">
     <div class="rs-stem" style="background:#fff8ec;border-left:4px solid #b784d9;padding:12px 16px;border-radius:0 8px 8px 0">
@@ -1007,7 +1008,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 07 · TOEFL · Take an Interview -->
 <section class="section new-frame" id="new-07-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 07 · Speak</span><h2>TOEFL · Take an Interview · opinion question · 45 s · no prep</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 07 · Speak</span><h2>TOEFL · Take an Interview · opinion question · 45 s · no prep</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Take an Interview · a later question in the set, which is almost always an <em>opinion</em> item. Give your view in a complete 45-second answer. Use at least one <em>said</em> or <em>told</em> or <em>asked whether</em>.</p>
   <div class="card">
     <div class="audio-row"><span class="audio-label">Interviewer · ~13 s</span><audio controls src="./audio/speak-07-iv.mp3"></audio></div>
@@ -1059,7 +1060,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after NEW 08 · IELTS · Part 3 · abstract discussion -->
 <section class="section new-frame" id="new-08-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 08 · Speak</span><h2>IELTS Speaking · Part 3 · abstract discussion (45–60 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 08 · Speak</span><h2>IELTS Speaking · Part 3 · abstract discussion (45–60 s)</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 3 · a longer, more abstract question. Aim for a two-paragraph structure (own view + concession) and land at least two reporting verbs from the C1 inventory (<em>claim · concede · maintain · warn · urge · insist · allege · admit</em>).</p>
   <div class="card">
     <div class="rs-stem"><strong>Examiner:</strong> "Some people argue that governments should always communicate with citizens in plain, simple language. Others say that official documents need to be technical and precise. Which view is closer to yours, and why?"</div>
@@ -1343,7 +1344,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- Exam speak after ★ Vocab · TOEFL · Listen & Repeat -->
 <section class="section new-frame" id="vocab-sp">
-  <div class="section-hdr"><span class="section-num new-badge">🎙 ★ · Speak</span><h2>TOEFL · Listen &amp; Repeat · ombudsman sentence</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num new-badge">🎙 ★ · Speak</span><h2>TOEFL · Listen &amp; Repeat · ombudsman sentence</h2></div>
   <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Listen &amp; Repeat · one C1-register sentence that reuses two Stage-① words (<em>ombudsman · urge</em>). Play once, repeat exactly.</p>
   <div class="card">
     <div class="audio-row"><span class="audio-label">Prompt · ~8 s</span><audio controls src="./audio/speak-vocab-lr.mp3"></audio></div>
@@ -1599,7 +1600,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s00b · Grammar workout G1-G10 · raise-on-demand tails collapsed ═══════════ -->
 <section class="section rs-top" id="s00b">
-  <div class="section-hdr"><span class="section-num">&#9734;</span><h2>Grammar workout &middot; <em>10 varied drills · one C1 reported-speech zone each</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">&#9734;</span><h2>Grammar workout &middot; <em>10 varied drills · one C1 reported-speech zone each</em></h2></div>
   <p class="section-sub">Rostislav, 10 drills covering the C1 reported-speech map. Each drill targets <strong>one specific zone</strong>: backshift exceptions, modals, pattern management, reported questions, deictic shifts, imperatives, mandative subjunctive, passive reporting, verb semantics and typical errors. Mixed input formats — toggle chips, dropdown, type-in, scramble-fix, three-box rewrite, ✗→✓ ladder. Closes with an interactive 8-point self-audit checklist.</p>
 
   <div class="card">
@@ -1642,7 +1643,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G1 · IELTS · Part 1 -->
   <section class="section new-frame" id="g1-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G1 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G1 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 1 · short and personal. Report what someone recently told you — pay attention to whether the statement is still true <em>now</em> (no-shift) or clearly past (shift).</p>
     <div class="card">
       <div class="rs-stem"><strong>Examiner:</strong> "Tell me about something a friend or colleague told you this week that is still true today."</div>
@@ -1674,7 +1675,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G2 · TOEFL · Take an Interview -->
   <section class="section new-frame" id="g2-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G2 · Speak</span><h2>TOEFL · Take an Interview · modals in real life · 45 s</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G2 · Speak</span><h2>TOEFL · Take an Interview · modals in real life · 45 s</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Take an Interview · a fact/experience question · 45 s · no prep. Target: at least two reported modals (<em>had to · could · might</em>).</p>
     <div class="card">
       <div class="audio-row"><span class="audio-label">Interviewer · ~13 s</span><audio controls src="./audio/speak-g2-iv.mp3"></audio></div>
@@ -1706,7 +1707,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G3 · IELTS · Part 1 -->
   <section class="section new-frame" id="g3-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G3 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G3 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 1 · a short personal answer. Target: use at least two reporting verbs with different patterns from Drill G3 (e.g. <em>warned me not to…</em> + <em>apologised for…</em>).</p>
     <div class="card">
       <div class="rs-stem"><strong>Examiner:</strong> "Can you think of someone who recently gave you advice or a warning? What did they say, and did you follow it?"</div>
@@ -1752,7 +1753,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G4 · TOEFL · Listen & Repeat -->
   <section class="section new-frame" id="g4-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G4 · Speak</span><h2>TOEFL · Listen &amp; Repeat · embedded question</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G4 · Speak</span><h2>TOEFL · Listen &amp; Repeat · embedded question</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Listen &amp; Repeat · a sentence containing a reported question with correct statement order (no inversion, no <em>do</em>-support).</p>
     <div class="card">
       <div class="audio-row"><span class="audio-label">Prompt · ~8 s</span><audio controls src="./audio/speak-g4-lr.mp3"></audio></div>
@@ -1792,7 +1793,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G5 · IELTS · Part 2 · cue card -->
   <section class="section new-frame" id="g5-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G5 · Speak</span><h2>IELTS Speaking · Part 2 · cue card · 1 min prep + 2 min monologue</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G5 · Speak</span><h2>IELTS Speaking · Part 2 · cue card · 1 min prep + 2 min monologue</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 2 · 1-minute prep + 1–2 min monologue. Target: at least four correct deictic shifts (<em>today → that day · this → that · here → there · tomorrow → the next day · now → then</em>).</p>
     <div class="card">
       <div class="rs-stem" style="background:#fff8ec;border-left:4px solid #b784d9;padding:12px 16px;border-radius:0 8px 8px 0">
@@ -1847,7 +1848,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G6 · TOEFL · Take an Interview -->
   <section class="section new-frame" id="g6-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G6 · Speak</span><h2>TOEFL · Take an Interview · instructions you follow · 45 s</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G6 · Speak</span><h2>TOEFL · Take an Interview · instructions you follow · 45 s</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Take an Interview · fact/experience · 45 s · no prep. Report at least two imperatives using <em>told sb to…</em> or <em>asked sb not to…</em>.</p>
     <div class="card">
       <div class="audio-row"><span class="audio-label">Interviewer · ~12 s</span><audio controls src="./audio/speak-g6-iv.mp3"></audio></div>
@@ -1878,7 +1879,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G7 · IELTS · Part 3 -->
   <section class="section new-frame" id="g7-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G7 · Speak</span><h2>IELTS Speaking · Part 3 · abstract discussion (45–60 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G7 · Speak</span><h2>IELTS Speaking · Part 3 · abstract discussion (45–60 s)</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 3 · longer, abstract. Target: use at least one mandative construction (<em>recommend that X be… · it is essential that X …</em>) and one hedge.</p>
     <div class="card">
       <div class="rs-stem"><strong>Examiner:</strong> "Some people think rules in public spaces should be stated as polite requests. Others think they need to be worded as firm, non-negotiable orders. Which is closer to your view, and why?"</div>
@@ -1941,7 +1942,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G8 · TOEFL · Listen & Repeat -->
   <section class="section new-frame" id="g8-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G8 · Speak</span><h2>TOEFL · Listen &amp; Repeat · passive reporting</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G8 · Speak</span><h2>TOEFL · Listen &amp; Repeat · passive reporting</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Listen &amp; Repeat · a sentence in the <em>It is believed that…</em> impersonal passive pattern you just practised.</p>
     <div class="card">
       <div class="audio-row"><span class="audio-label">Prompt · ~8 s</span><audio controls src="./audio/speak-g8-lr.mp3"></audio></div>
@@ -1973,7 +1974,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G9 · IELTS · Part 1 -->
   <section class="section new-frame" id="g9-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G9 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G9 · Speak</span><h2>IELTS Speaking · Part 1 · a short personal answer (20–40 s)</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 1 · a short, personal answer. Target: use at least two stance verbs from the G9 palette (<em>admitted / conceded / denied / claimed / vowed / complained / boasted / threatened / maintained</em>).</p>
     <div class="card">
       <div class="rs-stem"><strong>Examiner:</strong> "Do people tell you about their successes or about their mistakes more often? Give one example."</div>
@@ -2037,7 +2038,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after G10 · TOEFL · Take an Interview -->
   <section class="section new-frame" id="g10-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 G10 · Speak</span><h2>TOEFL · Take an Interview · opinion · 45 s</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 G10 · Speak</span><h2>TOEFL · Take an Interview · opinion · 45 s</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> TOEFL iBT 2026 Speaking · Take an Interview · opinion question · 45 s · no prep. Target: own view + concession + at least one hedge.</p>
     <div class="card">
       <div class="audio-row"><span class="audio-label">Interviewer · ~14 s</span><audio controls src="./audio/speak-g10-iv.mp3"></audio></div>
@@ -2071,7 +2072,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
   <!-- Exam speak after Self-audit · IELTS · Part 2 · cue card -->
   <section class="section new-frame" id="audit-sp">
-    <div class="section-hdr"><span class="section-num new-badge">🎙 ✅ · Speak</span><h2>IELTS Speaking · Part 2 · cue card · 1 min prep + 2 min monologue</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+    <div class="section-hdr"><span class="section-num new-badge">🎙 ✅ · Speak</span><h2>IELTS Speaking · Part 2 · cue card · 1 min prep + 2 min monologue</h2></div>
     <p class="section-sub"><strong>Exam format.</strong> IELTS Speaking · Part 2 · 1-minute prep + 1–2 min monologue. This is the closing block, so the speaking task reflects back on the self-audit itself. Use reported speech wherever natural.</p>
     <div class="card">
       <div class="rs-stem" style="background:#fff8ec;border-left:4px solid #b784d9;padding:12px 16px;border-radius:0 8px 8px 0">
@@ -2230,7 +2231,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s02 · IELTS Part 1 warm-up ═══════════ -->
 <section class="section" id="s02">
-  <div class="section-hdr"><span class="section-num">02</span><h2>IELTS Speaking Part 1 &middot; <em>city warm-up</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">02</span><h2>IELTS Speaking Part 1 &middot; <em>city warm-up</em></h2></div>
   <p class="section-sub">20-40 seconds per answer, 2-3 sentences, short &amp; personal. Deploy Block 01 vocab at least once.</p>
   <div class="card">
     <img class="sec-banner" src="assets/img/s02-part1.png" alt="A reporter's microphone and a cityscape silhouette under a soft daylight sky">
@@ -2265,7 +2266,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s03 · READING A audio-first ═══════════ -->
 <section class="section" id="s03">
-  <div class="section-hdr"><span class="section-num">03</span><h2>Reading A &middot; <em>Smart Cities: Progress or Problem?</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">03</span><h2>Reading A &middot; <em>Smart Cities: Progress or Problem?</em></h2></div>
   <p class="section-sub">Audio-first 3 parts. Part&nbsp;A: play the story and answer five pre-reading questions BEFORE you see the text. Part&nbsp;B: reveal text + T/F/NS. Part&nbsp;C: cloze.</p>
 
   <div class="card">
@@ -2384,7 +2385,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s04 · READING B ACADEMIC + MCQ ═══════════ -->
 <section class="section" id="s04">
-  <div class="section-hdr"><span class="section-num">04</span><h2>Reading B &middot; <em>The Evolution of Smart Cities</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">04</span><h2>Reading B &middot; <em>The Evolution of Smart Cities</em></h2></div>
   <p class="section-sub">Academic IELTS-style passage &middot; 10 paragraphs &middot; answer the summary completion (1-5), the short-answer questions (6-9), then meet the reporting verbs that appear in the lecture (s07).</p>
 
   <div class="card">
@@ -2453,7 +2454,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s05 · REPORTED SPEECH C1 (HEWINGS) ═══════════ -->
 <section class="section" id="s05">
-  <div class="section-hdr"><span class="section-num">05</span><h2>Reported Speech C1 &middot; <em>Hewings · Advanced Grammar in Use</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">05</span><h2>Reported Speech C1 &middot; <em>Hewings · Advanced Grammar in Use</em></h2></div>
   <p class="section-sub">Full C1 apparatus: backshift rules + modal backshift + reporting verbs beyond say/tell + reported questions + reported commands + time &amp; place shifts + hedging verbs (claim/allege/maintain) + common C1 traps.</p>
 
   <div class="card">
@@ -3398,7 +3399,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s06 · TARGET CONSTRUCTIONS (bonus C1 grammar) ═══════════ -->
 <section class="section" id="s06">
-  <div class="section-hdr"><span class="section-num">06</span><h2>Target constructions &middot; <em>formal C1 register</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">06</span><h2>Target constructions &middot; <em>formal C1 register</em></h2></div>
   <p class="section-sub">Five transformations that upgrade a flat sentence to a Band 8 / 25+ TOEFL one: formal conditionals (Were / Should), mandative subjunctive, negative inversion, cleft sentences, and the four <em>suggest</em> patterns.</p>
 
   <div class="card">
@@ -3491,7 +3492,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s07 · LISTENING · TOEFL ═══════════ -->
 <section class="section" id="s07">
-  <div class="section-hdr"><span class="section-num">07</span><h2>Listening &middot; <em>TOEFL mini-lecture · automated water in smart cities</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">07</span><h2>Listening &middot; <em>TOEFL mini-lecture · automated water in smart cities</em></h2></div>
   <p class="section-sub">Play once, take notes, then answer 5 MCQ + 5 summary gap-fill using reported-speech frames (<em>the lecturer explained that&hellip;</em>).</p>
   <div class="card">
     <img class="sec-banner" src="assets/img/s07-listening.png" alt="A lecture hall with a projection of city water pipes overlaid with data visualisations">
@@ -3559,7 +3560,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s08 · WRITING · IELTS Task 1 model + Task 2 ═══════════ -->
 <section class="section" id="s08">
-  <div class="section-hdr"><span class="section-num">08</span><h2>Writing &middot; <em>IELTS Task 1 model &middot; Task 2 essay &middot; TOEFL Integrated</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">08</span><h2>Writing &middot; <em>IELTS Task 1 model &middot; Task 2 essay &middot; TOEFL Integrated</em></h2></div>
   <p class="section-sub">Three writing moves on one theme. Task 1 shows how to describe a city-traffic graph at Band 8. Task 2 is your essay. The Integrated response is where reported speech earns its exam keep.</p>
 
   <div class="card">
@@ -3627,7 +3628,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s09 · SPEAKING ═══════════ -->
 <section class="section" id="s09">
-  <div class="section-hdr"><span class="section-num">09</span><h2>Speaking &middot; <em>IELTS Part 2 cue + Part 3 discussion + TOEFL Independent</em></h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">09</span><h2>Speaking &middot; <em>IELTS Part 2 cue + Part 3 discussion + TOEFL Independent</em></h2></div>
   <p class="section-sub">One cue card, five Part 3 follow-ups, one TOEFL opinion prompt. Every answer must include at least one reporting verb (<em>the mayor claimed, the lecturer argued, the researcher conceded</em>).</p>
 
   <div class="card">
@@ -3688,7 +3689,7 @@ details.pruned.c1-ext > section{margin-top:14px}
 
 <!-- ═══════════ s10 · HOMEWORK + Can-do ═══════════ -->
 <section class="section" id="s10">
-  <div class="section-hdr"><span class="section-num">10</span><h2>Homework &amp; Can-do</h2><span class="new-date-badge" style="display:inline-block;margin-left:10px;padding:3px 10px;background:#b784d9;color:#fff;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle">★ NEW · 17 Dec</span></div>
+  <div class="section-hdr"><span class="section-num">10</span><h2>Homework &amp; Can-do</h2></div>
   <p class="section-sub">Two deliverables and a self-check. Return next lesson with both artefacts.</p>
   <div class="card">
     <img class="sec-banner" src="assets/img/s10-homework.png" alt="A bullet-journal spread with 'Essay 300 words' and 'Monologue 2 min' as hand-lettered titles">
