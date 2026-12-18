@@ -75,6 +75,13 @@ SCRIPTS: dict[str, str] = {
         "If you had an instrument booking during these days, please reschedule it through the online portal within forty-eight hours. Bookings not rescheduled by then will be reassigned."
     ),
 
+    # Section 00c · MATCHAST Mycology — pre-discussion Academic Talk (transcript in HTML)
+    'matchast-myc-talk.mp3': (
+        "In a mature forest, the trees you see are only half of the story. Beneath your feet is a second network, made not of roots but of fungi. Thin fungal threads, called hyphae, grow around the fine tips of tree roots and form a partnership that biologists call a mycorrhizal association. The fungus takes sugar from the tree; in return, it passes back minerals and water that the tree alone could not absorb. This part is well established. "
+        "What is more controversial is the claim that the network transfers resources between different trees. Studies by Suzanne Simard in Canadian forests used radioactive tracers to show that carbon does move between trees through the fungal network. Critics, however, point out that the carbon may be passing to the fungus first and reaching the second tree only as a side-effect. Movement is not the same as a signal, and a flow is not the same as cooperation. "
+        "The scientific consensus today is cautious. We know carbon moves. We do not yet know whether the trees are, in any meaningful sense, 'helping' one another. That is a question for new experiments — not for a headline."
+    ),
+
     # Section 12 · TOEFL Academic Talk — Critical Period Hypothesis (transcript in HTML)
     'talk1.mp3': (
         "Alright, today I want to talk about one of the most enduring — and most contested — ideas in psycholinguistics: the critical-period hypothesis. The claim, in its strongest form, is that there is a biologically determined window early in life during which language can be acquired naturally, and that this window closes sometime around puberty. "
