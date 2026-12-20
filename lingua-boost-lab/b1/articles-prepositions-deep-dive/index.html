@@ -436,6 +436,106 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
   .sub-tab .icon{font-size:1rem}
   .hero{padding:26px 18px 20px}
 }
+
+/* ====== NEW speaking injection blocks (S.1-S.9 · 20 Dec 2026 · Denis) ====== */
+.speak-nge{
+  position:relative;
+  border-left:4px solid var(--ok)!important;
+  background:linear-gradient(135deg,#F0F8F1,#FFFBEF);
+  margin-top:22px;
+}
+.speak-nge > .nge-badge{
+  position:absolute;top:-10px;right:14px;
+  background:#FFCA28;color:#2A1F3A;
+  font-family:var(--mono);font-size:.62rem;font-weight:900;letter-spacing:.14em;
+  padding:3px 10px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.16);
+  z-index:2;
+}
+/* S.1 Fix-the-lie */
+.fix-list{display:grid;gap:10px;margin-top:10px}
+.fix-item{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+}
+.fix-item .fix-num{font-family:var(--mono);font-weight:900;color:var(--muted);min-width:22px}
+.fix-item .fix-wrong{color:var(--err);font-weight:700;font-family:var(--mono);font-size:.95rem}
+.fix-item .fix-reveal{
+  background:var(--ok);color:#fff;border:0;border-radius:6px;
+  padding:5px 12px;font-family:var(--mono);font-size:.72rem;font-weight:800;cursor:pointer;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.fix-item .fix-reveal.done{background:var(--muted);opacity:.65;cursor:default}
+.fix-item .fix-ok{color:var(--ok);font-weight:700}
+.fix-item .fix-why{color:var(--muted);font-weight:400;font-size:.85rem;font-style:italic;margin-left:6px}
+
+/* S.2 / S.4 / S.6 / S.8 chip grid + sample reveal */
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.fact-chip{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;cursor:pointer;color:var(--text);text-align:left;
+  font-family:var(--display);font-size:.9rem;transition:transform .12s, border-color .12s, background .12s;
+}
+.fact-chip:hover{border-color:var(--ok);transform:translateY(-1px)}
+.fact-chip.revealed{background:#EAF6EC;border-color:var(--ok)}
+.fact-sample{
+  margin-top:12px;padding:12px 14px;min-height:1em;
+  background:#EAF6EC;border-left:3px solid var(--ok);border-radius:8px;
+  font-style:italic;color:var(--text);font-size:.95rem;
+}
+.fact-sample:empty{display:none}
+
+/* S.3 Flashcards (flip) */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.flash-card{
+  position:relative;padding:18px 14px 20px;min-height:62px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  cursor:pointer;text-align:center;font-family:var(--mono);font-weight:700;color:var(--text);
+  transition:background .15s, border-color .15s;
+}
+.flash-card::after{
+  content:"tap to flip";position:absolute;right:8px;bottom:4px;
+  font-family:var(--display);font-weight:400;font-size:.62rem;color:var(--muted);letter-spacing:.06em;
+}
+.flash-card.flipped{background:#EAF6EC;border-color:var(--ok);font-family:var(--display);font-weight:400;font-style:italic;font-size:.9rem;line-height:1.4}
+.flash-card.flipped::after{content:"tap to flip back"}
+
+/* S.4 Office tour */
+.office-wrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
+.office-img{display:block;width:100%;height:auto}
+.toggle-labels{
+  margin-top:10px;padding:8px 14px;background:transparent;border:1px solid var(--ok);
+  color:var(--ok);font-family:var(--mono);font-weight:800;font-size:.72rem;letter-spacing:.1em;
+  border-radius:8px;cursor:pointer;text-transform:uppercase;
+}
+.toggle-labels:hover{background:var(--ok);color:#fff}
+.office-labels{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
+
+/* S.5 Travel chain */
+.chain-list{margin:10px 0 0;padding-left:22px;line-height:1.75}
+.chain-list li{padding:3px 0}
+.chain-list li.trap{background:#FFECE8;border-left:3px solid var(--err);padding:6px 10px;border-radius:6px;list-style:none;position:relative;margin-left:-22px}
+.chain-list li.trap::before{content:"⚠️ ";margin-right:4px}
+.chain-list .trap-flag{color:var(--err);font-family:var(--mono);font-size:.72rem;margin-left:6px;letter-spacing:.08em;font-weight:800}
+.reveal-trap{
+  margin-top:10px;background:transparent;border:1px solid var(--err);color:var(--err);
+  padding:6px 12px;border-radius:6px;cursor:pointer;font-family:var(--mono);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+}
+.reveal-trap:hover{background:var(--err);color:#fff}
+.trap-fix{margin-top:10px;padding:10px 12px;background:#EAF6EC;border-left:3px solid var(--ok);border-radius:8px}
+
+/* S.7 Email paraphrase */
+.email-box{
+  margin-top:10px;padding:14px 16px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;font-family:Georgia,serif;line-height:1.6;color:var(--text);
+}
+.email-box .email-meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed var(--line);text-transform:uppercase}
+.verb-track{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.verb-pill{
+  padding:5px 10px;background:var(--highlight);border:1px solid transparent;border-radius:16px;
+  font-family:var(--mono);font-weight:700;font-size:.78rem;color:var(--text);
+  cursor:pointer;user-select:none;transition:background .12s, color .12s;
+}
+.verb-pill.done{background:var(--ok);color:#fff}
 </style>
 <link rel="stylesheet" href="../../assets/lab-pilot.css?v=8">
   <link rel="stylesheet" href="/lingua-boost-lab/assets/lab-pills-canon.css?v=3">
@@ -3679,6 +3779,28 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
   </div>
 
   <!-- ============================================ -->
+  <!-- S.1 · NEW 20 DEC · FIX-THE-LIE · 10 audios   -->
+  <!-- ============================================ -->
+  <div id="block-s1" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.1</span> Fix-the-lie · 10 short audios · say the correct version</h3>
+    <p class="intro">Tap ▶ — you'll hear a <b>wrong</b> short phrase (3–5 words). Pause for 3 seconds, then say the <b>correct</b> version out loud <b>twice</b> — once slowly on the fixed element, once at natural speed. Tap <em>Reveal ✅</em> only after you've spoken.</p>
+    <div class="fix-list">
+      <div class="fix-item"><span class="fix-num">1.</span><button class="play fix-play" data-say="I arrive to Milan at six.">▶</button><span class="fix-wrong">❌ «arrive to Milan»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ arrive <b>in</b> Milan <span class="fix-why">(arrive <b>in</b> + country / city)</span></span></div>
+      <div class="fix-item"><span class="fix-num">2.</span><button class="play fix-play" data-say="I go to home after the meeting.">▶</button><span class="fix-wrong">❌ «go to home»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ go <b>×</b> home <span class="fix-why">(home takes <b>no</b> preposition)</span></span></div>
+      <div class="fix-item"><span class="fix-num">3.</span><button class="play fix-play" data-say="We meet on next Friday.">▶</button><span class="fix-wrong">❌ «on next Friday»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ <b>×</b> next Friday <span class="fix-why">(no preposition before this / last / next + day)</span></span></div>
+      <div class="fix-item"><span class="fix-num">4.</span><button class="play fix-play" data-say="We haven't met for week.">▶</button><span class="fix-wrong">❌ «for week»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ for <b>a</b> week <span class="fix-why">(for + a/number + period)</span></span></div>
+      <div class="fix-item"><span class="fix-num">5.</span><button class="play fix-play" data-say="I've been working here since three months.">▶</button><span class="fix-wrong">❌ «since three months»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ <b>for</b> three months <span class="fix-why">(for + period of time)</span></span></div>
+      <div class="fix-item"><span class="fix-num">6.</span><button class="play fix-play" data-say="Let me introduce you with Marco.">▶</button><span class="fix-wrong">❌ «introduce you with Marco»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ introduce you <b>to</b> Marco <span class="fix-why">(introduce + sb + <b>to</b> + sb)</span></span></div>
+      <div class="fix-item"><span class="fix-num">7.</span><button class="play fix-play" data-say="I'm waiting the bus at the corner.">▶</button><span class="fix-wrong">❌ «waiting the bus»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ waiting <b>for</b> the bus <span class="fix-why">(wait <b>for</b> + sb / sth)</span></span></div>
+      <div class="fix-item"><span class="fix-num">8.</span><button class="play fix-play" data-say="He is doctor in Milan.">▶</button><span class="fix-wrong">❌ «he is doctor»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ he is <b>a</b> doctor <span class="fix-why">(a + singular profession)</span></span></div>
+      <div class="fix-item"><span class="fix-num">9.</span><button class="play fix-play" data-say="The campaign will improve impact.">▶</button><span class="fix-wrong">❌ «improve impact»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ <b>have an</b> impact <span class="fix-why">(fixed collocation: <b>have</b> + an + impact)</span></span></div>
+      <div class="fix-item"><span class="fix-num">10.</span><button class="play fix-play" data-say="Welcome in our Milan office.">▶</button><span class="fix-wrong">❌ «Welcome in office»</span><button class="fix-reveal" type="button">Reveal ✅</button><span class="fix-ok" hidden>✅ Welcome <b>to</b> the office <span class="fix-why">(welcome <b>to</b> + place)</span></span></div>
+    </div>
+    <p class="intro" style="margin-top:12px;font-style:italic;color:var(--muted)">Teacher check: listen to all 10 in a row, say the fix after each ▶. Any phrase that still feels unnatural — flag it and we drill the family in the next lesson.</p>
+  </div>
+
+  <!-- ============================================ -->
   <!-- R.11 · BIG DRILL · every case · 105 items    -->
   <!-- ============================================ -->
   <div class="section-hdr" style="margin-top:34px">
@@ -3719,6 +3841,24 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
     </div>
   </div>
 
+  <!-- ===== S.2 · NEW 20 DEC · 8 facts about my morning · articles live ===== -->
+  <div id="block-s2" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.2</span> 8 facts about my morning · articles · say first, peek second</h3>
+    <p class="intro">For each noun below, say <b>one real sentence</b> about <em>your</em> morning, using the correct article (<b>a / an / the / ×</b>). Say it out loud first. Tap the chip <em>after</em> you've spoken — you'll see a Denis-domain sample.</p>
+    <div class="facts-grid">
+      <button class="fact-chip" data-sample="The coffee machine in our office is always ready at eight."><b>coffee</b></button>
+      <button class="fact-chip" data-sample="I usually have × breakfast with my wife at seven."><b>breakfast</b></button>
+      <button class="fact-chip" data-sample="I check × news on my phone before I leave the house."><b>news</b></button>
+      <button class="fact-chip" data-sample="My wife parks the car on the right side of our street."><b>car</b></button>
+      <button class="fact-chip" data-sample="At the office I switch on the laptop first, coffee second."><b>office</b></button>
+      <button class="fact-chip" data-sample="The sun through the kitchen window wakes me earlier than the alarm."><b>sun</b></button>
+      <button class="fact-chip" data-sample="I take the lift to the fourth floor every morning."><b>lift</b></button>
+      <button class="fact-chip" data-sample="My boss is × Italian, so he arrives later than the rest of us."><b>boss</b></button>
+    </div>
+    <div class="fact-sample" aria-live="polite"></div>
+  </div>
+
   <!-- ===== R.11-B · Prepositions of time · 15 items ===== -->
   <div class="card lb-block" style="border-left:4px solid var(--accent2);margin-top:20px">
     <h3><span class="ex-num" style="background:var(--accent2)">R.11-B</span> Prepositions of time · at / on / in / × · 15 items · P1-P2 + P9</h3>
@@ -3738,6 +3878,25 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
       <div class="mc-item" data-a="in"><div class="mc-q"><span class="num">13.</span>The office is always quiet <span class="gap">___</span> the afternoon.</div><div class="mc-opts"><button class="mc-opt" data-v="on">on</button><button class="mc-opt" data-v="in">in</button><button class="mc-opt" data-v="at">at</button></div></div>
       <div class="mc-item" data-a="on"><div class="mc-q"><span class="num">14.</span>Let's talk <span class="gap">___</span> Monday morning when the boss is back.</div><div class="mc-opts"><button class="mc-opt" data-v="in">in</button><button class="mc-opt" data-v="on">on</button><button class="mc-opt" data-v="at">at</button></div></div>
       <div class="mc-item" data-a="at"><div class="mc-q"><span class="num">15.</span>The cat always sleeps <span class="gap">___</span> night, but plays all day.</div><div class="mc-opts"><button class="mc-opt" data-v="in">in</button><button class="mc-opt" data-v="on">on</button><button class="mc-opt" data-v="at">at</button></div></div>
+    </div>
+  </div>
+
+  <!-- ===== S.3 · NEW 20 DEC · My week flash · 10 time cues · say → flip ===== -->
+  <div id="block-s3" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.3</span> My week flash · 10 time cues · say one real sentence, then flip</h3>
+    <p class="intro">Each card shows a time phrase. Give yourself ~4 seconds, say <b>one real sentence</b> about <em>your</em> week using it. Then tap the card to flip — you'll see a Denis-domain sample on the back.</p>
+    <div class="flash-grid">
+      <div class="flash-card" data-back="We close the Milan deal in July.">in July</div>
+      <div class="flash-card" data-back="On Monday our Kyiv office is closed.">on Monday</div>
+      <div class="flash-card" data-back="My stand-up with the team starts at 7 pm.">at 7 pm</div>
+      <div class="flash-card" data-back="We signed the first big contract in 2026.">in 2026</div>
+      <div class="flash-card" data-back="Our quarter review is on 15 March.">on 15 March</div>
+      <div class="flash-card" data-back="I prefer to answer emails at night, not in the morning.">at night</div>
+      <div class="flash-card" data-back="I run in the morning three times a week.">in the morning</div>
+      <div class="flash-card" data-back="Marco always submits his report on time.">on time</div>
+      <div class="flash-card" data-back="The Milan team calls us at midnight sometimes.">at midnight</div>
+      <div class="flash-card" data-back="The driver will be at the airport in ten minutes.">in ten minutes</div>
     </div>
   </div>
 
@@ -3763,6 +3922,32 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
     </div>
   </div>
 
+  <!-- ===== S.4 · NEW 20 DEC · Office tour · 9 objects + place prepositions ===== -->
+  <div id="block-s4" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.4</span> Office tour · 9 objects · say a sentence with the right preposition of place</h3>
+    <p class="intro">Look at Denis's office. For each numbered chip — say <b>one sentence</b> out loud with the correct preposition of place (<b>on · in · at · above · next to · in front of</b>). Then tap the chip to see a sample. Stuck on the scene? Tap <em>Show labels</em>.</p>
+    <div class="office-wrap">
+      <img src="assets/img/office-tour-clean.png" alt="A cosy wooden desk with a brass lamp, open laptop, phone, books and a vase of orange flowers. A large window on the back wall shows an autumn view over red-roofed houses by the sea. One drawer is slightly open under the desk." class="office-img" loading="lazy">
+    </div>
+    <div class="facts-grid" style="margin-top:14px">
+      <button class="fact-chip" data-sample="The desk is in the middle of the room."><b>1 desk</b></button>
+      <button class="fact-chip" data-sample="The lamp is on the desk, on the left of the laptop."><b>2 lamp</b></button>
+      <button class="fact-chip" data-sample="The laptop is open on the desk, in the middle."><b>3 laptop</b></button>
+      <button class="fact-chip" data-sample="The books are on the desk, on the right."><b>4 book</b></button>
+      <button class="fact-chip" data-sample="The phone is on the desk, in front of the laptop."><b>5 phone</b></button>
+      <button class="fact-chip" data-sample="The chair is at the desk."><b>6 chair</b></button>
+      <button class="fact-chip" data-sample="The window is in the wall, at the back of the room."><b>7 window</b></button>
+      <button class="fact-chip" data-sample="A small picture is on the wall, next to the window."><b>8 wall</b></button>
+      <button class="fact-chip" data-sample="The drawer is in the desk and it's slightly open."><b>9 drawer</b></button>
+    </div>
+    <div class="fact-sample" aria-live="polite"></div>
+    <button class="toggle-labels" type="button">Show labels ▾</button>
+    <div class="office-labels" hidden>
+      <img src="assets/img/office-tour-labelled.png" alt="Same desk scene with 9 numbered labels: 1 desk, 2 lamp, 3 laptop, 4 book, 5 phone, 6 chair, 7 window, 8 wall, 9 drawer." class="office-img" loading="lazy">
+    </div>
+  </div>
+
   <!-- ===== R.11-D · Direction + arrive + home · 10 items ===== -->
   <div class="card lb-block" style="border-left:4px solid var(--accent2);margin-top:20px">
     <h3><span class="ex-num" style="background:var(--accent2)">R.11-D</span> Direction · to / at / in / into / × · 10 items · P5 + home + arrive</h3>
@@ -3780,6 +3965,25 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
     </div>
   </div>
 
+  <!-- ===== S.5 · NEW 20 DEC · Travel-day · 8-sentence chain + trap ===== -->
+  <div id="block-s5" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.5</span> Travel-day chain · 8 sentences · say Denis's whole trip aloud</h3>
+    <p class="intro">Read the 8-sentence story out loud as <b>one chain</b>, no pauses between lines. One line is a <b>trap</b> — one preposition is wrong. Find it, say the correct version aloud, then tap <em>Reveal the fix</em>.</p>
+    <ol class="chain-list">
+      <li>Denis <b>went to</b> Berlin for a conference.</li>
+      <li>He <b>arrived at</b> the airport two hours early.</li>
+      <li>He <b>got into</b> a taxi outside terminal 2.</li>
+      <li>He <b>came to</b> the hotel at nine in the evening.</li>
+      <li class="trap">After the meeting he <b>went to home</b> late. <span class="trap-flag">trap</span></li>
+      <li>From the hotel room he <b>called</b> the office.</li>
+      <li>In the morning he <b>drove to</b> the station.</li>
+      <li>He <b>arrived in</b> Milan before noon.</li>
+    </ol>
+    <button class="reveal-trap" type="button">Reveal the fix ▾</button>
+    <div class="trap-fix" hidden>✅ «he <b>went × home</b> late» — <em>home</em> takes <b>no</b> preposition after <em>go / come / get / arrive</em>. Also: the whole story has 3 arrive/get/go verbs — contrast <b>arrive at</b> (building) vs <b>arrive in</b> (city / country) vs <b>went to</b> (direction + place).</div>
+  </div>
+
   <!-- ===== R.11-E · Other uses (idioms) · 10 items ===== -->
   <div class="card lb-block" style="border-left:4px solid var(--accent2);margin-top:20px">
     <h3><span class="ex-num" style="background:var(--accent2)">R.11-E</span> Other uses · in / on / at · 10 items · set collocations P6</h3>
@@ -3795,6 +3999,24 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
       <div class="mc-item" data-a="in"><div class="mc-q"><span class="num">9.</span>They've been <span class="gap">___</span> love since their very first date.</div><div class="mc-opts"><button class="mc-opt" data-v="in">in</button><button class="mc-opt" data-v="on">on</button><button class="mc-opt" data-v="at">at</button></div></div>
       <div class="mc-item" data-a="on"><div class="mc-q"><span class="num">10.</span>He's travelling <span class="gap">___</span> business until next Friday.</div><div class="mc-opts"><button class="mc-opt" data-v="in">in</button><button class="mc-opt" data-v="at">at</button><button class="mc-opt" data-v="on">on</button></div></div>
     </div>
+  </div>
+
+  <!-- ===== S.6 · NEW 20 DEC · Opinion flash · 8 fixed starters ===== -->
+  <div id="block-s6" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.6</span> Opinion flash · 8 fixed <em>in / on / at</em> starters · finish out loud</h3>
+    <p class="intro">8 fixed starters with <b>in / on / at</b>. For each one, finish the sentence out loud — <b>one full sentence</b> about your own life or work. Tap the chip after you've spoken.</p>
+    <div class="facts-grid">
+      <button class="fact-chip" data-sample="In my opinion, our Milan office is the strongest in Europe this year."><b>In my opinion…</b></button>
+      <button class="fact-chip" data-sample="On TV yesterday I watched the game against Juventus."><b>On TV yesterday…</b></button>
+      <button class="fact-chip" data-sample="On holiday last year we spent two weeks in Tuscany."><b>On holiday last year…</b></button>
+      <button class="fact-chip" data-sample="On the phone this morning my boss sounded a bit stressed."><b>On the phone this morning…</b></button>
+      <button class="fact-chip" data-sample="I'm in love with the new Italian coffee machine in the kitchen."><b>I'm in love with…</b></button>
+      <button class="fact-chip" data-sample="On business next week I'm flying to the Milan office again."><b>On business next week…</b></button>
+      <button class="fact-chip" data-sample="At the age of 25 I started my first real job in London."><b>At the age of 25…</b></button>
+      <button class="fact-chip" data-sample="In English I feel more polite than in my own language."><b>In English…</b></button>
+    </div>
+    <div class="fact-sample" aria-live="polite"></div>
   </div>
 
   <!-- ===== R.11-F · Verb + preposition · 15 items ===== -->
@@ -3819,6 +4041,37 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
     </div>
   </div>
 
+  <!-- ===== S.7 · NEW 20 DEC · Email → voice paraphrase · 8 verb+prep ===== -->
+  <div id="block-s7" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.7</span> Email → voice paraphrase · 8 verbs with a fixed preposition</h3>
+    <p class="intro"><b>Step 1</b> — read Anna's email aloud, naturally.<br><b>Step 2</b> — close the laptop lid and paraphrase the whole email about <em>your</em> real project, using the <b>same 8 verbs</b> with the <b>same preposition</b>. Tap each verb-pill below once you've used it in your paraphrase — all 8 must turn green.</p>
+    <div class="email-box">
+      <div class="email-meta">To: Anna · Subject: Monday agenda</div>
+      <p>Hi Anna,</p>
+      <p>Please <b>introduce</b> me <b>to</b> the new client on Monday.<br>
+      I am <b>waiting for</b> your call before five.<br>
+      I <b>listen to</b> podcasts in the car every morning.<br>
+      I am <b>looking for</b> the red folder — have you seen it?<br>
+      The whole meeting <b>depends on</b> Marco's answer.<br>
+      I <b>agree with</b> your idea about the Milan trip.<br>
+      I want to <b>apply for</b> the English course next quarter.<br>
+      I <b>apologise for</b> the late reply — long day yesterday.</p>
+      <p>Best,<br>Denis</p>
+    </div>
+    <div class="verb-track">
+      <span class="verb-pill">introduce to</span>
+      <span class="verb-pill">wait for</span>
+      <span class="verb-pill">listen to</span>
+      <span class="verb-pill">look for</span>
+      <span class="verb-pill">depend on</span>
+      <span class="verb-pill">agree with</span>
+      <span class="verb-pill">apply for</span>
+      <span class="verb-pill">apologise for</span>
+    </div>
+    <p class="intro" style="margin-top:12px;font-style:italic;color:var(--muted)">Teacher check: if any pill stays grey, replay that sentence from the email and build a fresh paraphrase around that verb+prep only.</p>
+  </div>
+
   <!-- ===== R.11-G · Adjective + preposition · 10 items ===== -->
   <div class="card lb-block" style="border-left:4px solid var(--err);margin-top:20px">
     <h3><span class="ex-num" style="background:var(--err)">R.11-G</span> Adjective + preposition · 10 items · P7</h3>
@@ -3836,6 +4089,24 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
     </div>
   </div>
 
+  <!-- ===== S.8 · NEW 20 DEC · Compliment & critique · 8 adj+prep ===== -->
+  <div id="block-s8" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.8</span> Compliment &amp; critique · 8 adj + prep · one real example each</h3>
+    <p class="intro">For each <b>adjective + preposition</b> combination, say <b>one real sentence</b> about your team · a client · or yourself. Tap the chip after — a Denis-domain sample will appear.</p>
+    <div class="facts-grid">
+      <button class="fact-chip" data-sample="I'm really proud of our Milan team this quarter."><b>proud of</b></button>
+      <button class="fact-chip" data-sample="Our team is famous for closing deals on the last day of the month."><b>famous for</b></button>
+      <button class="fact-chip" data-sample="My wife is very fond of Italian espresso in the morning."><b>fond of</b></button>
+      <button class="fact-chip" data-sample="I'm interested in the new analytics tool Marco showed us."><b>interested in</b></button>
+      <button class="fact-chip" data-sample="Marco is keen on cycling to the office when the weather is good."><b>keen on</b></button>
+      <button class="fact-chip" data-sample="This client is very similar to the one we lost last year."><b>similar to</b></button>
+      <button class="fact-chip" data-sample="Anna is responsible for the whole Italian market."><b>responsible for</b></button>
+      <button class="fact-chip" data-sample="Denis is experienced in handling angry clients on the phone."><b>experienced in</b></button>
+    </div>
+    <div class="fact-sample" aria-live="polite"></div>
+  </div>
+
   <!-- ===== R.11-H · Business collocations · 10 items ===== -->
   <div class="card lb-block" style="border-left:4px solid var(--accent3);margin-top:20px">
     <h3><span class="ex-num" style="background:var(--accent3)">R.11-H</span> Business collocations · 10 items · pick the natural verb</h3>
@@ -3851,6 +4122,23 @@ footer .by{display:block;margin-top:6px;font-size:10px;opacity:.8;letter-spacing
       <div class="mc-item" data-a="gave"><div class="mc-q"><span class="num">9.</span>The marketing director <span class="gap">___</span> an excellent presentation yesterday.</div><div class="mc-opts"><button class="mc-opt" data-v="gave">gave</button><button class="mc-opt" data-v="did">did</button><button class="mc-opt" data-v="made">made</button></div></div>
       <div class="mc-item" data-a="schedule"><div class="mc-q"><span class="num">10.</span>Let's <span class="gap">___</span> the next meeting for Thursday afternoon.</div><div class="mc-opts"><button class="mc-opt" data-v="do">do</button><button class="mc-opt" data-v="make">make</button><button class="mc-opt" data-v="schedule">schedule</button></div></div>
     </div>
+  </div>
+
+  <!-- ===== S.9 · NEW 20 DEC · Monday stand-up · 7 business verbs fill-and-say ===== -->
+  <div id="block-s9" class="card lb-block speak-nge">
+    <span class="nge-badge">НОВОЕ · 20 ДЕК</span>
+    <h3><span class="ex-num" style="background:var(--ok)">S.9</span> Monday stand-up · 7 fill-and-say slots · click to check</h3>
+    <p class="intro">Say each sentence out loud with the <b>natural business verb</b> in the gap first, then click the option to check. All 7 verbs are Denis-domain: <em>boost · close · launch · submit · schedule · hit · lead</em>.</p>
+    <div class="mc-list" data-ex="S.9">
+      <div class="mc-item" data-a="boost"><div class="mc-q"><span class="num">1.</span>Our team wants to <span class="gap">___</span> sales by 20% this quarter.</div><div class="mc-opts"><button class="mc-opt" data-v="improve">improve</button><button class="mc-opt" data-v="boost">boost</button><button class="mc-opt" data-v="make">make</button></div></div>
+      <div class="mc-item" data-a="close"><div class="mc-q"><span class="num">2.</span>We will <span class="gap">___</span> the deal on Friday if nothing changes.</div><div class="mc-opts"><button class="mc-opt" data-v="close">close</button><button class="mc-opt" data-v="finish">finish</button><button class="mc-opt" data-v="shut">shut</button></div></div>
+      <div class="mc-item" data-a="launch"><div class="mc-q"><span class="num">3.</span>Apple will <span class="gap">___</span> a new phone in September.</div><div class="mc-opts"><button class="mc-opt" data-v="make">make</button><button class="mc-opt" data-v="start">start</button><button class="mc-opt" data-v="launch">launch</button></div></div>
+      <div class="mc-item" data-a="submit"><div class="mc-q"><span class="num">4.</span>Please <span class="gap">___</span> the Q4 report by Monday morning.</div><div class="mc-opts"><button class="mc-opt" data-v="send off">send off</button><button class="mc-opt" data-v="submit">submit</button><button class="mc-opt" data-v="give out">give out</button></div></div>
+      <div class="mc-item" data-a="schedule"><div class="mc-q"><span class="num">5.</span>Let's <span class="gap">___</span> a meeting for Thursday at three.</div><div class="mc-opts"><button class="mc-opt" data-v="plan">plan</button><button class="mc-opt" data-v="put">put</button><button class="mc-opt" data-v="schedule">schedule</button></div></div>
+      <div class="mc-item" data-a="hit"><div class="mc-q"><span class="num">6.</span>Marco <span class="gap">___</span> his sales target three months in a row.</div><div class="mc-opts"><button class="mc-opt" data-v="made">made</button><button class="mc-opt" data-v="hit">hit</button><button class="mc-opt" data-v="won">won</button></div></div>
+      <div class="mc-item" data-a="lead"><div class="mc-q"><span class="num">7.</span>Anna will <span class="gap">___</span> the Milan project for the next six months.</div><div class="mc-opts"><button class="mc-opt" data-v="handle">handle</button><button class="mc-opt" data-v="guide">guide</button><button class="mc-opt" data-v="lead">lead</button></div></div>
+    </div>
+    <p class="intro" style="margin-top:12px"><em>Reward round:</em> once all 7 are green, say the 7 answers as a <b>60-second Monday stand-up</b> about your real week — natural rhythm, no pauses.</p>
   </div>
 
   <!-- ===== R.11 wrap · score summary ===== -->
@@ -5531,5 +5819,71 @@ window.LAB_VOCAB = [
 
 
 <script src="../../assets/lab-clean-bottom-dock.js?v=1" defer></script>
+
+<!-- ====== NEW speaking injection blocks handlers (S.1-S.9 · 20 Dec 2026 · Denis) ====== -->
+<script>
+(function(){
+  // S.1 Fix-the-lie · reveal
+  document.querySelectorAll('.fix-item .fix-reveal').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if (btn.classList.contains('done')) return;
+      const ok = btn.parentElement.querySelector('.fix-ok');
+      if (ok) ok.hidden = false;
+      btn.classList.add('done');
+      btn.textContent = 'shown';
+    });
+  });
+  // S.2 / S.4 / S.6 / S.8 chip → sample reveal
+  document.querySelectorAll('.speak-nge .facts-grid').forEach(grid=>{
+    const block = grid.closest('.speak-nge');
+    const out = block ? block.querySelector('.fact-sample') : null;
+    grid.addEventListener('click',e=>{
+      const chip = e.target.closest('.fact-chip');
+      if (!chip) return;
+      const s = chip.dataset.sample || '';
+      if (out) out.textContent = s;
+      chip.classList.add('revealed');
+    });
+  });
+  // S.3 Flashcards (flip)
+  document.querySelectorAll('.flash-grid .flash-card').forEach(card=>{
+    const front = card.textContent.trim();
+    const back = (card.dataset.back || '').trim();
+    card.addEventListener('click',()=>{
+      if (card.classList.contains('flipped')) {
+        card.textContent = front;
+        card.classList.remove('flipped');
+      } else {
+        card.textContent = back;
+        card.classList.add('flipped');
+      }
+    });
+  });
+  // S.4 Toggle labelled image
+  document.querySelectorAll('.toggle-labels').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box = btn.nextElementSibling;
+      if (!box) return;
+      const show = box.hasAttribute('hidden');
+      if (show) { box.removeAttribute('hidden'); btn.textContent='Hide labels ▴'; }
+      else { box.setAttribute('hidden',''); btn.textContent='Show labels ▾'; }
+    });
+  });
+  // S.5 Reveal trap
+  document.querySelectorAll('.reveal-trap').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box = btn.nextElementSibling;
+      if (!box) return;
+      box.hidden = false;
+      btn.disabled = true;
+      btn.style.opacity = .5;
+    });
+  });
+  // S.7 Verb pill toggle
+  document.querySelectorAll('.verb-track .verb-pill').forEach(p=>{
+    p.addEventListener('click',()=>p.classList.toggle('done'));
+  });
+})();
+</script>
 </body>
 </html>
