@@ -1422,8 +1422,15 @@
     if (!lessons.length) return "";
 
     const active = _studentActivePackage(student);
-    const hasSummerPlan = !!student.summer_plan_note && !(active.spanStart && active.spanEnd);
     const todayISO = _todayISO();
+    // Guard: the summer-plan fallback below is a legacy branch that pins the
+    // cabinet to June-August 2026 when a student has a summer_plan_note and
+    // no span is visible. Any transient null in active.spanStart/spanEnd
+    // during data load used to silently flip Ivanov/Kruglov to the July window
+    // even though they have an active December subscription. Scope the branch
+    // to the real summer 2026 window — outside those months it must never fire.
+    const todayInSummer2026 = todayISO >= "2026-06-01" && todayISO <= "2026-08-31";
+    const hasSummerPlan = !!student.summer_plan_note && !(active.spanStart && active.spanEnd) && todayInSummer2026;
     const flexibleSchedule = student.schedule_mode === "flexible";
     const isCurrentLesson = (l) => {
       if (_isLessonInActivePackage(student, l, active)) return true;
