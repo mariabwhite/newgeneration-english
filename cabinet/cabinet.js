@@ -89,6 +89,18 @@
     if (!idxRes.ok) return null;
     const idx = await idxRes.json();
     if (!idx || !idx.salt || !idx.iter || !idx.users) return null;
+    // A static fallback is usable only while its generation timestamp is fresh.
+    // Reject before reading/decrypting any family blob or hydrating the UI.
+    const generated = typeof idx.generated === "string" ? Date.parse(idx.generated) : NaN;
+    const ageMs = Date.now() - generated;
+    const maxAgeMs = 14 * 24 * 60 * 60 * 1000;
+    if (!Number.isFinite(generated) || ageMs < 0 || ageMs > maxAgeMs) {
+      console.warn("[vault] rejected outdated or invalid snapshot", {
+        generated: idx.generated || null,
+        ageDays: Number.isFinite(ageMs) ? Math.floor(ageMs / 86400000) : null
+      });
+      return null;
+    }
     const derived = await _vaultDerive(pin, idx.salt, idx.iter);
     const entry = idx.users.find(u => u.hash === derived.lookup);
     if (!entry || !entry.blob) return null;
@@ -180,11 +192,7 @@
         } catch (vaultError) {
           console.warn("[tryLogin] vault fallback failed:", vaultError && vaultError.message);
         }
-        const msg = e && e.message ? e.message : "";
-        if (/Failed to fetch|Load failed|NetworkError|Network request failed|Сервер не отвечает/i.test(msg)) {
-          throw new Error("Сервер кабинета не ответил, и запасной вход не нашёл этот PIN. Проверьте PIN или попробуйте другую сеть.");
-        }
-        throw e;
+        throw new Error("Не удалось загрузить актуальные данные кабинета. Сервер временно недоступен. Попробуйте ещё раз через минуту.");
       }
     }
 
