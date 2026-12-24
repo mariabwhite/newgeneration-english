@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт · София Симарзина · декабрь 2026</title>
+<style>
+  :root{
+    --bg:#E9E7E2; --paper:#FFFFFF; --cream:#EFEEE9; --cream-soft:#F4F3EE;
+    --orange:#E8542B; --orange-soft:#F4A86A; --gold:#F4C84B; --gold-soft:#FFF3CE;
+    --green:#5BA872; --green-soft:#E5F1E9;
+    --ink:#1F1F1F; --ink-2:#2C2C2C; --muted:#7B7B7B; --rule:#D9D7D2;
+    --tag-bg:#FFF1E8; --tag-border:#F0C7AE; --tag-ink:#A5421F;
+    --table-head:#F7F4EE; --navy:#1E2A4A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:14.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .page{max-width:210mm; margin:18px auto; background:var(--paper);
+    box-shadow:0 12px 40px rgba(0,0,0,.10); padding:0 0 32px;}
+  .hero{background:var(--cream); padding:30px 44px 30px; position:relative;}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--orange) 55%,var(--gold) 100%);}
+  .brandline{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .logo{width:38px;height:38px;border-radius:9px;background:var(--orange);
+    color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;line-height:1;
+    box-shadow:0 2px 4px rgba(232,84,43,.25);}
+  .brand-name{font-weight:800;letter-spacing:.06em;font-size:14.5px;}
+  .brand-sub{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:2px;}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase;font-weight:700;}
+  h1.title{font-size:32px;line-height:1.1;margin:6px 0 6px;color:var(--ink);letter-spacing:-.01em;font-weight:800;}
+  p.subtitle{margin:0;font-size:14px;color:var(--ink-2);max-width:62ch;}
+  .meta{padding:18px 44px 4px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px;}
+  .meta dt{font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;}
+  .meta dd{margin:0;font-size:14px;font-weight:700;}
+  .meta-rule{margin:18px 44px 8px;border:0;height:1px;background:var(--rule);}
+  section.chapter{padding:20px 44px 4px; scroll-margin-top:14px;}
+  h2{margin:8px 0 14px; padding-left:14px; position:relative;
+    font-size:20px; font-weight:800; letter-spacing:-.005em;}
+  h2::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:4px; background:var(--orange); border-radius:2px;}
+  h2 .ch-num{color:var(--orange); margin-right:6px;}
+  h3{font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:700;margin:16px 0 8px;}
+  ul.bul{list-style:none;padding:0;margin:0 0 12px;}
+  ul.bul li{position:relative;padding:4px 0 4px 22px;}
+  ul.bul li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--orange);}
+  ul.bul li b{color:var(--orange);font-weight:700;margin-right:6px;}
+  table.t{width:100%; border-collapse:collapse; margin:10px 0 14px;
+    font-size:13.5px; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden;}
+  table.t th, table.t td{padding:9px 11px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top;}
+  table.t th{background:var(--table-head); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  table.t tr:last-child td{border-bottom:0;}
+  table.t td.num{font-weight:800;color:var(--orange);width:34px;text-align:center;}
+  table.t td.date{color:var(--muted);white-space:nowrap;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;}
+  table.t td.tag-cell{text-align:right;white-space:nowrap;}
+  .status-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;}
+  .status-pill.done{background:var(--green-soft);color:#2f6f43;border:1px solid #c1e0cc;}
+  .status-pill.plan{background:var(--cream-soft);color:var(--muted);border:1px solid var(--rule);}
+  .status-pill.cancel{background:#f3eaea;color:#8a4848;border:1px solid #e0c6c6;}
+  .callout{background:var(--cream-soft); border:1px solid var(--rule); border-left:4px solid var(--orange);
+    border-radius:10px; padding:14px 18px; margin:14px 0;}
+  .callout.gold{border-left-color:var(--gold); background:var(--gold-soft);}
+  .callout.green{border-left-color:var(--green); background:var(--green-soft);}
+  .callout h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:800;}
+  .callout.gold h4{color:#7a5c00}
+  .callout.green h4{color:#2f6f43}
+  .lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:10px 0 14px;}
+  .lex-grid ul.bul li{padding:3px 0 3px 20px;font-size:13.5px}
+  .lex-grid ul.bul li code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:var(--cream-soft);padding:1px 6px;border-radius:4px;color:var(--ink-2)}
+  .phrases{margin:10px 0 14px;padding:14px 18px;background:var(--cream-soft);border:1px solid var(--rule);border-radius:10px;font-size:13.5px;line-height:1.7}
+  .phrases em{color:var(--ink);font-style:italic}
+  .phrases .sep{color:var(--orange);font-weight:700;padding:0 6px}
+  .signature{margin:20px 44px 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:12.5px;}
+  @media print { body{background:#fff;} .page{box-shadow:none;margin:0;} }
+  @media (max-width:640px){
+    .meta{grid-template-columns:1fr 1fr;padding:18px 22px 4px}
+    .meta-rule{margin:18px 22px 8px}
+    .hero{padding:22px 22px}
+    section.chapter{padding:20px 22px 4px}
+    .signature{margin:20px 22px 0}
+    .lex-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <header class="hero">
+    <div class="brandline">
+      <div class="logo">N</div>
+      <div>
+        <div class="brand-name">NEW GENERATION ENGLISH</div>
+        <div class="brand-sub">Maria Burtseva · Parent Report</div>
+      </div>
+    </div>
+    <div class="kicker">Отчёт · декабрь 2026 · B1 → B1+</div>
+    <h1 class="title">София Симарзина · итог декабря 2026</h1>
+    <p class="subtitle">Полина, добрый день. Декабрь — переход с олимпиадной экспедиции на литературную линию B1 (Jane Austen) и первый B2-заход на Titanic. Соня работает старательно, темп высокий, в чтении и грамматике прошедших времён уверенно держит уровень B1.</p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Период</dt><dd>7 – 28 декабря 2026</dd></div>
+    <div><dt>Уровень</dt><dd>B1 → B1+ (с B2-заходом на Titanic)</dd></div>
+    <div><dt>Формат</dt><dd>онлайн · 60 мин · понедельник 17:00</dd></div>
+    <div><dt>Абонемент декабрь</dt><dd>4 урока · 12 000 ₽ · пока не оплачен</dd></div>
+    <div><dt>Собрано лексики</dt><dd>порядка 60 единиц (Austen + Titanic B2)</dd></div>
+    <div><dt>План январь</dt><dd>2 урока (18 / 25) · 6 000 ₽</dd></div>
+  </dl>
+
+  <hr class="meta-rule">
+
+  <section class="chapter">
+    <h2><span class="ch-num">1</span>Чем занимались · декабрь</h2>
+
+    <p>Декабрь — линия <b>Past Tenses Recap + сюжетный B1-материал</b> с двумя литературно-историческими заходами и праздничным финалом.</p>
+
+    <p><b>7 декабря · Past Tenses Recap + Jane Austen</b> — повтор всех четырёх времён группы Past (Simple · Continuous · Perfect · Perfect Continuous) на отрывках из <em>Pride &amp; Prejudice</em>. Разобрали биографию Austen, 3 ключевых отрывка (Chapter I, Darcy's letter, proposal), Regency-trivia, обсудили киноадаптации.</p>
+
+    <p><b>14 декабря · Titanic · B2 Deep Dive + Past Tenses Recap</b> — B2-прогон текста «The Lady in the Silver Dress». Работали с длинными сложными фразами (<code>had insured the Titanic</code>, <code>in the history of peacetime</code>), reading plus секция (sec-12 reading-plus) с углублённой лексикой на уровне B2. Параллельно — закрепление Past Perfect Continuous в связке с Past Simple в нарративе.</p>
+
+    <p><b>21 декабря · Past Tenses Recap + Jane Austen (повтор)</b> — вторая проходка Austen с акцентом на speaking: пересказ отрывков в собственных словах, обсуждение мотивов героев, разбор одного proposal-диалога с ролевой отработкой.</p>
+
+    <p><b>28 декабря · Christmas Magic 2026 (B1-B2)</b> — праздничный Lab на уровне B1-B2: ветка Christmas-лексики с культурным контекстом (карамельные трости, mistletoe, carol-service), короткое listening с British TV-карола и финальная рефлексия по месяцу.</p>
+
+    <p>Смысл декабря — <b>укрепить нарративные времена на литературном материале</b> и подготовиться к зимним сюжетным Lab-урокам (Australia, Depression) в январе.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">2</span>Календарь занятий · декабрь</h2>
+
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="date">7 дек</td><td>🪶 <b>Past Tenses Recap + Jane Austen · Pride &amp; Prejudice</b> · 3 отрывка, биография, Regency-trivia</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">2</td><td class="date">14 дек</td><td>🚢 <b>The Titanic · B2 Deep Dive</b> · «The Lady in the Silver Dress» + ⏳ Past Tenses Recap</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">3</td><td class="date">21 дек</td><td>🪶 <b>Past Tenses Recap + Jane Austen</b> · второй проход, speaking и ролевая отработка</td><td class="tag-cell"><span class="status-pill plan">плановый</span></td></tr>
+        <tr><td class="num">4</td><td class="date">28 дек</td><td>🎄 <b>Christmas Magic 2026</b> · B1-B2 · culture + listening + reflection</td><td class="tag-cell"><span class="status-pill plan">плановый</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="font-size:12.5px;color:var(--muted);margin-top:-4px">Статусы 21.12 и 28.12 обновим после проведения уроков.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">3</span>Отработанная лексика · две колоды</h2>
+
+    <p>Две основные тематические колоды декабря — Austen и Titanic B2. Полный свод — в документе-словаре.</p>
+
+    <h3 style="margin-top:18px">А · Jane Austen · Pride &amp; Prejudice · 25 единиц</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>prejudice</code> — предубеждение</li>
+          <li><code>pride</code> — гордость</li>
+          <li><code>proposal</code> — предложение руки</li>
+          <li><code>engagement</code> — помолвка</li>
+          <li><code>fortune</code> — состояние, богатство</li>
+          <li><code>estate</code> — поместье</li>
+          <li><code>acquaintance</code> — знакомство</li>
+          <li><code>civility</code> — учтивость</li>
+          <li><code>disdain</code> — презрение</li>
+          <li><code>ball</code> — бал</li>
+          <li><code>parson</code> — приходской священник</li>
+          <li><code>Regency</code> — Регентство (эпоха)</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>sensible</code> — рассудительный</li>
+          <li><code>agreeable</code> — приятный</li>
+          <li><code>haughty</code> — высокомерный</li>
+          <li><code>modest</code> — скромный</li>
+          <li><code>witty</code> — остроумный</li>
+          <li><code>reserved</code> — сдержанный</li>
+          <li><code>ardent</code> — пылкий</li>
+          <li><code>obliged</code> — обязанный, признательный</li>
+          <li><code>beneath</code> — ниже (по статусу)</li>
+          <li><code>acquire</code> — приобретать</li>
+          <li><code>decline</code> — отказываться</li>
+          <li><code>reconcile</code> — примирить(ся)</li>
+          <li><code>disclose</code> — раскрывать</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Б · Titanic · B2 Deep Dive · 20 единиц</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>catastrophe</code> — катастрофа</li>
+          <li><code>peacetime</code> — мирное время</li>
+          <li><code>insured</code> — застрахованный</li>
+          <li><code>maritime</code> — морской</li>
+          <li><code>hull</code> — корпус судна</li>
+          <li><code>starboard</code> — правый борт</li>
+          <li><code>bulkhead</code> — водонепроницаемая переборка</li>
+          <li><code>buoyancy</code> — плавучесть</li>
+          <li><code>distress signal</code> — сигнал бедствия</li>
+          <li><code>evacuation</code> — эвакуация</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>casualties</code> — жертвы</li>
+          <li><code>survivor</code> — выживший</li>
+          <li><code>treacherous</code> — коварный</li>
+          <li><code>inevitable</code> — неизбежный</li>
+          <li><code>arrogance</code> — высокомерие</li>
+          <li><code>negligence</code> — халатность</li>
+          <li><code>sink</code> — тонуть (sank · sunk)</li>
+          <li><code>submerge</code> — погружаться под воду</li>
+          <li><code>salvage</code> — спасательные работы</li>
+          <li><code>wreckage</code> — обломки</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:12px"><b>Итого декабря · порядка 60 единиц</b> (25 Austen + 20 Titanic B2 + ~15 из Christmas Magic). Точный свод — в документе-словаре в кабинете.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">4</span>Грамматика · закрепление четырёх past-времён</h2>
+
+    <p>Основной грамматический фокус месяца — все четыре времени группы Past в связном нарративе уровня B1-B2.</p>
+
+    <div class="callout">
+      <h4>Past Simple · Past Continuous · Past Perfect · Past Perfect Continuous</h4>
+      <ul class="bul" style="margin-top:6px">
+        <li><b>Past Simple</b> — <em>Elizabeth met Darcy at the Meryton ball.</em> Законченное действие.</li>
+        <li><b>Past Continuous</b> — <em>She was dancing with Bingley when Darcy noticed her.</em> Длительное действие в момент другого.</li>
+        <li><b>Past Perfect</b> — <em>She had refused his first proposal before she read the letter.</em> Событие до другого прошлого.</li>
+        <li><b>Past Perfect Continuous</b> — <em>He had been admiring her for weeks when he finally spoke.</em> Длительное действие до прошлого.</li>
+      </ul>
+    </div>
+
+    <p>На уроке 14 декабря (Titanic B2) те же четыре времени отрабатывали на историческом тексте: <em>The ship had been sailing for four days when it struck the iceberg · The passengers were dancing when the collision happened · The orchestra had been playing for hours before the ship sank</em>.</p>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">5</span>Что получилось уверенно · что берём в январь</h2>
+
+    <h3 style="margin-top:4px">Уверенно · к концу декабря</h3>
+    <ul class="bul">
+      <li><b>Четыре времени группы Past</b> — узнавание и подстановка в нарративе без подсказки</li>
+      <li><b>Чтение B1-B2 художественного текста</b> — Austen без потери сюжета, Titanic на уровне B2 без развёрнутого словаря</li>
+      <li><b>Speaking — пересказ и ролевая отработка</b> — 2-3-минутный пересказ эпизода без опоры на текст</li>
+      <li><b>Литературный / исторический контекст</b> — Regency, викторианская Англия, катастрофа Titanic</li>
+      <li><b>B2-лексика в reading-plus</b> — узнавание слов типа <code>treacherous, inevitable, buoyancy, salvage</code></li>
+    </ul>
+
+    <h3 style="margin-top:14px">Над чем работаем в январе</h3>
+    <ul class="bul">
+      <li><b>Australia (Sonya L2)</b> — тематический B1-Lab по географии и природе Австралии, speaking о стране-образе</li>
+      <li><b>Depression (Sonya L3)</b> — B1-Lab о подростковой психологии и ментальном здоровье, разбор emotion-лексики</li>
+      <li><b>Bermuda Triangle (повтор на уровне B1+)</b> — те же 4 теории, но с усложнённой устной частью</li>
+      <li><b>Appointment with Love (повтор с акцентом на narrative tenses)</b> — ещё один проход 4-временной истории</li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">6</span>Абонемент · январь 2027</h2>
+
+    <div class="callout gold">
+      <h4>Декабрь · 4 урока · 12 000 ₽ · ждём оплату</h4>
+      <p style="margin:0">Абонемент декабря — 4 урока (07.12 – 28.12) · 12 000 ₽ · пока не оплачен. Пришлю Т-Ссылку отдельным сообщением.</p>
+    </div>
+
+    <div class="callout gold">
+      <h4>Январь · 2 урока · 6 000 ₽</h4>
+      <p style="margin:0">18 января · 25 января · по понедельникам 17:00. Пропуск 04.01 и 11.01 — новогодние каникулы. Абонемент выставим вместе с декабрьским.</p>
+    </div>
+
+    <h3 style="margin-top:14px">План январских уроков</h3>
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="date">18 янв</td><td>🦘 <b>Australia · Sonya Lab L2</b> · география, природа, speaking о стране<br><span style="font-size:12px;color:var(--muted)">+ повтор 🧠 Depression · 🗺 Bermuda Triangle · 📬 Appointment with Love в той же карточке</span></td><td class="tag-cell"><span class="status-pill plan">плановый</span></td></tr>
+        <tr><td class="num">2</td><td class="date">25 янв</td><td>🧠 <b>Depression · Sonya Lab L3</b> · подростковая психология, emotion-лексика<br><span style="font-size:12px;color:var(--muted)">+ повтор 🦘 Australia · 🗺 Bermuda Triangle · 📬 Appointment with Love в той же карточке</span></td><td class="tag-cell"><span class="status-pill plan">плановый</span></td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:12px">Полина, спасибо за декабрь. Соня — лёгкий и собранный ученик: материал схватывает с первого объяснения, темп занятий держит без напряжения, лексику запоминает с первого прохода. В декабре справилась по всем позициям — четыре времени Past, чтение B1-B2, speaking и пересказ. По январю идём по плану Australia → Depression с обязательным повтором в каждой карточке.</p>
+  </section>
+
+  <div class="signature">
+    New Generation English · Мария Витальевна Бурцева · 23 декабря 2026 · личный кабинет: newgeneration-english.ru/cabinet/ · PIN <b>5185</b>
+  </div>
+
+</article>
+</body>
+</html>
