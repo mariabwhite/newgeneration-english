@@ -5,6 +5,7 @@ from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import os
 import secrets
 import sqlite3
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -12,6 +13,10 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parent
 DB = Path.home() / '.nge-local-lessons.sqlite3'
+if os.environ.get("NGE_PREVIEW_DB"):
+    DB = Path(os.environ["NGE_PREVIEW_DB"]).resolve(strict=True)
+    if DB.is_relative_to(SITE) or not DB.is_file():
+        raise ValueError("Preview database must be a file outside the served directory")
 TEACHER = '/cabinet/teacher-lab.html'
 LESSON = '/lingua-boost-lab/b1/space-explorers-english.html'
 STUDENT = {
@@ -27,6 +32,41 @@ PREMIUM_PATHS = {
     for item in json.loads((SITE / 'lingua-boost-lab/premium-lessons.json').read_text(encoding='utf-8'))
 }
 
+
+# This local preview keeps large PNGs in Git instead of duplicating them on disk.
+preview_images = {}
+if os.environ.get("NGE_PREVIEW_DB"):
+    import subprocess
+    from threading import Lock
+
+    git = ["git", "--no-lazy-fetch", "-C", str(SITE)]
+    tree = subprocess.check_output([*git, "ls-tree", "-rz", "HEAD"])
+    for entry in tree.split(b"\0"):
+        if not entry.lower().endswith(b".png"):
+            continue
+        header, name = entry.split(b"\t", 1)
+        mode, kind, oid = header.split()
+        if mode in (b"100644", b"100755") and kind == b"blob":
+            preview_images[name.decode("utf8").casefold()] = oid
+    image_lock = Lock()
+    reader = None
+
+    def read_image(oid):
+        global reader
+        with image_lock:
+            if reader is None or reader.poll() is not None:
+                reader = subprocess.Popen([*git, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            reader.stdin.write(oid + b"\n")
+            reader.stdin.flush()
+            info = reader.stdout.readline().split()
+            if len(info) != 3 or info[:2] != [oid, b"blob"]:
+                return None
+            data = reader.stdout.read(int(info[2]))
+            if reader.stdout.read(1) != b"\n":
+                return None
+            return data
+
+ThreadingHTTPServer.request_queue_size = 128
 
 class LocalHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -64,6 +104,13 @@ class LocalHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         target = Path(self.translate_path(self.path)).resolve()
         if not target.is_relative_to(SITE) or any(part.startswith('.') or part.lower() == 'scripts' for part in target.relative_to(SITE).parts):
+            return self.send_error(404)
+        if target.suffix.lower() == '.png' and not target.exists():
+            oid = preview_images.get(target.relative_to(SITE).as_posix().casefold())
+            if oid:
+                image = read_image(oid)
+                if image is not None:
+                    return self.respond(image, 'image/png')
             return self.send_error(404)
         url = urlsplit(self.path)
         params = parse_qs(url.query)
