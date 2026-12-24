@@ -2173,6 +2173,7 @@ document.querySelectorAll('.listen').forEach(box=>{
 /* ═══ SPEAK TIMER ═══ */
 document.querySelectorAll('.speak').forEach(box=>{
   const t = box.querySelector('.timer');
+  if (!t) return;
   const total = parseInt(t.dataset.time,10);
   let remaining=total, iv=null;
   function fmt(s){const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0');}
@@ -2300,7 +2301,8 @@ document.querySelectorAll('[data-drill]').forEach(d=>{
 });
 
 /* ═══ CHECK ALL ═══ */
-document.querySelector('[data-check-all]').onclick=()=>{
+const checkAll = document.querySelector('[data-check-all]');
+if (checkAll) checkAll.onclick=()=>{
   let ok=0,total=0;
   document.querySelectorAll('.gap-list').forEach(l=>{const r=checkGap(l); ok+=r.ok; total+=r.total;});
   document.querySelectorAll('.dd-list').forEach(l=>{const r=checkDd(l); ok+=r.ok; total+=r.total;});

@@ -1,6 +1,7 @@
 /* LinguaBoost Lab clean bottom dock · v1 · canon from speaking-prep-2026 */
 (function(){
   'use strict';
+  var vocabularyOnly = document.currentScript?.hasAttribute('data-vocabulary-only');
 
   function ready(fn){
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
@@ -14,10 +15,8 @@
     st.textContent = [
       'html body:not(.clean-dock-show-lex) > .vocab-box,',
       'html body:not(.clean-dock-show-lex) > .lab-lex-box,',
-      'html body:not(.clean-dock-show-lex) > #labVocabBox,',
-      'html body .lp-fab,',
-      'html body .lp-fab-btn,',
-      'html body > #lab-reset-btn{',
+      'html body:not(.clean-dock-show-lex) > #labVocabBox' +
+        (vocabularyOnly ? '{' : ',html body .lp-fab,html body .lp-fab-btn,html body > #lab-reset-btn{'),
       '  display:none!important;visibility:hidden!important;pointer-events:none!important;',
       '}',
       'html body.clean-dock-show-lex > .vocab-box,',
@@ -37,7 +36,7 @@
       '  position:fixed;right:14px;bottom:12px;z-index:1005;',
       '  display:flex;flex-direction:column;gap:8px;width:104px;',
       '}',
-      '.speaking-bottom-dock button{',
+      '.speaking-bottom-dock > button{',
       '  width:104px;min-height:40px;border-radius:11px;',
       '  border:1px solid var(--line-3,rgba(245,200,66,.24));',
       '  background:color-mix(in srgb,#fff 90%,var(--accent,#F5C842) 10%);color:#111827;',
@@ -45,14 +44,14 @@
       '  font:900 9.5px/1.08 var(--mono,"JetBrains Mono",monospace);',
       '  letter-spacing:.07em;text-transform:uppercase;cursor:pointer;padding:7px 8px;',
       '}',
-      '.speaking-bottom-dock button:first-child{',
+      '.speaking-bottom-dock > button:first-of-type{',
       '  background:linear-gradient(135deg,var(--brand-2,#A8C7EA),var(--accent,#F5C842));',
       '  color:var(--accent-on,#0F1216);border-color:rgba(255,255,255,.18);',
       '}',
-      '.speaking-bottom-dock button:hover{border-color:var(--accent,#F5C842)}',
+      '.speaking-bottom-dock > button:hover{border-color:var(--accent,#F5C842)}',
       '@media(max-width:1024px){',
       '  .speaking-bottom-dock{left:min(calc(100vw - 150px),620px);right:auto;bottom:10px;width:96px;gap:7px}',
-      '  .speaking-bottom-dock button{width:96px;min-height:38px;font-size:9px}',
+      '  .speaking-bottom-dock > button{width:96px;min-height:38px;font-size:9px}',
       '  html body.clean-dock-show-lex > .vocab-box.expanded{left:12px!important;right:auto!important;width:calc(100vw - 24px)!important}',
       '}'
     ].join('\n');
@@ -74,7 +73,7 @@
       lex.style.removeProperty('display');
       lex.style.removeProperty('visibility');
       lex.style.removeProperty('pointer-events');
-      try { lex.click(); } catch(e) {}
+      (lex.querySelector('.lab-lex-title') || lex).click();
       return;
     }
     var sec = findSection(/vocab|vocabulary|lexicon|словар/);
@@ -99,11 +98,14 @@
     if (document.querySelector('.speaking-bottom-dock')) return;
     var dock = document.createElement('div');
     dock.className = 'speaking-bottom-dock';
-    dock.innerHTML = '<button type="button" data-clean-lex>VOCABULARY</button><button type="button" data-clean-total>RESULTS</button>';
+    dock.innerHTML = '<button type="button" data-clean-lex>VOCABULARY</button>' +
+      (vocabularyOnly ? '' : '<button type="button" data-clean-total>RESULTS</button>');
+    var roomTools = document.getElementById('local-lesson-room-tools');
+    if (roomTools) dock.prepend(roomTools);
     document.body.appendChild(dock);
     positionDock(dock);
     dock.querySelector('[data-clean-lex]').addEventListener('click', openVocabulary);
-    dock.querySelector('[data-clean-total]').addEventListener('click', openResults);
+    dock.querySelector('[data-clean-total]')?.addEventListener('click', openResults);
   }
 
   function positionDock(dock){

@@ -28,6 +28,15 @@
   if (document.getElementById('vocabBox')) return;
 
   var LS_KEY = 'lab-lex:' + location.pathname;
+  if (window.localLessonClient) {
+    try {
+      var account = JSON.parse(localStorage.getItem('nge_session_v2') || 'null');
+      if (account) {
+        var owner = account.studentId || new URLSearchParams(location.search).get('localStudent') || account.role;
+        LS_KEY = 'lab-lex:' + owner + ':' + location.pathname;
+      }
+    } catch (e) {}
+  }
   var TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
   function load(){
@@ -139,6 +148,7 @@
     state.items.push({ en: en, ru: ru });
     state.ts = Date.now();
     save(state);
+    window.dispatchEvent(new CustomEvent('lesson-vocabulary-save', {detail:{word:en,ru:ru}}));
     renderAll();
     // Мигаем boxом чтобы заметно
     if (box) {

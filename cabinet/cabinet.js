@@ -131,9 +131,14 @@
     try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
   }
 
-  function signOut() {
+  async function signOut() {
     clearSession();
     if (typeof window.NGE_DATA_INVALIDATE === "function") window.NGE_DATA_INVALIDATE();
+    if (window.localLessonClient) {
+      localStorage.removeItem("nge-lab-unlocked");
+      localStorage.removeItem("nge-lab-unlocked-at");
+      await Promise.all([window.localLessonClient.logout(), window.localLessonClient.premiumLogout()]);
+    }
     location.href = "./login.html";
   }
 
@@ -159,6 +164,17 @@
    */
   async function tryLogin(code) {
     const trimmed = String(code).trim();
+    if (window.localLessonClient) {
+      const result = await window.localLessonClient.login(trimmed);
+      if (!result) return null;
+      // The local server validates the same account for both session cookies.
+      if (await window.localLessonClient.premium(trimmed)) {
+        localStorage.setItem("nge-lab-unlocked", "yes");
+        localStorage.setItem("nge-lab-unlocked-at", String(Date.now()));
+      }
+      window.NGE_DATA_HYDRATE(result.data);
+      return result.session;
+    }
 
     // 4-digit PIN → family. Hit Supabase family-data directly (edge fn
     // verifies pin_hash server-side, returns whole family slice).
@@ -774,17 +790,21 @@
       <tr${vacationClass}>
         <td>${_esc(s.name)}${vacationBadge}</td>
         <td>${_esc(s.format || "—")}</td>
-        <td>${_esc(s.schedule || "—")}</td>
+        <td data-schedule-for="${_esc(s.id)}">${_esc(s.schedule || "—")}</td>
         <td title="${_esc(s.parent_name || "")}">${_esc(_shortParent(s.parent_name, s.is_adult))}</td>
         <td>${s.price_per_lesson ? _esc(s.price_per_lesson) + " ₽" : "—"}</td>
         <td class="${_isPaidStatus(s.payment_status) ? "cab-row-value--paid" : ""}">${_esc(s.payment_status || "Не выставлено")}</td>
         <td>${_reportCellHtml(reportStates[s.id], s.id)}</td>
         <td><code>${_esc(s.pin)}</code></td>
-        <td style="white-space: nowrap;">
+        <td><div class="cab-student-actions">
           <a class="cab-preview-link" href="./student.html?student=${_esc(s.id)}" target="_blank" title="Открыть кабинет ученика">🎓</a>
           <a class="cab-preview-link" href="./parent.html?student=${_esc(s.id)}" target="_blank" title="Открыть кабинет родителя">👪</a>
           <button class="cab-preview-link cab-add-lesson-btn" type="button" data-student-id="${_esc(s.id)}" data-student-name="${_esc(s.name)}" data-lessons-used="${_esc(s.lessons_used_this_month || 0)}" title="Записать урок">➕</button>
-        </td>
+          ${window.localLessonClient ? `
+            <button class="cab-preview-link cab-action-text" type="button" ${document.querySelector('#teacherLessonDialog dialog') ? '' : 'disabled'} data-start-lesson="${_esc(s.id)}" data-lesson-student-name="${_esc(s.name)}">Start lesson</button>
+            <a class="cab-preview-link cab-action-text" href="./student.html?student=${encodeURIComponent(s.id)}#localLessonMaterials" target="_blank" rel="noopener">Homework</a>
+          ` : ""}
+        </div></td>
       </tr>`;
     }).join("");
 
@@ -1674,7 +1694,7 @@
 
     if (!hwLessons.length) {
       return `
-        <article class="cab-card cab-card--homework">
+        <article id="cabinet-homework" class="cab-card cab-card--homework">
           <h3>Домашка</h3>
           <div class="cab-hw-empty">
             <div class="cab-hw-empty-icon" aria-hidden="true">📭</div>
@@ -1755,7 +1775,7 @@
       : '';
 
     return `
-      <article class="cab-card cab-card--homework">
+      <article id="cabinet-homework" class="cab-card cab-card--homework">
         <h3>Домашка${badge}</h3>
         ${pendingHtml}
         ${doneHtml}

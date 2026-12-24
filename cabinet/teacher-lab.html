@@ -5,7 +5,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Lab · Teacher Mirror</title>
+<title>Пульт урока · NG English</title>
+<script>if (window.localLessonClient && ['127.0.0.1', 'localhost'].includes(location.hostname)) location.replace('./teacher.html');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +23,8 @@ label{display:block;font:800 11px/1 'JetBrains Mono',monospace;letter-spacing:.1
 input,select{width:100%;padding:11px 14px;background:#0a0f15;border:1.5px solid var(--line);border-radius:10px;color:var(--text);font:600 .95rem 'Manrope',sans-serif;outline:none;margin-bottom:14px}
 input:focus,select:focus{border-color:var(--accent)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#setup.local-setup .lesson-selection{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){#setup.local-setup .lesson-selection{grid-template-columns:1fr}}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 button{padding:12px 22px;background:var(--accent);color:#fff;border:none;border-radius:10px;font:800 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 button:hover{background:#b81e12}
@@ -31,6 +34,10 @@ button:hover{background:#b81e12}
 .mirror-bar strong{color:var(--accent)}
 .mirror-bar .room{color:#7bd9a7}
 iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+#localBoard{position:static;width:100%;max-width:none;margin:0;padding:0;border:0;background:var(--card,#fff)}
+#localBoard:modal{position:fixed;inset:0;margin:auto;width:min(96vw,1600px);padding:12px;border-radius:10px}
+#localBoard::backdrop{background:#0009}
+#localBoard:modal iframe{height:calc(90dvh - 60px)}
 .feed{background:#0a0f15;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:280px;overflow-y:auto;font:600 .85rem 'JetBrains Mono',monospace}
 .feed .entry{padding:7px 10px;margin-bottom:6px;border-left:3px solid var(--accent);background:#13192a;border-radius:0 6px 6px 0}
 .feed .entry.scroll{border-left-color:#7bd9a7}
@@ -45,12 +52,13 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;ba
 </head>
 <body>
 <div class="container">
-  <h1>📡 Lab · Teacher Mirror</h1>
-  <p class="sub">Двусторонняя сессия: ученик открывает свою ссылку, ты — свою. TOC-клики и сдача разделов идут в обе стороны через Supabase Realtime.</p>
+  <h1>Пульт урока</h1>
   <p style="margin-bottom:18px"><a href="./teacher-live" style="display:inline-block;padding:9px 16px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1a2e;border-radius:50px;text-decoration:none;font:800 .82rem/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase">⚡ Live-лента всех учеников</a></p>
 
   <div class="card" id="setup">
-    <label>Lab-урок · slug или полный URL</label>
+    <div class="lesson-selection">
+    <div>
+    <label for="lessonSelect">Уроки</label>
     <select id="lessonSelect">
       <option value="">— выбери из списка —</option>
       <optgroup label="Pre-A1">
@@ -89,6 +97,13 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;ba
       </optgroup>
     </select>
     <input id="lessonCustom" placeholder="…или вставь полный URL урока на newgeneration-english.ru" type="text">
+    </div>
+    <div id="localStudentSelection" hidden>
+      <label for="localStudentSelect">Ученики</label>
+      <select id="localStudentSelect" size="7"></select>
+      <p id="localStudentStatus" role="status"></p>
+    </div>
+    </div>
 
     <div class="row">
       <div>
@@ -120,7 +135,17 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;ba
       <span>role: <strong>teacher</strong></span>
     </div>
 
-    <iframe id="mirrorFrame" src="about:blank"></iframe>
+    <div id="localLessonRecipients" hidden>
+      <label for="localLessonRecipient">Кому отправить приглашение</label>
+      <select id="localLessonRecipient"></select>
+      <button id="localLessonSend" type="button" disabled>Отправить в кабинет</button>
+      <span id="localLessonStatus" role="status"></span>
+    </div>
+    <div id="localBoardOpen"></div>
+    <dialog id="localBoard" open aria-label="Доска урока">
+      <div id="localBoardClose"></div>
+      <iframe id="mirrorFrame" src="about:blank" title="Доска урока"></iframe>
+    </dialog>
 
     <div style="margin-top:14px">
       <label>Лента событий ученика · live</label>
@@ -144,12 +169,18 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;ba
 <script>
 const SUPABASE_URL  = "https://iqzlphbvmfgoygnozbya.supabase.co";
 const SUPABASE_ANON = "sb_publishable_hYhBk3xS90uouUFd_DZWUw_sOv-6JGO";
-const ORIGIN = "https://newgeneration-english.ru";
+const IS_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const ORIGIN = IS_LOCAL ? location.origin : "https://newgeneration-english.ru";
 const LAB_PREFIX = "/lingua-boost-lab/";
 
 function lessonURL(){
   const custom = document.getElementById('lessonCustom').value.trim();
-  if (custom) return custom.replace(/[?#].*$/,'');
+  if (custom) {
+    const clean = custom.replace(/[?#].*$/,'');
+    if (!IS_LOCAL) return clean;
+    const url = URL.parse(clean, ORIGIN);
+    return url?.origin === ORIGIN ? url.href : null;
+  }
   const slug = document.getElementById('lessonSelect').value;
   if (!slug) return null;
   return ORIGIN + LAB_PREFIX + slug;
@@ -170,7 +201,7 @@ let supaClient = null;
 let currentRoom = '';
 
 async function loadHistory(){
-  if (!supaClient) supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  if (!supaClient) supaClient = (window.localLessonClient || window.supabase).createClient(SUPABASE_URL, SUPABASE_ANON);
   if (!currentRoom) return;
   const h = document.getElementById('history');
   h.innerHTML = '<div class="entry">…</div>';
@@ -222,7 +253,7 @@ async function searchByName(){
   const inputEl = document.getElementById('searchName');
   const raw = (inputEl.value || '').trim();
   if (!raw) { alert('Введи имя — например «Юля»'); return; }
-  if (!supaClient) supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  if (!supaClient) supaClient = (window.localLessonClient || window.supabase).createClient(SUPABASE_URL, SUPABASE_ANON);
   const h = document.getElementById('history');
   h.innerHTML = '<div class="entry">ищу записи по «'+raw+'»…</div>';
   const slug = slugifyName(raw);
@@ -259,7 +290,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 });
 
 async function loadAllRooms(){
-  if (!supaClient) supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  if (!supaClient) supaClient = (window.localLessonClient || window.supabase).createClient(SUPABASE_URL, SUPABASE_ANON);
   const h = document.getElementById('history');
   h.innerHTML = '<div class="entry">собираю по всем комнатам…</div>';
   const { data, error } = await supaClient
@@ -278,13 +309,23 @@ async function loadAllRooms(){
   }).join('');
 }
 
-function startMirror(){
+function startMirror(recipientId){
   const url = lessonURL();
-  const room = roomVal();
-  if (!url || !room) { alert('Выбери урок + придумай room ID'); return; }
+  const local = IS_LOCAL && window.localLessonClient;
+  if (local) recipientId = document.getElementById('localStudentSelect').value;
+  if (local && !recipientId) {
+    document.getElementById('localStudentStatus').textContent = 'Выберите ученика.';
+    document.getElementById('localStudentSelect').focus();
+    return;
+  }
+  const room = roomVal() || (local ? crypto.randomUUID() : '');
+  if (!url || !room) {
+    alert(IS_LOCAL ? 'Выбери урок из списка или укажи локальную ссылку и введи Room ID.' : 'Выбери урок + придумай room ID');
+    return;
+  }
 
   const studentURL = url + (url.includes('?')?'&':'?') + 'sync='+encodeURIComponent(room)+'&role=student';
-  const teacherURL = url + (url.includes('?')?'&':'?') + 'sync='+encodeURIComponent(room)+'&role=teacher';
+  const teacherURL = url + (url.includes('?')?'&':'?') + 'sync='+encodeURIComponent(room)+'&role=teacher'+(local ? '&localStudent='+encodeURIComponent(recipientId) : '');
 
   document.getElementById('studentLink').href = studentURL;
   document.getElementById('studentLink').textContent = studentURL;
@@ -297,7 +338,7 @@ function startMirror(){
   document.getElementById('mirrorFrame').src = teacherURL;
 
   // Subscribe to events for the activity feed
-  supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  supaClient = (window.localLessonClient || window.supabase).createClient(SUPABASE_URL, SUPABASE_ANON);
   if (channel) channel.unsubscribe();
   channel = supaClient.channel('lab-sync:'+room, { config:{ broadcast:{ self:false }}});
   channel
@@ -306,7 +347,93 @@ function startMirror(){
     .on('broadcast', { event:'dom-state' }, (p)=>logEvent('dom', p.payload))
     .subscribe();
   currentRoom = room;
+  if (IS_LOCAL && window.localLessonClient) {
+    showLocalLessonInvite(studentURL, recipientId);
+    enableLocalBoardModal();
+  }
   loadHistory();
+}
+
+async function loadLocalStudents() {
+  document.getElementById('setup').classList.add('local-setup');
+  document.getElementById('lessonSelect').size = 7;
+  document.getElementById('localStudentSelection').hidden = false;
+  const list = document.getElementById('localStudentSelect');
+  const status = document.getElementById('localStudentStatus');
+  status.textContent = 'Загрузка списка…';
+  try {
+    const { students } = await window.localLessonClient.cabinet();
+    list.replaceChildren(...students.map(student => new Option(student.name, student.id)));
+    const requested = new URLSearchParams(location.search).get('student');
+    list.value = requested || '';
+    if (list.value) list.size = 1;
+    list.onchange = () => { status.textContent = ''; };
+    status.textContent = students.length ? '' : 'В локальной базе нет учеников.';
+  } catch {
+    status.textContent = 'Не удалось загрузить список учеников.';
+  }
+}
+
+if (IS_LOCAL && window.localLessonClient) loadLocalStudents();
+
+let localBoardMount;
+function enableLocalBoardModal() {
+  localBoardMount ??= import('/cabinet/local-lesson-workspace.mjs')
+    .then(workspace => workspace.mountBoardControls(
+      document.getElementById('localBoard'),
+      document.getElementById('localBoardOpen'),
+      document.getElementById('localBoardClose')
+    ))
+    .catch(() => {
+      localBoardMount = null;
+      logEvent('error', { section_title: 'Не удалось загрузить управление доской.' });
+    });
+}
+
+async function showLocalLessonInvite(url, recipientId) {
+  const panel = document.getElementById('localLessonRecipients');
+  const select = document.getElementById('localLessonRecipient');
+  const send = document.getElementById('localLessonSend');
+  const status = document.getElementById('localLessonStatus');
+  panel.hidden = false;
+  send.disabled = true;
+  select.disabled = false;
+  status.textContent = 'Загружаю список учеников…';
+  select.replaceChildren(new Option('Выберите ученика', ''));
+  const requestId = panel.dataset.requestId = crypto.randomUUID();
+  try {
+    const { students } = await window.localLessonClient.cabinet();
+    if (requestId !== panel.dataset.requestId) return;
+    for (const student of students) select.add(new Option(student.name, student.id));
+    if (recipientId && students.some(student => student.id === recipientId)) select.value = recipientId;
+    send.disabled = !select.value;
+    status.textContent = '';
+  } catch {
+    status.textContent = 'Не удалось загрузить список учеников.';
+    return;
+  }
+  select.onchange = () => { send.disabled = !select.value; };
+  send.onclick = async () => {
+    const studentId = select.value;
+    if (!studentId) return;
+    send.disabled = select.disabled = true;
+    try {
+      const response = await fetch('/__test/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: 'local-cabinet-lesson:' + studentId, url }),
+      });
+      if (!response.ok) throw new Error('Local lesson invitation failed');
+      if (requestId === panel.dataset.requestId) status.textContent = 'Приглашение отправлено.';
+    } catch {
+      if (requestId === panel.dataset.requestId) status.textContent = 'Не удалось отправить приглашение.';
+    } finally {
+      if (requestId === panel.dataset.requestId) {
+        select.disabled = false;
+        send.disabled = !select.value;
+      }
+    }
+  };
 }
 
 function logEvent(type, payload){
@@ -321,6 +448,8 @@ function logEvent(type, payload){
     e.innerHTML = '↕ <strong>'+(payload.role||'?')+'</strong> прыгнул к секции #' + ((payload.idx||0)+1) + ' ('+payload.id+') <span class="ts">'+ts+'</span>';
   } else if (type === 'submit') {
     e.innerHTML = '📋 <strong>'+(payload.role||'?')+'</strong> сдал «'+payload.section+'» · <strong style="color:#7bd9a7">'+payload.score+'/'+payload.total+'</strong> <span class="ts">'+ts+'</span>';
+  } else if (type === 'error') {
+    e.textContent = payload.section_title;
   }
   feed.insertBefore(e, feed.firstChild);
 }

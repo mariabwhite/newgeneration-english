@@ -2608,7 +2608,9 @@ document.querySelectorAll('.vocab-card').forEach(function(c){
 <!-- Matching (Ten fields) -->
 <script>
 (function(){
-  var data = JSON.parse(document.getElementById('match-data').textContent);
+  const matchData = document.getElementById('match-data');
+  if (!matchData) return;
+  var data = JSON.parse(matchData.textContent);
   var left = data.left.slice();
   var right = data.right.slice();
   var lEl = document.getElementById('match-left');
@@ -2806,6 +2808,7 @@ document.querySelectorAll('.vocab-card').forEach(function(c){
   }
   document.querySelectorAll('.tts-row').forEach(function(row){
     var btn = row.querySelector('.tts-btn');
+    if (!btn) return;
     var sel = row.querySelector('.tts-voice');
     var text = row.dataset.tts || '';
     btn.addEventListener('click', function(){

@@ -1845,10 +1845,10 @@ function goLogin(nextUrl) {
   location.replace(loginPage + '?next=' + encodeURIComponent(next));
 }
 
-/* Login/Logout button — synchronous, no reload, no async. */
 premiumAuthButtons.forEach((button) => {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', async () => {
     if (!premiumHasAccess) { goLogin('/lingua-boost-lab/premium.html'); return; }
+    if (window.localLessonClient) await window.localLessonClient.premiumLogout();
     localStorage.removeItem('nge-lab-unlocked');
     localStorage.removeItem('nge-lab-unlocked-at');
     clearLegacy();

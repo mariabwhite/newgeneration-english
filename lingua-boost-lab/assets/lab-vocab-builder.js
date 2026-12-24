@@ -179,7 +179,14 @@
     });
   }
 
-  function extraKey(){ return 'lab-vocab-extra:' + location.pathname; }
+  function extraKey(){
+    var owner = '';
+    if (window.localLessonClient) {
+      var account = JSON.parse(localStorage.getItem('nge_session_v2') || 'null');
+      if (account) owner = (account.studentId || new URLSearchParams(location.search).get('localStudent') || account.role) + ':';
+    }
+    return 'lab-vocab-extra:' + owner + location.pathname;
+  }
   function loadExtras(){
     try { return JSON.parse(localStorage.getItem(extraKey()) || '[]'); }
     catch(e){ return []; }
@@ -417,7 +424,7 @@
     if (!section) return; // статичная — модуль её не трогает
     var grid = section.querySelector('#vocabGrid');
     var counter = section.querySelector('#vocabCount');
-    if (!grid) return; // static vocab section без нашего grid — не трогаем; иначе crash 'innerHTML' of null (oge-mock-mix-01, dana-russia-history-exam).
+    if (!grid) return;
     grid.innerHTML = '';
     vocab.forEach(function(it){ grid.appendChild(buildCard(it)); });
     if (counter) counter.textContent = vocab.length;
@@ -582,6 +589,7 @@
         }
         extras.push(item);
         saveExtras(extras);
+        window.dispatchEvent(new CustomEvent('lesson-vocabulary-save', {detail:item}));
         overlay.classList.remove('show');
         // Re-render
         var existing = document.getElementById('auto-vocab');
@@ -646,6 +654,7 @@
     var item = { word: word, ipa: '', ru: '', example: '' };
     extras.push(item);
     saveExtras(extras);
+    window.dispatchEvent(new CustomEvent('lesson-vocabulary-save', {detail:item}));
     // Re-render immediately
     var existing = document.getElementById('auto-vocab');
     if (existing) existing.remove();
@@ -666,6 +675,7 @@
         fresh[idx].ru = enrichment.ru || '';
         fresh[idx].example = enrichment.example || '';
         saveExtras(fresh);
+        window.dispatchEvent(new CustomEvent('lesson-vocabulary-save', {detail:fresh[idx]}));
         var section = document.getElementById('auto-vocab');
         if (section) section.remove();
         renderVocab();

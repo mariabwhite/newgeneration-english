@@ -22,7 +22,8 @@ const dataJs = read("cabinet/data.js");
 const cabinetJs = read("cabinet/cabinet.js");
 if (!dataJs.includes("function _dedupeLessons")) errors.push("cabinet/data.js: lesson identity normalization is missing");
 if (dataJs.includes("historical.concat([")) errors.push("cabinet/data.js: destructive historical lesson overwrite detected");
-if (!dataJs.includes("function _ensureIvanSeptemberPackage")) errors.push("cabinet/data.js: Ivan compatibility guard is missing");
+// 00b14bf6 retired the hardcoded fallback because it duplicated Supabase lessons.
+if (dataJs.includes("_ensureIvanSeptemberPackage")) errors.push("cabinet/data.js: obsolete September package fallback detected");
 if (cabinetJs.includes('m.title || "Открыть"') || cabinetJs.includes('l.title || "Открыть"')) {
   errors.push("cabinet/cabinet.js: unnamed lesson link fallback detected");
 }

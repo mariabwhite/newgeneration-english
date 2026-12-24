@@ -700,6 +700,9 @@ body::before{
   'use strict';
 
   const STORAGE_KEY = 'ri_fear_on_rock_island_state_v1';
+  if (window.localLessonClient) {
+    window.labLessonAdapter = { ...window.labLessonAdapter, reset: () => localStorage.removeItem(STORAGE_KEY) };
+  }
 
   // ---------- Chapter data ----------
   // Each chapter: id, title, story (HTML), image, puzzle definition, hint, inventoryItem

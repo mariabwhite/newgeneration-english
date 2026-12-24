@@ -337,7 +337,8 @@ function openMirror(roomId, lessonPath, name){
   if (!lessonPath) { alert('У ученика пока нет открытого урока'); return; }
   const box = document.getElementById('mirrorBox');
   const frame = document.getElementById('mirrorFrame');
-  const base = 'https://newgeneration-english.ru' + lessonPath;
+  const origin = window.localLessonClient ? location.origin : 'https://newgeneration-english.ru';
+  const base = origin + lessonPath;
   const url = base + (base.includes('?')?'&':'?') + 'observe=' + encodeURIComponent(roomId) + '&role=teacher';
   frame.src = url;
   document.getElementById('mirrorWho').textContent = name || roomId;
@@ -472,7 +473,7 @@ document.getElementById('clearFeed').addEventListener('click', ()=>{
 });
 
 // ---- Connect ----
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+const client = (window.localLessonClient || window.supabase).createClient(SUPABASE_URL, SUPABASE_ANON);
 const firehose = client.channel('lab-firehose-v1', { config:{ broadcast:{ self:false }}});
 
 firehose

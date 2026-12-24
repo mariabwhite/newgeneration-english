@@ -1266,6 +1266,13 @@ footer{width:var(--demo-top-width);max-width:1240px;margin:48px auto 28px;paddin
     var zones = dm.querySelectorAll('.dm-zone');
     var counter = dm.querySelector('.dm-progress strong');
     var total = zones.length;
+    if (!counter) {
+      var progress = document.createElement('div');
+      progress.className = 'dm-progress';
+      counter = document.createElement('strong');
+      progress.append(counter, ' / ' + total);
+      dm.append(progress);
+    }
 
     function speak(text){
       if (!('speechSynthesis' in window)) return;

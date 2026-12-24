@@ -227,6 +227,15 @@
   }
 
   window.NGE_DATA_PROMISE = (async function boot() {
+    if (window.localLessonClient) {
+      try {
+        const data = await window.localLessonClient.cabinet();
+        window.NGE_DATA = _prepareData(data);
+        return window.NGE_DATA;
+      } catch (_) {
+        return EMPTY;
+      }
+    }
     // 1) Быстрый путь: свежий кэш в sessionStorage
     const cached = readCache();
     if (cached) {

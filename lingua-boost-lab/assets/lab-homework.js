@@ -41,6 +41,8 @@
      3. Опциональный POST в локальный AI Hub (127.0.0.1:8765) для TG-уведомления
         — silent fail если Hub лежит. Hub НЕ основной канал. */
 (function(){
+  // The local cabinet owns assignments. The old personal basket permits edits by pupils.
+  if (window.localLessonClient) return;
   if (window.__labHwLoaded) return;
   window.__labHwLoaded = true;
   // Observer mode (учитель в iframe) — UI домашки виден, но клики silent
@@ -562,6 +564,9 @@
       btn.addEventListener('click', function(e){
         e.preventDefault();
         e.stopPropagation();
+        if (window.localLessonClient && !window.dispatchEvent(new CustomEvent('local-assign-lesson-section', {
+          cancelable: true, detail: { section: sec },
+        }))) return;
         var allSections = Array.prototype.slice.call(document.querySelectorAll('section.section, section.lab-section, section.lesson-section, section.block, section.canon-l-section, section.canon-l-card, section.card, section[class*="section-"], section[id^="block-"], section[id^="block"], section[id^="sec-"], section[id^="sec"], section[id^="section-"], section[id^="b"][id$="1"], section[id^="b"][id$="2"], section[id^="b"][id$="3"], section[id^="b"][id$="4"], section[id^="b"][id$="5"], section[id^="b"][id$="6"], section[id^="b"][id$="7"], section[id^="b"][id$="8"], section[id^="b"][id$="9"], section[class*="mission"], section.grammar-map, section.wl-chapter, section.wl-finale, section.wl-comic, section.intro-reading, section[class*="booster-part"], section.booster-map, section.booster-report, section.canon-l-why, section.rules-table, section.vocab-panel, section.now-result-zone, section.time-sort-bank, section.time-sort-box, section.passport-finale, .lesson-section, .lab-block, .lb-block'));
         var sectionIndex = allSections.indexOf(sec) + 1;
         var sectionId = sec.id || sec.getAttribute('data-hw-section-id') || ('section-' + sectionIndex);

@@ -61,6 +61,14 @@
   // Выключить можно ТОЛЬКО одним из: ?role=student | ?observe=<id> | ?teacher=off
   var teacherParam = qs('teacher');
   var roleParam    = qs('role');
+  if (window.localLessonClient) {
+    var cabinetRole;
+    try { cabinetRole = JSON.parse(localStorage.getItem('nge_session_v2'))?.role; } catch(e){}
+    if (cabinetRole !== 'teacher' || qs('labHomework') === '1') {
+      teacherParam = 'off';
+      roleParam = 'student';
+    }
+  }
   try {
     if (teacherParam === 'on' || teacherParam === '1') localStorage.setItem('lab-teacher-mode', 'on');
     if (teacherParam === 'off') localStorage.removeItem('lab-teacher-mode');
@@ -207,8 +215,8 @@
           '<p>Имя нужно один раз — чтобы наставник видел твои результаты по всем урокам.</p>'+
           '<input type="text" class="lab-id-input" placeholder="Например, Юля" maxlength="40">'+
           '<div class="lab-id-actions">'+
-            '<button type="button" class="lab-id-btn lab-id-skip">Пропустить</button>'+
-            '<button type="button" class="lab-id-btn lab-id-ok" disabled>Продолжить</button>'+
+            '<button type="button" class="lab-id-btn lab-id-skip">Skip</button>'+
+            '<button type="button" class="lab-id-btn lab-id-ok" disabled>Continue</button>'+
           '</div>'+
         '</div>';
       document.body.appendChild(overlay);
@@ -249,6 +257,7 @@
     '.tfns-row button,.mc-item button,.wf-row input,.gapfill input,.bank-word,' +
     '.classify-item,.ord-pill,.predict-card,.choice-card,.vocab-card,.dict-input,' +
     '.builder button,textarea,.match-row select';
+  if (window.localLessonClient) TRACK_SEL += ',.tf-btn';
   var TRACK_CLASSES = ['right','wrong','filled','matched','correct','selected',
     'used','revealed','flipped','picked','show','shown','sel','ok','hit'];
 
@@ -336,6 +345,13 @@
   }
 
   ready(function(){
+    if (window.localLessonClient) {
+      import('/cabinet/local-lesson-materials.mjs?v=6')
+        .then(function(materials) {
+          materials.mountLessonMaterials();
+        })
+        .catch(function(error) { console.warn('Local lesson materials could not load', error); });
+    }
     var statusBadge = soloMode ? null : badge('🔌 connecting…', '#6b7280');
     var name = '';
     try { name = localStorage.getItem('lab-student-name') || ''; } catch(e){}
@@ -371,7 +387,7 @@
         tBannerPre.innerHTML =
           '<span>🎓 Teacher · ' + (function(p){var m=p.match(/lingua-boost-lab\/([^?#]+)/i);if(m)return m[1].replace(/\/$/,'').slice(0,40);var last=p.split('/').filter(Boolean).slice(-3).join('/');return (last.replace(/%[0-9A-F]{2}/gi,'').slice(-40))||'lesson';})(location.pathname) + '</span>' +
           '<span style="display:inline-flex;align-items:center;gap:6px;margin-left:14px">'+
-            '<input id="labTeacherWord" type="text" placeholder="+ слово в корзиночку (или кликни в текст)" '+
+            '<input id="labTeacherWord" type="text" placeholder="+ Add a word or click the text" '+
               'style="padding:5px 12px;border-radius:50px;border:0;background:rgba(255,255,255,.92);color:#1a1a2e;'+
               'font:700 12px/1.3 \'Manrope\',sans-serif;outline:none;width:280px">'+
             '<button id="labTeacherAdd" type="button" '+
@@ -379,8 +395,8 @@
               'background:#1a1a2e;color:#fbbf24;font:800 11px/1 \'JetBrains Mono\',monospace;letter-spacing:.12em;text-transform:uppercase">'+
               '➕ enter</button>'+
           '</span>'+
-          '<span style="margin-left:14px;opacity:.85">click слово в тексте → в корзинку</span>'+
-          '<a href="?teacher=off" style="margin-left:14px;padding:4px 10px;border-radius:50px;background:rgba(26,26,46,.8);color:#fbbf24;text-decoration:none;font:800 10px/1 \'JetBrains Mono\',monospace;letter-spacing:.12em">выкл</a>';
+          '<span style="margin-left:14px;opacity:.85">Click a word to add it</span>'+
+          '<a href="?teacher=off" style="margin-left:14px;padding:4px 10px;border-radius:50px;background:rgba(26,26,46,.8);color:#fbbf24;text-decoration:none;font:800 10px/1 \'JetBrains Mono\',monospace;letter-spacing:.12em">Turn off</a>';
         document.body.appendChild(tBannerPre);
         document.body.style.paddingTop = '40px';
         // Локальный enter → в очередь, отправится когда SDK поднимется
@@ -399,7 +415,7 @@
           inpPre.placeholder = '✓ ' + w + (window.__labFirehoseReady ? ' — в корзинке у всех' : ' — сохранено, ждёт connect');
           setTimeout(function(){
             inpPre.style.background = orig || 'rgba(255,255,255,.92)';
-            inpPre.placeholder = '+ слово в корзиночку (или кликни в текст)';
+            inpPre.placeholder = '+ Add a word or click the text';
           }, 1300);
         }
         addBtnPre.addEventListener('click', localPush);
@@ -417,13 +433,14 @@
       if (realtimeParam === 'off' || realtimeParam === '0') localStorage.removeItem('lab-realtime-enabled');
       realtimeEnabled = realtimeEnabled || localStorage.getItem('lab-realtime-enabled') === 'on';
     } catch(e){}
-    if (!realtimeEnabled) {
+    if (!realtimeEnabled && !(window.localLessonClient && !soloMode)) {
       window.__labRealtimeDisabled = true;
       window.__labVocabSend = window.__labVocabSend || function(){};
       return;
     }
 
-    loadSDK().then(function(sb){
+    var sdk = window.localLessonClient ? Promise.resolve(window.localLessonClient) : loadSDK();
+    sdk.then(function(sb){
       var client    = sb.createClient(SUPABASE_URL, SUPABASE_ANON);
       var channel   = null;            // sync-room channel (?sync=)
       var firehose  = null;            // global firehose for teacher-live.html
@@ -537,7 +554,7 @@
           tBanner.innerHTML =
             '<span>🎓 Teacher · ' + (function(p){var m=p.match(/lingua-boost-lab\/([^?#]+)/i);if(m)return m[1].replace(/\/$/,'').slice(0,40);var last=p.split('/').filter(Boolean).slice(-3).join('/');return (last.replace(/%[0-9A-F]{2}/gi,'').slice(-40))||'lesson';})(location.pathname) + '</span>' +
             '<span style="display:inline-flex;align-items:center;gap:6px;margin-left:14px">'+
-              '<input id="labTeacherWord" type="text" placeholder="+ слово в корзиночку (или кликни в текст)" '+
+              '<input id="labTeacherWord" type="text" placeholder="+ Add a word or click the text" '+
                 'style="padding:5px 12px;border-radius:50px;border:0;background:rgba(255,255,255,.92);color:#1a1a2e;'+
                 'font:700 12px/1.3 \'Manrope\',sans-serif;outline:none;width:280px">'+
               '<button id="labTeacherAdd" type="button" '+
@@ -545,8 +562,8 @@
                 'background:#1a1a2e;color:#fbbf24;font:800 11px/1 \'JetBrains Mono\',monospace;letter-spacing:.12em;text-transform:uppercase">'+
                 '➕ enter</button>'+
             '</span>'+
-            '<span style="margin-left:14px;opacity:.85">click слово в тексте → в корзинку</span>'+
-            '<a href="?teacher=off" style="margin-left:14px;padding:4px 10px;border-radius:50px;background:rgba(26,26,46,.8);color:#fbbf24;text-decoration:none;font:800 10px/1 \'JetBrains Mono\',monospace;letter-spacing:.12em">выкл</a>';
+            '<span style="margin-left:14px;opacity:.85">Click a word to add it</span>'+
+            '<a href="?teacher=off" style="margin-left:14px;padding:4px 10px;border-radius:50px;background:rgba(26,26,46,.8);color:#fbbf24;text-decoration:none;font:800 10px/1 \'JetBrains Mono\',monospace;letter-spacing:.12em">Turn off</a>';
           document.body.appendChild(tBanner);
           document.body.style.paddingTop = '40px';
         }
@@ -571,7 +588,7 @@
           inp.placeholder = '✓ ' + w + ' — в корзинке у всех';
           setTimeout(function(){
             inp.style.background = orig || 'rgba(255,255,255,.92)';
-            inp.placeholder = '+ слово в корзиночку (или кликни в текст)';
+            inp.placeholder = '+ Add a word or click the text';
           }, 1300);
         }
         document.getElementById('labTeacherAdd').addEventListener('click', teacherEnter);
@@ -593,7 +610,7 @@
             var fb = document.createElement('button');
             fb.className = 'lab-teacher-add-float';
             fb.type = 'button';
-            fb.textContent = '+ в словарь · ' + text;
+            fb.textContent = '+ Add to vocabulary · ' + text;
             fb.style.cssText = 'position:absolute;z-index:99996;'+
               'padding:8px 14px;border-radius:50px;border:0;cursor:pointer;'+
               'background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%);color:#1a1a2e;'+
@@ -681,7 +698,7 @@
           banner.innerHTML =
             '<span>👁 Observer · ' + observeId.replace(/^student-/, '') + '</span>' +
             '<span style="display:inline-flex;align-items:center;gap:6px;margin-left:18px">'+
-              '<input id="labQuickWord" type="text" placeholder="+ слово ученику" '+
+              '<input id="labQuickWord" type="text" placeholder="+ Add a word for the student" '+
                 'style="padding:5px 12px;border-radius:50px;border:0;background:rgba(255,255,255,.92);color:#1a1a2e;'+
                 'font:700 12px/1.3 \'Manrope\',sans-serif;outline:none;width:220px">'+
               '<button id="labQuickAdd" type="button" '+
@@ -708,7 +725,7 @@
             inp.placeholder = '✓ отправлено: ' + w;
             setTimeout(function(){
               inp.style.background = orig || 'rgba(255,255,255,.92)';
-              inp.placeholder = '+ слово ученику';
+              inp.placeholder = '+ Add a word for the student';
             }, 1100);
           }
           document.getElementById('labQuickAdd').addEventListener('click', quickPush);
@@ -737,6 +754,7 @@
       // Получаем клик лифта от партнёра (учитель↔ученик) на том же уроке.
       // Работает во всех режимах — не зависит от channel/syncParam.
       firehose.on('broadcast', { event: 'nav-sync' }, function(p) {
+        if (window.localLessonClient && syncParam) return;
         var data = p.payload || {};
         if (data.lesson_path !== location.pathname) return; // другой урок
         if (data.room_id && data.room_id === roomId) return; // сам отправил
@@ -764,6 +782,31 @@
         channel = client.channel('lab-sync:'+roomId, {
           config: { broadcast: { self: false } }
         });
+        if (window.localLessonClient) {
+          var roomTools = document.createElement('div');
+          roomTools.id = 'local-lesson-room-tools';
+          roomTools.setAttribute('role', 'group');
+          roomTools.setAttribute('aria-label', 'Lesson tools');
+          roomTools.className = 'local-lesson-room-tools';
+          var boardMount = document.createElement('div');
+          var chatMount = document.createElement('div');
+          roomTools.append(boardMount, chatMount);
+          var dock = document.querySelector('.speaking-bottom-dock');
+          if (dock) dock.prepend(roomTools);
+          else document.body.appendChild(roomTools);
+          // Some speaking lessons replace the dock after window.load.
+          // Preserve the mounted Vue apps, their history and subscriptions.
+          var dockObserver = new MutationObserver(function(){
+            if (!roomTools.isConnected) document.body.appendChild(roomTools);
+          });
+          dockObserver.observe(document.body, { childList: true });
+          import('/cabinet/local-shared-board.mjs')
+            .then(function(board) { board.mountLessonBoard(roomId, boardMount, channel, role); })
+            .catch(function(error) { console.warn('Local board could not load', error); });
+          import('/cabinet/local-lesson-workspace.mjs')
+            .then(function(workspace) { workspace.mountChat(channel, role, roomId, chatMount); })
+            .catch(function(error) { console.warn('Local chat could not load', error); });
+        }
 
         channel
           .on('broadcast', { event: 'scroll-to' }, function(payload){
@@ -783,8 +826,17 @@
           })
           .on('broadcast', { event:'dom-state' }, function(p){
             var data = p.payload || {};
+            if (window.localLessonClient && typeof data.path !== 'string') return;
             var el = resolvePath(data.path);
             if (!el) return;
+            if (window.localLessonClient) {
+              if (!el.matches(TRACK_SEL) || el.closest('dialog, #local-lesson-room-tools, .lesson-homework-fixed')) return;
+              if (role === 'student' && data.role === 'teacher') {
+                if (document.activeElement === el && el.matches('input,textarea,select')) return;
+                window.labPersist?.rememberPersonalAnswer?.(el);
+              }
+              data.classes = Array.isArray(data.classes) ? data.classes.filter(function(c){ return TRACK_CLASSES.includes(c); }) : [];
+            }
             muteOutgoing = true;
             TRACK_CLASSES.forEach(function(c){ if (el.classList) el.classList.remove(c); });
             (data.classes || []).forEach(function(c){ el.classList && el.classList.add(c); });
@@ -811,11 +863,25 @@
       // v22 fix: учитель ТОЖЕ шлёт свои изменения в двусторонний channel — иначе ученик не видит что учитель пишет.
       //         firehose оставляем только для не-учителя (иначе teacher-dashboard спамится своими же событиями).
       var sendThrottle = {};
+      var sendTimers = new WeakMap();
+      function signature(el) {
+        return JSON.stringify([pickFlags(el), el.value, el.matches('.gap,.match-item') ? el.textContent : null]);
+      }
       function maybeSend(el){
+        if (window.localLessonClient && el.closest('dialog, #local-lesson-room-tools, .lesson-homework-fixed')) return;
         var path = pathOf(el);
         if (!path) return;
         var now = Date.now();
-        if (sendThrottle[path] && now - sendThrottle[path] < 180) return;
+        if (sendThrottle[path] && now - sendThrottle[path] < 180) {
+          if (window.localLessonClient) {
+            clearTimeout(sendTimers.get(el));
+            sendTimers.set(el, setTimeout(function(){
+              if (el.isConnected && !muteOutgoing) maybeSend(el);
+            }, 185));
+          }
+          return;
+        }
+        clearTimeout(sendTimers.get(el));
         sendThrottle[path] = now;
         var ctx = elContext(el);
         var basePayload = {
@@ -842,7 +908,15 @@
         document.querySelectorAll(TRACK_SEL).forEach(function(el){
           if (el.__syncBound) return;
           el.__syncBound = true;
-          var mo = new MutationObserver(function(){ if (!muteOutgoing) maybeSend(el); });
+          var previous = window.localLessonClient && signature(el);
+          var mo = new MutationObserver(function(){
+            if (window.localLessonClient) {
+              var current = signature(el);
+              if (previous === current) return;
+              previous = current;
+            }
+            if (!muteOutgoing) maybeSend(el);
+          });
           mo.observe(el, { attributes:true, attributeFilter:['class'], childList:true, characterData:true, subtree:true });
           if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
             el.addEventListener('input', function(){ if (!muteOutgoing) maybeSend(el); });

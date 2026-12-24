@@ -211,6 +211,8 @@ const LEGACY_KEYS = ['nge-vault-cache', 'nge-vault-cache-v', 'nge-vault-pin'];
 const loginForm = document.getElementById('loginForm');
 const input     = document.getElementById('passInput');
 const btn       = document.getElementById('loginBtn');
+const isLocalTest = window.localLessonClient && ['127.0.0.1', 'localhost'].includes(location.hostname);
+if (isLocalTest) document.querySelector('.eyebrow').textContent += ' · Тестовый стенд';
 const resetBtn  = document.getElementById('resetBtn');
 const msg       = document.getElementById('msg');
 
@@ -253,8 +255,10 @@ async function handleLogin(event) {
   msg.textContent = 'Проверяю…';
   msg.className   = 'msg';
   try {
-    const hash = await sha256(value);
-    if (hash !== PASS_HASH) {
+    const allowed = isLocalTest
+      ? await window.localLessonClient.premium(value)
+      : await sha256(value) === PASS_HASH;
+    if (!allowed) {
       throw new Error('BAD_PASSWORD');
     }
     localStorage.setItem(UNLOCK_KEY, 'yes');
@@ -266,12 +270,15 @@ async function handleLogin(event) {
     location.replace(safeNextUrl());
   } catch (err) {
     btn.disabled    = false;
-    msg.textContent = 'Пароль не подошёл.';
+    msg.textContent = isLocalTest && err.message !== 'BAD_PASSWORD'
+      ? 'Тестовый сервер недоступен. Обновите страницу и попробуйте снова.'
+      : 'Пароль не подошёл.';
     msg.className   = 'msg is-error';
   }
 }
 
-function handleReset() {
+async function handleReset() {
+  if (window.localLessonClient) await window.localLessonClient.premiumLogout();
   localStorage.removeItem(UNLOCK_KEY);
   localStorage.removeItem(STAMP_KEY);
   clearLegacy();
@@ -283,7 +290,7 @@ function handleReset() {
 
 /* If we arrive here already unlocked (e.g. bookmark or manual navigation),
  * jump straight to the next URL or catalog — no reason to sit on login. */
-if (localStorage.getItem(UNLOCK_KEY) === 'yes') {
+if (!isLocalTest && localStorage.getItem(UNLOCK_KEY) === 'yes') {
   const target = safeNextUrl();
   if (target && !target.endsWith('/login.html')) {
     // If they explicitly asked for premium.html without a next param, stay put so they can log out.

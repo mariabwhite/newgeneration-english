@@ -30,7 +30,7 @@
  *     getBoundingClientRect и ставим tabs top = topbar.height. Раньше hardcode
  *     top:62px прятался под canon-l-topbar (в A1/A2 topbar ~100px + z-index 100
  *     перекрывал tabs). Также resize/font-load re-position.
- * Auto-injects «📖 Урок / 📚 Моя домашка» tabs after topbar in every Lab lesson.
+ * Auto-injects «📖 Lesson / 📚 My Homework» tabs after topbar in every Lab lesson.
  * v4: селектор topbar теперь ловит все семейства (canon-l-topbar, friendly-topbar,
  *     lab-topbar, cmdbar) — раньше пропускал A1/A2 уроки с header.canon-l-topbar.
  * v3: position:sticky → position:fixed (body{overflow-x:hidden} ломает sticky
@@ -45,6 +45,13 @@
   if (window.__labTabsLoaded) return;
   window.__labTabsLoaded = true;
 
+  function addCabinetLink(nav) {
+    var link = document.getElementById('lessonCabinetLink');
+    if (!link) return;
+    link.classList.add('ltab');
+    nav.appendChild(link);
+  }
+
   function inject(){
     var topbar = document.querySelector('nav.topbar, header.topbar, .topbar, header.canon-l-topbar, nav.canon-l-topbar, .canon-l-topbar, .friendly-topbar, .lab-topbar, .cmdbar');
     if (!topbar) return;
@@ -52,6 +59,7 @@
     // но ВСЁ РАВНО применяем dynamic positioning чтобы прибить их под topbar.
     var existing = document.querySelector('.lesson-tabs');
     if (existing) {
+      addCabinetLink(existing);
       function reposExisting(){
         try {
           var banner = document.querySelector('.lab-teacher-banner');
@@ -115,8 +123,9 @@
     nav.setAttribute('role','tablist');
     nav.setAttribute('aria-label','Lesson / Homework');
     nav.innerHTML =
-      '<button class="ltab is-active" data-tab="lesson" type="button">📖 Урок</button>' +
-      '<button class="ltab" data-tab="homework" type="button">📚 Моя домашка <span class="ltab-count" id="ltab-hw-count">0</span></button>';
+      '<button class="ltab is-active" data-tab="lesson" type="button">📖 Lesson</button>' +
+      '<button class="ltab" data-tab="homework" type="button">📚 My Homework <span class="ltab-count" id="ltab-hw-count">0</span></button>';
+    addCabinetLink(nav);
     // Вставить сразу после topbar
     if (topbar.nextSibling) topbar.parentNode.insertBefore(nav, topbar.nextSibling);
     else topbar.parentNode.appendChild(nav);

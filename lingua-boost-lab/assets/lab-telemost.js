@@ -12,8 +12,8 @@
   window.__labTelemostLoaded = true;
 
   var URL = 'https://telemost.yandex.ru/j/03400912122761';
-  var LABEL = '🎥 Урок';
-  var TITLE = 'Открыть Яндекс Телемост — урок с Марией';
+  var LABEL = '🎥 Video call';
+  var TITLE = 'Join the lesson in Yandex Telemost';
 
   // Observer / teacher-режимы — не показываем (у Марии свой поток)
   if (/[?&](observe|role=teacher|as=teacher)/.test(location.search)) return;
@@ -58,7 +58,14 @@
     a.title = TITLE;
     a.setAttribute('aria-label', TITLE);
     a.textContent = LABEL;
-    document.body.appendChild(a);
+    var cabinetLink = window.localLessonClient && document.querySelector('.lesson-tabs #lessonCabinetLink');
+    if (cabinetLink) {
+      a.className = 'lab-telemost-fab local-lesson-telemost';
+      a.textContent = 'Telemost';
+      cabinetLink.before(a);
+    } else {
+      document.body.appendChild(a);
+    }
   }
 
   function ready(fn){

@@ -2,6 +2,15 @@
 (() => {
   'use strict';
   const storageKey = 'jobs-hobbies:v2:' + location.pathname;
+  if (window.localLessonClient) {
+    window.labLessonAdapter = {
+      ...window.labLessonAdapter,
+      reset() {
+        clearTimeout(saveTimer);
+        localStorage.removeItem(storageKey);
+      }
+    };
+  }
   const normalise = value => String(value).normalize('NFKC').toLowerCase()
     .replace(/[‘’`]/g, "'").replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').trim()
     .replace(/[.!?]+$/, '').replace(/\bwon't\b/g, 'will not')

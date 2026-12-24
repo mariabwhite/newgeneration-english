@@ -1585,6 +1585,12 @@ document.querySelectorAll('.vocab-card').forEach(function(c){
     var status = builder.querySelector('.builder-status');
     var checkBtn = builder.querySelector('[data-act="check"]');
     var resetBtn = builder.querySelector('[data-act="reset"]');
+    if (!checkBtn && resetBtn && builder.querySelector('.sample-reveal')) {
+      resetBtn.addEventListener('click', function(){
+        resetBtn.textContent = builder.classList.toggle('show-sample') ? 'Hide target' : 'Show target';
+      });
+      return;
+    }
     var filled = [];
     bank.forEach(function(btn){
       btn.addEventListener('click', function(){

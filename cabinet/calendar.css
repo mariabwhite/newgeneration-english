@@ -1,0 +1,59 @@
+.nge-cal {
+  --line-cal:var(--line-2); --panel-cal:var(--bg-2); --wash-cal:var(--accent-soft); --muted-cal:var(--text-2);
+  color:var(--text); min-width:0; margin:18px 0; font: 14px/1.5 var(--text-font);
+  overflow-wrap:anywhere; text-align:left;
+}
+.light .nge-cal .today b,.light .nge-cal [role=alert] {color:#a83819}
+.nge-cal * {box-sizing:border-box;min-width:0}
+.nge-cal h2 {font:800 24px/1.3 var(--text-font);margin:0 auto 0 0;color:inherit}
+.nge-cal small {color:var(--muted-cal);font-size:13px}
+.nge-cal .cal-bar,.nge-cal .cal-entry,.nge-cal .cal-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nge-cal .cal-bar {margin:12px 0}
+.nge-cal .cal-bar select {width:auto;max-width:240px}
+.nge-cal .cal-nav {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.nge-cal .cal-next.soon {outline:2px solid #dc802d}
+.nge-cal .cal-count {font-variant-numeric:tabular-nums}
+.nge-cal .cal-day .completed {background:#e0e6ef;color:#37425c}
+.nge-cal .cal-bar b {margin-right:auto}
+.nge-cal :is(button,a,input,select) {
+  padding:8px 12px; min-height:38px; max-width:100%; border:1px solid var(--line-cal);
+  border-radius:var(--radius-sm); background:var(--panel-cal); color:inherit; font:650 13px/1.35 var(--text-font);
+  cursor:pointer; text-decoration:none; text-transform:none;letter-spacing:normal;
+}
+.nge-cal button:hover,.nge-cal a:hover {border-color:var(--accent)}
+.nge-cal .cal-primary {background:var(--accent);color:#15151b;border-color:var(--accent)}
+.nge-cal button:disabled {opacity:.5}
+.nge-cal .cal-next {margin:16px 0;border-radius:var(--radius);padding:16px;background:var(--wash-cal)}
+.nge-cal .cal-count {margin-left:12px;font-variant-numeric:tabular-nums}
+.nge-cal .cal-entry {padding:14px 0;border-top:1px solid var(--line-cal)}
+.nge-cal .cal-info {display:grid;gap:4px;flex:1 1 270px}
+.nge-cal .cal-next .cal-entry {border:0;padding-bottom:0}
+.nge-cal .cal-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0}
+.nge-cal .cal-day {display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:9px;min-height:92px;overflow-wrap:anywhere}
+.nge-cal .cal-day[aria-pressed=true] {outline:2px solid var(--accent);outline-offset:-2px}
+.nge-cal .today b {color:#dd6025}
+.nge-cal .cal-day span {font-size:12px; background:var(--wash-cal);padding:5px;border-radius:5px}
+.nge-cal .cal-day .live {background:#14634e;color:white}
+.nge-cal .cal-day :is(.cancelled,.student_cancelled,.missed){text-decoration:line-through;opacity:.7}
+.nge-cal .cal-packages,.nge-cal details {border-top:1px solid var(--line-cal);padding-top:14px;margin-top:16px}
+.nge-cal summary {cursor:pointer;font-weight:700}
+.nge-cal.cal-dialog {background:var(--panel-cal);width:min(480px,94vw);margin:auto;padding:20px;border-radius:18px;border:1px solid var(--line-cal);max-height:90dvh}
+.cal-dialog::backdrop {background:#14110e99;backdrop-filter:blur(4px)}
+.cal-dialog form,.cal-dialog label {display:grid;gap:8px}
+.cal-dialog form {gap:16px}
+.cal-dialog .cal-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal-dialog :is(select,input:not([type=checkbox])) {width:100%;font-size:16px}
+.cal-dialog label[hidden],.nge-cal [role=alert]:empty {display:none}
+.nge-cal [role=alert] {color:#dd6025}
+.cab-hw-item:target {outline:2px solid var(--accent)}
+@media(max-width:700px){
+  .nge-cal.cab-card {padding:14px}
+  .nge-cal .cal-day {padding:5px 1px;text-align:center;font-size:11px;gap:4px}
+  .nge-cal .cal-day small {font-size:10px}
+  .nge-cal .cal-day span {font-size:0;padding:3px}
+  .nge-cal .cal-day span::before {content:"";display:block;width:7px;height:7px;margin:auto;border-radius:50%;background:#19997b}
+  .nge-cal .cal-actions {width:100%}
+  .nge-cal .cal-actions>* {flex:auto;text-align:center}
+  .nge-cal .cal-grid {gap:3px}
+  .cal-dialog .cal-pair {grid-template-columns:1fr}
+}
