@@ -13,7 +13,7 @@ if (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLesson
       if (!word?.trim()) return;
       try {
         if (word.length > 80) throw new Error("Word too long");
-        const response = await fetch("/__test/events", {
+        const response = await window.ngeLessonRequest("events", {
           method: "POST", headers: {"Content-Type":"application/json"}, keepalive: true,
           body: JSON.stringify({topic:"local-student-materials:" + vocabularyOwner,
             kind:"word", word, ru, ipa, example, lesson:location.pathname})
@@ -128,7 +128,7 @@ if (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLesson
               controller.abort();
               return;
             }
-            const response = await fetch(location.origin + "/__test/events?topic=" + topic + "&after=" + cursor, {
+            const response = await window.ngeLessonRequest("events?topic=" + topic + "&after=" + cursor, {
               signal: controller.signal,
             });
             if (!response.ok) return;

@@ -19,7 +19,7 @@ export function el(tag,attrs={},...children){
 }
 export const button=(text,fn,cls="")=>el("button",{type:"button",class:cls,onclick:fn},text);
 export async function api(id,body,keepalive=false){
-  const response=await fetch('/__test/reviews'+(id?'?id='+id:''),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive}:{cache:"no-store"});
+  const response=await window.ngeLessonRequest('reviews'+(id?'?id='+id:''),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive}:{cache:"no-store"});
   if(!response.ok)throw new Error(response.status===409?'Work changed elsewhere. Reload before continuing.':'Unable to load or save this work. Check your account and connection.');
   return response.json();
 }

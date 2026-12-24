@@ -44,7 +44,7 @@ function mountHomeworkSubmission(assignment, module) {
         error.value = "";
         try {
           if (next === "submitted") await window.labPersist.flush();
-          const response = await fetch("/__test/homework-status", {
+          const response = await window.ngeLessonRequest("homework-status", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ assignment, module, lesson: location.pathname, status: next, version,
@@ -181,7 +181,7 @@ export function mountLessonMaterials() {
         sending.value = true;
         inviteStatus.value = "Sending invitation…";
         try {
-          const response = await fetch("/__test/events", {
+          const response = await window.ngeLessonRequest("events", {
             method:"POST", headers:{"Content-Type":"application/json"},
             body:JSON.stringify({topic:"local-cabinet-lesson:"+student.id, url:url.href, title:lessonTitle})
           });
@@ -234,7 +234,7 @@ export function mountLessonMaterials() {
         status.value = "";
         activeHomework.value = index;
         try {
-          const response = await fetch("/__test/events", {
+          const response = await window.ngeLessonRequest("events", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ topic: topicFor(studentId.value), room:params.get("sync"), ...item }),
@@ -415,7 +415,7 @@ function mountMaterialsList(cabinet, session, tab, vocabulary) {
         if (!word || saving.value) return;
         saving.value = true;
         try {
-          const response = await fetch("/__test/events", {
+          const response = await window.ngeLessonRequest("events", {
             method: "POST", headers: {"Content-Type":"application/json"},
             body: JSON.stringify({topic:topicFor(session.viewStudentId),kind:"word",word,ru:form.elements.meaning.value.trim()})
           });
@@ -439,7 +439,7 @@ function mountMaterialsList(cabinet, session, tab, vocabulary) {
         actionError.value = "";
         try {
 
-          const response = await fetch("/__test/events", {
+          const response = await window.ngeLessonRequest("events", {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ topic: topicFor(session.viewStudentId), kind: "withdraw", assignment: item.id }),
           });
@@ -451,7 +451,7 @@ function mountMaterialsList(cabinet, session, tab, vocabulary) {
       async function poll() {
         let more = false;
         try {
-          const response = await fetch("/__test/events?topic=" + topic + "&after=" + cursor, {
+          const response = await window.ngeLessonRequest("events?topic=" + topic + "&after=" + cursor, {
             signal: controller.signal,
           });
           if (!response.ok) return;

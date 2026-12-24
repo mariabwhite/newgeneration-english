@@ -1,4 +1,16 @@
 ﻿(() => {
+  if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return;
+  // Only this injected test fixture knows the demo routes.
+  const transport = import(location.origin + '/cabinet/lesson-request.mjs').then(({createLessonRequest}) =>
+    createLessonRequest(({resource, method, query, data}, options) => {
+      const url = new URL('/__test/' + resource, location.origin);
+      url.search = new URLSearchParams(query);
+      return fetch(url, method === 'GET' ? options : {
+        ...options, method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
+      });
+    })
+  );
+  window.ngeLessonRequest = async (...args) => (await transport)(...args);
   const sender = crypto.randomUUID();
   async function request(path, body) {
     const response = await fetch('/__test/' + path, body === undefined ? {} : {

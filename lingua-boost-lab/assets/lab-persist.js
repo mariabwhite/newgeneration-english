@@ -419,9 +419,9 @@
 
   /* -------- Save / restore lifecycle -------- */
   function accountRequest(command) {
-    var endpoint = '/__test/lesson-progress';
-    if (!command) return fetch(endpoint + '?lesson=' + encodeURIComponent(LESSON_PATH));
-    return fetch(endpoint, {
+    var endpoint = 'lesson-progress';
+    if (!command) return window.ngeLessonRequest(endpoint + '?lesson=' + encodeURIComponent(LESSON_PATH));
+    return window.ngeLessonRequest(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({ lesson: LESSON_PATH }, command)),

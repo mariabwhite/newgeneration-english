@@ -12,7 +12,7 @@ const option=(value,label)=>el("option",{value},label);
 const field=(name,input)=>el("label",{},name,input);
 const input=(type,value,attrs={})=>el("input",{type,value,required:"",...attrs});
 const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-const endpoint="/__test/calendar";
+const endpoint="calendar";
 
 export function mountCalendar(container,students,teacher){
   const root=el("article",{class:"cab-card nge-cal",id:"calendar"});
@@ -39,7 +39,7 @@ export function mountCalendar(container,students,teacher){
   async function refresh(){
     const ticket=++serial;
     try{
-      const res=await fetch(endpoint,{cache:"no-store"});
+      const res=await window.ngeLessonRequest(endpoint,{cache:"no-store"});
       if(!res.ok)throw Error();
       const text=await res.text();
       if(ticket!==serial)return;
@@ -61,7 +61,7 @@ export function mountCalendar(container,students,teacher){
     const alert=dialog.querySelector('[role="alert"]');
     alert.textContent="Saving…";
     try{
-      const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      const res=await window.ngeLessonRequest(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
       const result=await res.json();
       if(!res.ok)throw Error(result?.error||"Could not save this change.");
       if(focus)selected=focus;
@@ -212,7 +212,7 @@ export function mountCalendar(container,students,teacher){
     const past=items.filter(x=>!["planned","live"].includes(x.state)).reverse();
     history.replaceChildren(el("summary",{},"Lesson history · "+past.length),...past.map(card));
   }
-  if(teacher)fetch("/__test/lessons").then(r=>r.json()).then(list=>{
+  if(teacher)window.ngeLessonRequest("lessons").then(r=>r.json()).then(list=>{
     catalog=list;add.disabled=false;
     for(const cell of container.querySelectorAll("[data-schedule-for]")){
       const actions=cell.closest("tr").querySelector(".cab-student-actions");

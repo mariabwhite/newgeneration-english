@@ -28,7 +28,7 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
       catalog.value = Array.from(catalogPage.querySelectorAll("#lessonSelect option[value]"))
         .filter(option => option.value && !option.disabled)
         .map(option => ({ path: option.value, title: option.textContent.trim() }));
-      const extra = await fetch("/__test/lessons");
+      const extra = await window.ngeLessonRequest("lessons");
       if (extra.ok) {
         const known = new Set(catalog.value.map(item => item.path));
         for (const item of await extra.json()) {
@@ -67,7 +67,7 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
     sending.value = true;
     status.value = "Sending invitation…";
     try {
-      const response = await fetch("/__test/events", {
+      const response = await window.ngeLessonRequest("events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -30,7 +30,7 @@ export function mountChat(channel, role, roomId, mount) {
     let delay = 450;
     try {
       const topic = encodeURIComponent("lab-sync:" + roomId);
-      const response = await fetch("/__test/events?history=chat&topic=" + topic + "&after=" + cursor);
+      const response = await window.ngeLessonRequest("events?history=chat&topic=" + topic + "&after=" + cursor);
       if (!response.ok) throw new Error();
       const { events } = await response.json();
       for (const [id, message] of events) {
@@ -49,7 +49,7 @@ export function mountChat(channel, role, roomId, mount) {
     if (!message || sending.value) return;
     sending.value = true;
     try {
-      const result = await fetch("/__test/events", {
+      const result = await window.ngeLessonRequest("events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

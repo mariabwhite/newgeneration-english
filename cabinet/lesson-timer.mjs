@@ -23,7 +23,7 @@ export const LessonTimer = {
       pending = (async()=>{
         let more;
         do {
-          const response = await fetch("/__test/events?topic="+encodeURIComponent(topic)+"&after="+cursor,
+          const response = await window.ngeLessonRequest("events?topic="+encodeURIComponent(topic)+"&after="+cursor,
             {cache:"no-store",signal:AbortSignal.timeout(6000)});
           if(!response.ok)throw Error();
           const {events} = await response.json();
@@ -54,7 +54,7 @@ export const LessonTimer = {
       busy.value=true;
       error.value="";
       try {
-        const response=await fetch("/__test/events",{
+        const response=await window.ngeLessonRequest("events",{
           method:"POST",headers:{"Content-Type":"application/json"},
           body:JSON.stringify({topic,type:"broadcast",event:"lesson-timer",
             payload:{role,end:duration?Date.now()+duration*1000:0,...extra}}),

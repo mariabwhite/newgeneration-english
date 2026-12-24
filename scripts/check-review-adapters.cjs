@@ -6,8 +6,8 @@ try{
 const t=await login(b,true),s=await login(b);
 await s.addInitScript(()=>{if(window===top)localStorage.setItem('nge-lab-unlocked','yes')});
 const p=await t.newPage(),q=await s.newPage();
-for(const name of ['practice/katya-vocab-02/','city-speaking/','julia-recap-01/','a1-04-have-has-my-things.html']){
- const path='/lingua-boost-lab/'+(name.startsWith('practice')?'':'a1/')+name,url=path+'?labModule=all&labHomework=1';
+for(const name of ['practice/katya-vocab-02/','city-speaking/','julia-recap-01/','a2/zhenya-02-my-family/']){
+ const path='/lingua-boost-lab/'+(name.startsWith('practice')||name.startsWith('a2/')?'':'a1/')+name,url=path+'?labModule=all&labHomework=1';
  assert.ok((await t.request.post('/__test/events',{data:{topic:'local-student-materials:test-student',kind:'homework',url,title:'Adapter check'}})).ok());
  const id=(await(await t.request.get('/__test/reviews')).json()).items.filter(x=>x.path===path).at(-1).id;
  await q.goto(url+'&labAssignment='+id);
@@ -33,7 +33,7 @@ for(const name of ['practice/katya-vocab-02/','city-speaking/','julia-recap-01/'
  const sel=[...document.querySelectorAll('select')].find(x=>x.options.length>2&&!x.id.match(/speed|voice|palette/i));
  sel.selectedIndex=2;sel.dispatchEvent(new Event('change',{bubbles:true}));return [text(sel.options[2])]
  }
- const field=one('textarea[data-final-draft]'),check=one('input[data-final]');
+ const field=one('textarea'),check=one('label input[type=checkbox]');
  field.value='Writing test '+Date.now();field.dispatchEvent(new Event('input',{bubbles:true}));if(check.checked)check.click();check.click();
  return [field.value,text(check.closest('label'))]
  },name);

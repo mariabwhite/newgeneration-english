@@ -50,7 +50,7 @@ export const LessonBoard = {
 
     async function publish(event, points) {
       try {
-        const response = await fetch("/__test/events", {
+        const response = await window.ngeLessonRequest("events", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ topic, event, points }),
@@ -90,7 +90,7 @@ export const LessonBoard = {
       if (polling) return;
       polling = true;
       try {
-        const response = await fetch("/__test/events?topic=" + encodeURIComponent(topic) + "&after=" + cursor, {
+        const response = await window.ngeLessonRequest("events?topic=" + encodeURIComponent(topic) + "&after=" + cursor, {
           signal: controller.signal,
         });
         if (!response.ok) return;

@@ -13,7 +13,7 @@ export function toolLauncher(channel, role, room, tool, show, error) {
     show();
     if (role !== "teacher" || !room) return;
     try {
-      const response = await fetch("/__test/events", {
+      const response = await window.ngeLessonRequest("events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
