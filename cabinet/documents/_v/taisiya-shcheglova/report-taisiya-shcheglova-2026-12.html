@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт · Таисия Щеглова · декабрь 2026</title>
+<style>
+  :root{
+    --bg:#E9E7E2; --paper:#FFFFFF; --cream:#EFEEE9; --cream-soft:#F4F3EE;
+    --orange:#E8542B; --orange-soft:#F4A86A; --gold:#F4C84B; --gold-soft:#FFF3CE;
+    --green:#5BA872; --green-soft:#E5F1E9;
+    --ink:#1F1F1F; --ink-2:#2C2C2C; --muted:#7B7B7B; --rule:#D9D7D2;
+    --tag-bg:#FFF1E8; --tag-border:#F0C7AE; --tag-ink:#A5421F;
+    --table-head:#F7F4EE; --navy:#1E2A4A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:14.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .page{max-width:210mm; margin:18px auto; background:var(--paper);
+    box-shadow:0 12px 40px rgba(0,0,0,.10); padding:0 0 32px;}
+  .hero{background:var(--cream); padding:30px 44px 30px; position:relative;}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--orange) 55%,var(--gold) 100%);}
+  .brandline{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .logo{width:38px;height:38px;border-radius:9px;background:var(--orange);
+    color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;line-height:1;
+    box-shadow:0 2px 4px rgba(232,84,43,.25);}
+  .brand-name{font-weight:800;letter-spacing:.06em;font-size:14.5px;}
+  .brand-sub{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:2px;}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase;font-weight:700;}
+  h1.title{font-size:32px;line-height:1.1;margin:6px 0 6px;color:var(--ink);letter-spacing:-.01em;font-weight:800;}
+  p.subtitle{margin:0;font-size:14px;color:var(--ink-2);max-width:62ch;}
+  .meta{padding:18px 44px 4px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px;}
+  .meta dt{font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;}
+  .meta dd{margin:0;font-size:14px;font-weight:700;}
+  .meta-rule{margin:18px 44px 8px;border:0;height:1px;background:var(--rule);}
+  section.chapter{padding:20px 44px 4px; scroll-margin-top:14px;}
+  h2{margin:8px 0 14px; padding-left:14px; position:relative;
+    font-size:20px; font-weight:800; letter-spacing:-.005em;}
+  h2::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:4px; background:var(--orange); border-radius:2px;}
+  h2 .ch-num{color:var(--orange); margin-right:6px;}
+  h3{font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:700;margin:16px 0 8px;}
+  ul.bul{list-style:none;padding:0;margin:0 0 12px;}
+  ul.bul li{position:relative;padding:4px 0 4px 22px;}
+  ul.bul li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--orange);}
+  ul.bul li b{color:var(--orange);font-weight:700;margin-right:6px;}
+  table.t{width:100%; border-collapse:collapse; margin:10px 0 14px;
+    font-size:13.5px; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden;}
+  table.t th, table.t td{padding:9px 11px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top;}
+  table.t th{background:var(--table-head); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  table.t tr:last-child td{border-bottom:0;}
+  table.t td.num{font-weight:800;color:var(--orange);width:34px;text-align:center;}
+  table.t td.date{color:var(--muted);white-space:nowrap;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;}
+  table.t td.tag-cell{text-align:right;white-space:nowrap;}
+  .status-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;}
+  .status-pill.done{background:var(--green-soft);color:#2f6f43;border:1px solid #c1e0cc;}
+  .status-pill.plan{background:var(--cream-soft);color:var(--muted);border:1px solid var(--rule);}
+  .status-pill.move{background:var(--gold-soft);color:#7a5c00;border:1px solid #e6cf7b;}
+  .status-pill.cancel{background:#f3eaea;color:#8a4848;border:1px solid #e0c6c6;}
+  .callout{background:var(--cream-soft); border:1px solid var(--rule); border-left:4px solid var(--orange);
+    border-radius:10px; padding:14px 18px; margin:14px 0;}
+  .callout.gold{border-left-color:var(--gold); background:var(--gold-soft);}
+  .callout.green{border-left-color:var(--green); background:var(--green-soft);}
+  .callout h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:800;}
+  .callout.gold h4{color:#7a5c00}
+  .callout.green h4{color:#2f6f43}
+  .lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:10px 0 14px;}
+  .lex-grid ul.bul li{padding:3px 0 3px 20px;font-size:13.5px}
+  .lex-grid ul.bul li code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:var(--cream-soft);padding:1px 6px;border-radius:4px;color:var(--ink-2)}
+  .phrases{margin:10px 0 14px;padding:14px 18px;background:var(--cream-soft);border:1px solid var(--rule);border-radius:10px;font-size:13.5px;line-height:1.7}
+  .phrases em{color:var(--ink);font-style:italic}
+  .phrases .sep{color:var(--orange);font-weight:700;padding:0 6px}
+  .signature{margin:20px 44px 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:12.5px;}
+  @media print { body{background:#fff;} .page{box-shadow:none;margin:0;} }
+  @media (max-width:640px){
+    .meta{grid-template-columns:1fr 1fr;padding:18px 22px 4px}
+    .meta-rule{margin:18px 22px 8px}
+    .hero{padding:22px 22px}
+    section.chapter{padding:20px 22px 4px}
+    .signature{margin:20px 22px 0}
+    .lex-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <header class="hero">
+    <div class="brandline">
+      <div class="logo">N</div>
+      <div>
+        <div class="brand-name">NEW GENERATION ENGLISH</div>
+        <div class="brand-sub">Maria Burtseva · Parent Report</div>
+      </div>
+    </div>
+    <div class="kicker">Отчёт · декабрь 2026 · третий месяц</div>
+    <h1 class="title">Таисия Щеглова · итог декабря 2026</h1>
+    <p class="subtitle">Декабрь — начало работы с сюжетными Lab-уроками по сборникам Дроздовой. Из четырёх уроков декабрьского абонемента проведены три (2 × Titanic + 1 × Bermuda Triangle); четвёртый урок переносится на январь. Фокус месяца — чтение и произношение.</p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Период</dt><dd>6 – 20 декабря 2026</dd></div>
+    <div><dt>Уровень</dt><dd>A2</dd></div>
+    <div><dt>Формат</dt><dd>онлайн · 60 мин · воскресенье 12:00</dd></div>
+    <div><dt>Абонемент декабрь</dt><dd>3 из 4 · 12 000 ₽ · оплачен</dd></div>
+    <div><dt>Главная линия</dt><dd>чтение A2-текста + произношение</dd></div>
+    <div><dt>План январь</dt><dd>3 урока · 1 перенос + 2 новых</dd></div>
+  </dl>
+
+  <hr class="meta-rule">
+
+  <section class="chapter">
+    <h2><span class="ch-num">1</span>Чем занимались · декабрь</h2>
+
+    <p>Декабрь прошёл по одной линии: переход с произносительно-орфографических сессий на <b>сюжетные Lab-уроки</b> из сборников Дроздовой. В центре работы — <b>чтение связного текста</b> и <b>произношение</b> длинных фраз.</p>
+
+    <p><b>Уроки 1–2 · Titanic L1 · «The Lady in the Silver Dress»</b> — два занятия на одном тексте. Первый прогон канонической 10-блочной Lab-карты: разбор сюжетной линии, отработка длинных фраз со слабыми формами (<code>had insured, in the history of peacetime, sank in less than three hours</code>), чтение вслух по абзацам. На второй сессии — повторное чтение целыми блоками, работа над интонацией и паузацией, cloze на Past Simple vs Past Continuous.</p>
+
+    <p><b>Урок 3 · Bermuda Triangle L6</b> — переход на новый сюжет: 8 целевых слов темы «морская мистерия», короткие детективные тексты про исчезновения в Бермудском треугольнике, повтор narrative tenses.</p>
+
+    <p><b>Урок 4 · переносится на январь</b> — из-за графика четвёртый урок декабрьского абонемента сдвигается на январь, оплата сохраняется.</p>
+
+    <div class="callout green" style="margin-top:14px">
+      <h4>Мнение о ребёнке</h4>
+      <p style="margin:0">Тася — молодец. Работает <b>быстро и шустро</b>: быстро включается в задание, быстро схватывает новый блок, не зависает на вводной. Темп держит, материал берёт. Небольшое подстраивание требуется только на блоках повторного чтения — чтобы прогон не ускользал в автомат, а чтение оставалось осмысленным.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">2</span>Календарь занятий · декабрь</h2>
+
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="date">6 дек</td><td>🚢 <b>Titanic · L1</b> · The Lady in the Silver Dress · первый сюжетный Lab по канону 10 блоков, слабые формы</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">2</td><td class="date">13 дек</td><td>🚢 <b>Titanic · L1</b> · продолжение · повторное чтение, интонация, Past Simple vs Past Continuous</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">3</td><td class="date">20 дек</td><td>🗺 <b>Bermuda Triangle · L6</b> · 8 целевых слов, narrative tenses, детективные тексты</td><td class="tag-cell"><span class="status-pill done">пройдено</span></td></tr>
+        <tr><td class="num">4</td><td class="date">—</td><td>⏩ <b>Перенос на январь</b> · четвёртый урок декабрьского абонемента · оплата сохраняется</td><td class="tag-cell"><span class="status-pill move">переносится</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">3</span>Отработанная лексика</h2>
+
+    <p>Основная колода декабря — Bermuda Triangle. По Titanic работали с длинными фразами и словосочетаниями целого текста. Полный свод — в документе-словаре в кабинете.</p>
+
+    <h3 style="margin-top:18px">🗺 Bermuda Triangle · 8 целевых слов</h3>
+    <div class="lex-grid">
+      <div>
+        <ul class="bul">
+          <li><code>remote</code> — удалённый, уединённый</li>
+          <li><code>magnetic</code> — магнитный (магнитное поле)</li>
+          <li><code>bizarre</code> — странный, причудливый</li>
+          <li><code>cause</code> — причина; быть причиной</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="bul">
+          <li><code>vanish</code> — исчезнуть (vanish into thin air)</li>
+          <li><code>kidnap</code> — похитить человека</li>
+          <li><code>human</code> — человек; человеческий (human error)</li>
+          <li><code>crash</code> — крушение; разбиться (plane crash)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">🚢 Titanic · лексика и фразовые блоки</h3>
+    <div class="phrases">
+      По Titanic вели работу с длинными фразами и словосочетаниями целого текста: <em>insured, peacetime, sank, iceberg, deck, passengers, lifeboat, disaster, survivor, silver dress, starboard, bow</em> — в сочетании с отработкой <b>слабых форм</b> в быстрой речи. Все единицы занесены в общий словарь кабинета.
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">4</span>Чтение и произношение · грамматический фон</h2>
+
+    <p>Ключевое содержание декабря — <b>чтение сюжетного A2-текста</b> и <b>произношение</b> длинных английских фраз со слабыми формами. Грамматика шла фоном, на уровне узнавания и подстановки.</p>
+
+    <div class="callout">
+      <h4>Чтение · произношение · первый грамматический контраст</h4>
+      <ul class="bul" style="margin-top:6px">
+        <li><b>Чтение сюжетного текста</b> — абзацами и целыми блоками, с удержанием сюжетной линии на материале 400–500 слов (Titanic)</li>
+        <li><b>Произношение</b> — длинные фразы со слабыми формами (<em>had insured, in the history of peacetime, sank in less than three hours</em>), интонация и паузация</li>
+        <li><b>Past Simple vs Past Continuous</b> — различение в тексте, подстановка в cloze (Titanic, Bermuda)</li>
+        <li><b>Narrative tenses</b> — короткое узнавание в чтении (Bermuda)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">5</span>Что получилось уверенно · что берём в январь</h2>
+
+    <h3 style="margin-top:4px">Уверенно · к концу декабря</h3>
+    <ul class="bul">
+      <li><b>Чтение сюжетного A2-текста</b> — удерживает линию на 400–500 словах (Titanic L1)</li>
+      <li><b>Длинные фразы со слабыми формами</b> — произносит целиком, без разрыва</li>
+      <li><b>Past Simple vs Past Continuous</b> — узнавание в тексте и подстановка в cloze</li>
+      <li><b>Lab-формат 10 блоков</b> — вошла в последовательность Hook → Reading → Vocab → Grammar → Speaking</li>
+      <li><b>Новая тематическая колода</b> — Bermuda (море-мистерия)</li>
+    </ul>
+
+    <h3 style="margin-top:14px">Над чем работаем в январе</h3>
+    <ul class="bul">
+      <li><b>Темп на блоках повторного чтения</b> — меньше подгонять, больше самостоятельного выхода</li>
+      <li><b>Полный формат Bermuda Triangle L6</b> (без комбо): 11 блоков, 4 теории, 6 исчезновений</li>
+      <li><b>Narrative tenses</b> — расширение до Past Perfect на сюжетных текстах</li>
+      <li><b>Устная речь</b> — короткий монолог 60–90 секунд по картинке/эпизоду</li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2><span class="ch-num">6</span>Абонемент · январь 2027</h2>
+
+    <div class="callout green">
+      <h4>Декабрь · 3 / 4 · закрыт, 1 урок переносится</h4>
+      <p style="margin:0">Абонемент декабря оплачен полностью · 12 000 ₽. Проведено 3 урока, 4-й переносится на январь — оплата сохраняется.</p>
+    </div>
+
+    <div class="callout gold">
+      <h4>Январь · 3 урока</h4>
+      <p style="margin:0">1 урок (перенос из декабря) · <b>оплачен</b>. Ещё 2 урока — выставим по готовности.</p>
+    </div>
+
+    <h3 style="margin-top:14px">План январских уроков</h3>
+    <table class="t">
+      <thead><tr><th class="num">#</th><th>Дата</th><th>Тема</th><th class="tag-cell">Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="date">—</td><td>⏩ <b>Перенос с декабря</b> · тема уточняется</td><td class="tag-cell"><span class="status-pill done">оплачен</span></td></tr>
+        <tr><td class="num">2</td><td class="date">—</td><td>Тема уточняется</td><td class="tag-cell"><span class="status-pill plan">плановый</span></td></tr>
+        <tr><td class="num">3</td><td class="date">—</td><td>Тема уточняется</td><td class="tag-cell"><span class="status-pill plan">плановый</span></td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:12px">Александра, спасибо за декабрь. Таисия работает старательно; по январским датам и темам согласуем в чате.</p>
+  </section>
+
+  <div class="signature">
+    New Generation English · Мария Витальевна Бурцева · 24 декабря 2026 · личный кабинет: newgeneration-english.ru/cabinet/ · PIN <b>7142</b>
+  </div>
+
+</article>
+</body>
+</html>
