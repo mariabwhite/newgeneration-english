@@ -1502,6 +1502,12 @@
         const cbContent = isDone ? "✓" : "";
         hwChip = chip + `<span class="${cbCls}" ${cbAttrs}>${cbContent}</span>`;
       }
+      // Pre-lesson material: when there's no homework but the lesson has an interactive URL
+      // (e.g. a trial diagnostic), show it in the HW column as a passive link — no checkbox.
+      if (!hwChip && l.interactive_url) {
+        const matTitle = l.interactive_title || "Материал урока";
+        hwChip = `<a class="cab-lesson-hw" href="${_esc(l.interactive_url)}" target="_blank" rel="noreferrer" title="Материал к уроку · откроется в новой вкладке">📖 ${_esc(matTitle)}</a>`;
+      }
       return `
         <li class="cab-lesson-row ${rowClass}">
           ${num}
