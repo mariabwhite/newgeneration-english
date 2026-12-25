@@ -5,7 +5,7 @@ if(window.localLessonClient && session && !location.search.includes("student="))
   const teacher=session.role==="teacher";
   const alerts=el("div",{id:"alerts","aria-live":"polite"});
   const grid=el("div",{class:"queue"});
-  const toggler=el("summary");
+  const toggler=el("summary",{},"Homework · Loading…");
   const filters=el("div",{class:"filters"});
   const fields={};
   let items=[],last;

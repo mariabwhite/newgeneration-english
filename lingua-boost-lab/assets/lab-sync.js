@@ -850,8 +850,17 @@
           })
           .subscribe(function(status){
             if (status === 'SUBSCRIBED') {
-              statusBadge.textContent = '🟢 '+role+' · room '+roomId;
-              statusBadge.style.background = role === 'teacher' ? '#D52B1E' : '#2E7D32';
+              if (window.localLessonClient) {
+                statusBadge.title = role + ' / Room ' + roomId;
+                statusBadge.textContent = 'Live';
+                statusBadge.style.background = '#126247';
+                statusBadge.className = 'lesson-room-status';
+                var host = document.querySelector('.lab-teacher-banner') || document.querySelector('.lesson-tabs');
+                if (host) host.appendChild(statusBadge);
+              } else {
+                statusBadge.textContent = '🟢 '+role+' · room '+roomId;
+                statusBadge.style.background = role === 'teacher' ? '#D52B1E' : '#2E7D32';
+              }
             } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
               statusBadge.textContent = '🔴 sync error';
               statusBadge.style.background = '#6b7280';
