@@ -1386,7 +1386,10 @@
     const byYm = new Map();
     (Array.isArray(lessons) ? lessons : []).forEach(l => {
       if (!l || !l.date) return;
-      const ym = String(l.date).slice(0, 7);
+      // `_ym` is an explicit grouping key (e.g. from pkg.month) that lets
+      // overflow lessons stay in the package they belong to — a Nov lesson
+      // physically dated 2026-12-01 still renders under "Ноябрь 2026".
+      const ym = (l._ym && typeof l._ym === "string") ? l._ym : String(l.date).slice(0, 7);
       if (!byYm.has(ym)) byYm.set(ym, []);
       byYm.get(ym).push(l);
     });
@@ -1581,11 +1584,15 @@
     }
 
     // Present the archive as calendar months, even when stored in separate packages.
+    // Overflow lessons keep their package's month via _ym so Nov's 01.12 stays in Nov.
     const archiveByKey = new Map();
     archivedPackages.forEach(pkg => {
+      const pkgYm = (pkg && typeof pkg.month === "string" && /^\d{4}-\d{2}$/.test(pkg.month)) ? pkg.month : null;
       (pkg.lessons || []).forEach(lesson => {
         const key = _lessonArchiveKey(lesson);
-        if (!archiveByKey.has(key)) archiveByKey.set(key, lesson);
+        if (archiveByKey.has(key)) return;
+        const tagged = pkgYm ? Object.assign({}, lesson, { _ym: pkgYm }) : lesson;
+        archiveByKey.set(key, tagged);
       });
     });
     const archiveMonths = _groupLessonsByMonth(Array.from(archiveByKey.values()));
