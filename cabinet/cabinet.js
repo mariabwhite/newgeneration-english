@@ -1899,6 +1899,22 @@
     try {
       const r = await _sbCall("contract-signed-url", { pin: pin, contract_id: contractId });
       if (!r || !r.url) throw new Error("no signed url");
+      // Private storage returns HTML as plain text. Isolate document markup from the PIN session.
+      if (mime === "text/html" && w && !w.closed) {
+        const response = await fetch(r.url, { cache: "no-store", credentials: "omit" });
+        if (!response.ok) throw new Error("Документ недоступен");
+        const html = await response.text();
+        w.opener = null;
+        w.document.title = "Документ · New Generation English";
+        const frame = w.document.createElement("iframe");
+        frame.setAttribute("sandbox", "");
+        frame.referrerPolicy = "no-referrer";
+        frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+        frame.title = "Документ";
+        frame.srcdoc = html;
+        w.document.body.appendChild(frame);
+        return;
+      }
       if (w && !w.closed) {
         w.location = r.url;
       } else {
@@ -2120,6 +2136,7 @@
 
         <article class="cab-card cab-pay-card">
           <h3>💳 Оплата</h3>
+          ${_privateFileButtons(student, "invoice")}
           ${student.price_per_lesson ? `<div class="cab-card-row"><span class="cab-row-label">Цена занятия</span><span class="cab-row-value">${_esc(student.price_per_lesson)} ₽</span></div>` : ""}
           ${student.payment_status ? `<div class="cab-card-row"><span class="cab-row-label">Статус</span><span class="cab-row-value ${_isPaidStatus(student.payment_status) ? "cab-row-value--paid" : ""}">${_esc(student.payment_status)}</span></div>` : ""}
           <div class="cab-pay-btns">
@@ -2232,6 +2249,21 @@
     return html;
   }
 
+  function _privateFileButtons(student, kind, label) {
+    const docs = (window.NGE_DATA || {}).contracts;
+    if (!Array.isArray(docs) || !getSession()?.pin) return "";
+    const files = docs.filter(d => d.student_id === student.id && d.doc_type === kind &&
+      ["application/pdf", "text/html"].includes(d.mime_type) &&
+      (!label || (d.original_filename || '').split(".")[0].toLowerCase() === label.toLowerCase()));
+    if (!files.length) return "";
+    return '<div class="cab-pay-btns">' + files.map(file => {
+      const name = label ? (file.mime_type === "application/pdf" ? "PDF" : "HTML") : file.original_filename;
+      return `<button class="cab-contract-link" type="button" data-vault-action="open"
+        data-vault-slug="${_esc(student.id)}" data-vault-cid="${_esc(file.id)}"
+        data-vault-mime="${_esc(file.mime_type)}">${_esc(name)}</button>`;
+    }).join("") + "</div>";
+  }
+
   function _renderReportsCard(student, reports, payment) {
     /* Родителю показываем ТОЛЬКО отчёты со статусом "sent".
        Драфты ("ready to send", "source imported", "draft") видит только учитель в Notion. */
@@ -2267,7 +2299,7 @@
           <div class="cab-report-title">${_esc(r.title || r.type)}</div>
           <div class="cab-report-meta">${_esc(r.month_label || r.month || "")} · ${_esc(r.type || "")}</div>
         </div>
-        <button class="cab-action-btn cab-action-btn--primary" type="button" data-action="open-report" data-student="${_esc(student.id)}" data-report="${_esc(r.id)}"${dataUrl}>📄 Открыть отчёт</button>
+        ${_privateFileButtons(student, "report", "Отчёт · " + r.month_label) || `<button class="cab-action-btn cab-action-btn--primary" type="button" data-action="open-report" data-student="${_esc(student.id)}" data-report="${_esc(r.id)}"${dataUrl}>📄 Открыть отчёт</button>`}
       </div>
     `;
     }).join("");
@@ -2277,7 +2309,7 @@
         <h3>Отчёты</h3>
         ${rows}
         <p style="margin-top: 12px; font-size: 11.5px; color: var(--text-3); line-height: 1.55;">
-          Кнопка откроет отчёт в новом окне в формате PDF. Для сохранения: <kbd>Ctrl/⌘ + P</kbd> → «Сохранить как PDF».
+          Отчёт откроется в новом окне. Для сохранения: <kbd>Ctrl/⌘ + P</kbd> → «Сохранить как PDF».
         </p>
       </article>
     `;
