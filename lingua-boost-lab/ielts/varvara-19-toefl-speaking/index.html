@@ -17,30 +17,31 @@
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Helvetica Neue",system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(18px,3vw,36px)}
 
-/* HERO with background image */
-.hero{
+/* HERO with background image (.lab-hero canon) */
+.lab-hero{
   position:relative;
-  padding:40px 36px 46px;
+  padding:clamp(40px,6vw,72px) clamp(28px,5vw,56px);
   border-radius:20px;
   margin-bottom:26px;
   color:#fff;
   overflow:hidden;
-  min-height:260px;
+  min-height:340px;
   background:
-    linear-gradient(135deg, rgba(232,84,43,.92) 0%, rgba(244,200,75,.78) 60%, rgba(45,154,87,.72) 100%),
-    url('assets/img/cards/01-exam-flow.png') center/cover no-repeat;
-  box-shadow:0 10px 40px rgba(232,84,43,.22);
+    linear-gradient(120deg, rgba(43,36,32,.72) 0%, rgba(232,84,43,.55) 55%, rgba(43,36,32,.15) 100%),
+    url('assets/img/scenarios/hero-memory-wave.png') center/cover no-repeat;
+  box-shadow:0 12px 44px rgba(43,36,32,.24);
+  display:flex;align-items:flex-end;
 }
-.hero::after{
+.lab-hero::after{
   content:""; position:absolute; inset:0;
-  background:radial-gradient(circle at 80% 20%, rgba(255,255,255,.18) 0%, transparent 55%);
+  background:linear-gradient(to top, rgba(43,36,32,.35) 0%, transparent 40%);
   pointer-events:none;
 }
 .hero-inner{position:relative;z-index:1;max-width:760px}
-.hero h1{margin:0 0 10px;font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:clamp(30px,4.5vw,46px);letter-spacing:-.02em;line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.25)}
-.hero .sub{opacity:.98;font-size:17px;max-width:620px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.2)}
-.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:13px}
-.hero .chip{background:rgba(255,255,255,.26);padding:6px 14px;border-radius:999px;backdrop-filter:blur(8px);font-weight:600}
+.lab-hero h1{margin:0 0 10px;font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:clamp(32px,4.8vw,52px);letter-spacing:-.02em;line-height:1.02;text-shadow:0 3px 24px rgba(0,0,0,.4)}
+.lab-hero .sub{opacity:.98;font-size:17px;max-width:620px;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.lab-hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:13px}
+.lab-hero .chip{background:rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;backdrop-filter:blur(8px);font-weight:600;border:1px solid rgba(255,255,255,.2)}
 
 /* 2-column layout: TOC + main */
 .layout{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
@@ -146,7 +147,7 @@ table.rubric th{background:var(--cream);font-weight:700}
 <body>
 <div class="wrap">
 
-<header class="hero">
+<header class="lab-hero">
   <div class="hero-inner">
     <h1>L19 · TOEFL Speaking Lab 2026</h1>
     <div class="sub">Hear it. Hold it. Say it. — тренажёр слуховой памяти и точного воспроизведения речи. Один навык: услышать английскую фразу и точно повторить без потери артиклей, предлогов и окончаний.</div>
@@ -172,6 +173,7 @@ table.rubric th{background:var(--cream);font-weight:700}
     <section class="section" id="sec-lead" data-mins="5">
       <div class="section-head"><div class="n">00</div><h2>Lead-in · How Human Memory Works<span class="section-mins">5 мин</span></h2></div>
       <div class="section-sub">Академический микротекст + 12 активных словосочетаний + 5 вопросов на понимание. Задаёт тему и активирует рабочую лексику.</div>
+      <img class="card-img" src="assets/img/scenarios/lead-brain-icons.png" alt="How human memory works">
       <div id="lead-in-ui" class="card"></div>
       <div class="teacher-strip"><input type="text" placeholder="live демонстрация · пишу здесь на ходу…"></div>
     </section>
@@ -188,6 +190,7 @@ table.rubric th{background:var(--cream);font-weight:700}
     <section class="section" id="sec-pron" data-mins="10">
       <div class="section-head"><div class="n">02</div><h2>Pronunciation Lab · Connected Speech<span class="section-mins">10 мин</span></h2></div>
       <div class="section-sub">Weak forms · contractions · endings · linking · sentence stress · speech rate · shadowing · accent recognition.</div>
+      <img class="card-img" src="assets/img/scenarios/pron-studio.png" alt="Pronunciation recording studio">
       <img class="card-img" src="assets/img/cards/06-connected-speech.png" alt="Connected speech teaching card">
       <img class="card-img" src="assets/img/cards/05-grammatical-endings.png" alt="Grammatical endings card">
       <div id="pron-ui"></div>
@@ -198,6 +201,7 @@ table.rubric th{background:var(--cream);font-weight:700}
     <section class="section" id="sec-chk" data-mins="5">
       <div class="section-head"><div class="n">03</div><h2>Chunking · 4-stage progressive reveal<span class="section-mins">5 мин</span></h2></div>
       <div class="section-sub">Stage 1: каждый chunk отдельно. Stage 2: попарно. Stage 3: целиком с текстом. Stage 4: целиком, текст скрыт.</div>
+      <img class="card-img" src="assets/img/scenarios/chunk-4panel-library.png" alt="Chunking 4-panel library sequence">
       <img class="card-img" src="assets/img/cards/03-chunking.png" alt="Chunking card">
       <div id="chk-ui" class="card"></div>
       <div class="teacher-strip"><input type="text" placeholder="live демонстрация · пишу здесь на ходу…"></div>
@@ -225,6 +229,7 @@ table.rubric th{background:var(--cream);font-weight:700}
     <section class="section" id="sec-spot" data-mins="4">
       <div class="section-head"><div class="n">06</div><h2>Spot the Difference<span class="section-mins">4 мин</span></h2></div>
       <div class="section-sub">Оригинал → неправильное повторение → найди изменённые слова → воспроизведи оригинал.</div>
+      <img class="card-img" src="assets/img/scenarios/spot-hotel-split.png" alt="Spot the difference hotel lobby split">
       <div id="spot-ui" class="card"></div>
       <div class="teacher-strip"><input type="text" placeholder="live демонстрация · пишу здесь на ходу…"></div>
     </section>
