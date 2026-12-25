@@ -11,8 +11,10 @@ js = m.group(1)
 js = re.sub(r"//[^\n]*", "", js)
 # strip /*…*/
 js = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
-# unquoted keys → quoted
+# unquoted keys → quoted (letters/underscore)
 js = re.sub(r'([\{\,]\s*)([a-zA-Z_]\w*)\s*:', r'\1"\2":', js)
+# unquoted numeric keys → quoted
+js = re.sub(r'([\{\,]\s*)(\d+)\s*:', r'\1"\2":', js)
 # trailing commas
 js = re.sub(r',\s*([\]\}])', r'\1', js)
 

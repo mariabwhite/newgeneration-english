@@ -107,6 +107,59 @@ for i, e in enumerate(D["errorCorrection"]):
     t2(v, e["prompt"], f"free_ec_{i}_prompt_{v}.mp3")
     t2(v, e["fix"],    f"free_ec_{i}_fix_{v}.mp3")
 
+# 8. Lead-in · paragraphs, vocab, comprehension questions
+L = D["leadIn"]
+v = L["voice"]
+for i, p in enumerate(L["paragraphs"]):
+    t2(v, p, f"free_lead_p{i}_{v}.mp3")
+for i, vo in enumerate(L["vocab"]):
+    t2(v, vo["term"], f"free_lead_v{i}_{v}.mp3")
+for i, q in enumerate(L["comprehension"]):
+    t2(v, q["q"], f"free_lead_q{i}_{v}.mp3")
+
+# 9. Pronunciation Lab
+PL = D["pronunciationLab"]
+vp = PL["voice"]
+for b in PL["blocks"]:
+    for i, it in enumerate(b["items"]):
+        if b["id"] == "weak-forms":
+            t2(vp, it["weak"], f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "contractions":
+            t2(vp, it["contracted"], f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "endings":
+            t2(vp, it["target"], f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "linking":
+            t2(vp, it["model"], f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "sentence-stress":
+            clean = re.sub(r"\*\*([^*]+)\*\*", r"\1", it["marked"])
+            t2(vp, clean, f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "speech-rate":
+            t2(vp, it["text"], f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "shadowing":
+            t2(vp, it["text"], f"free_pron_{b['id']}_{i}_{vp}.mp3")
+        elif b["id"] == "accent-recognition":
+            for vi, voice in enumerate(it["voices"]):
+                t2(voice, it["text"], f"free_pron_{b['id']}_{i}_{vi}_{voice}.mp3")
+
+# 10. Spot the Difference
+for i, s in enumerate(D["spotTheDifference"]):
+    t2("en-US-JennyNeural", s["orig"], f"free_spot_{i}_o_en-US-JennyNeural.mp3")
+    t2("en-US-JennyNeural", s["bad"],  f"free_spot_{i}_b_en-US-JennyNeural.mp3")
+
+# 11. Forward Build-ups
+for i, fb in enumerate(D["forwardBuildUps"]):
+    for j, s in enumerate(fb["steps"]):
+        t2("en-US-JennyNeural", s, f"free_fb_{i}_{j}_en-US-JennyNeural.mp3")
+
+# 12. Re-diagnostic
+for i, r in enumerate(D["rediagItems"]):
+    t2(r["voice"], r["text"], f"free_rediag_{i}_{r['voice']}.mp3")
+
+# 13. Memory interviews
+for it in D["memoryInterviews"]:
+    for i, q in enumerate(it["questions"], 1):
+        t2(it["voice"], q, f"{it['id']}_q{i:02d}_{it['voice']}.mp3")
+
 print(f"Pending: {len(tasks)} files")
 
 SEM = asyncio.Semaphore(5)  # 5 concurrent TTS requests
