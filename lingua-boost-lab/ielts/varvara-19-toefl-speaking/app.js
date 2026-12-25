@@ -318,6 +318,31 @@
       step.innerHTML = `<div class="prog">Sentence ${idx+1} / ${items.length} · ${stageLabels[stage]}</div><div class="focus">🎧 Listen · repeat · hold the structure.</div>`;
       host.appendChild(step);
 
+      // 📋 Sentence index — jump to any of the ${items.length} sentences from any stage
+      const listWrap = document.createElement("details");
+      listWrap.className = "chk-list";
+      listWrap.style.cssText = "margin:10px 0 14px;padding:10px 14px;border:1px solid var(--line, rgba(255,255,255,.14));border-radius:10px;background:rgba(255,255,255,.03)";
+      const summary = document.createElement("summary");
+      summary.style.cssText = "cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--mute, #c2b7cd);user-select:none";
+      summary.textContent = `📋 All ${items.length} sentences — jump to any`;
+      listWrap.appendChild(summary);
+      const listBody = document.createElement("div");
+      listBody.style.cssText = "display:grid;gap:4px;margin-top:10px";
+      items.forEach((it, j) => {
+        const sentence = it.chunks.join(" ");
+        const row = document.createElement("button");
+        row.type = "button";
+        const isCur = j === idx;
+        row.style.cssText = `display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;text-align:left;padding:7px 10px;border-radius:8px;border:1px solid ${isCur ? "var(--accent, #ff9b2f)" : "transparent"};background:${isCur ? "rgba(255,155,47,.08)" : "transparent"};color:inherit;font:inherit;cursor:pointer;line-height:1.4`;
+        row.innerHTML = `<span style="font-family:var(--mono, monospace);font-size:11px;font-weight:700;color:${isCur ? "var(--accent, #ff9b2f)" : "var(--mute, #8f7daa)"};padding-top:2px">${String(j+1).padStart(2,"0")}</span><span style="font-size:14px">${sentence}</span>`;
+        row.addEventListener("mouseenter", () => { if (!isCur) row.style.background = "rgba(255,255,255,.04)"; });
+        row.addEventListener("mouseleave", () => { if (!isCur) row.style.background = "transparent"; });
+        row.addEventListener("click", () => { idx = j; stage = 1; render(); host.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        listBody.appendChild(row);
+      });
+      listWrap.appendChild(listBody);
+      host.appendChild(listWrap);
+
       if (stage === 1) {
         chunks.forEach((ch, i) => {
           const row = document.createElement("div"); row.className = "row"; row.style.margin = "6px 0";
