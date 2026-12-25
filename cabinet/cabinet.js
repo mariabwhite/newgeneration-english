@@ -456,7 +456,7 @@
           <h3>Профиль</h3>
           <div class="cab-card-row"><span class="cab-row-label">Имя</span><span class="cab-row-value">${_esc(student.name)}</span></div>
           ${student.level ? `<div class="cab-card-row"><span class="cab-row-label">Уровень</span><span class="cab-row-value">${_esc(student.level)}</span></div>` : ""}
-          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(student.format)}</span></div>` : ""}
+          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(_formatLabel(student.format))}</span></div>` : ""}
           ${student.duration ? `<div class="cab-card-row"><span class="cab-row-label">Длительность</span><span class="cab-row-value">${_esc(student.duration)}</span></div>` : ""}
           ${goal}
           ${parent}
@@ -773,7 +773,7 @@
       return `
       <tr${vacationClass}>
         <td>${_esc(s.name)}${vacationBadge}</td>
-        <td>${_esc(s.format || "—")}</td>
+        <td>${_esc(_formatLabel(s.format) || "—")}</td>
         <td>${_esc(s.schedule || "—")}</td>
         <td title="${_esc(s.parent_name || "")}">${_esc(_shortParent(s.parent_name, s.is_adult))}</td>
         <td>${s.price_per_lesson ? _esc(s.price_per_lesson) + " ₽" : "—"}</td>
@@ -2127,7 +2127,7 @@
           <h3>Ученик</h3>
           <div class="cab-card-row"><span class="cab-row-label">Имя</span><span class="cab-row-value">${_esc(student.name)}</span></div>
           ${student.level ? `<div class="cab-card-row"><span class="cab-row-label">Уровень</span><span class="cab-row-value">${_esc(student.level)}</span></div>` : ""}
-          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(student.format)}</span></div>` : ""}
+          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(_formatLabel(student.format))}</span></div>` : ""}
           ${student.goal ? `<div class="cab-card-row"><span class="cab-row-label">Цель</span><span class="cab-row-value">${_esc(student.goal)}</span></div>` : ""}
         </article>
 
@@ -2271,6 +2271,21 @@
     }).join("") + "</div>";
   }
 
+  /* Translate internal `format` codes to a human-readable Russian label.
+     `individual` was being shown raw in both cabinet views. */
+  function _formatLabel(raw) {
+    if (!raw) return "";
+    const m = {
+      "individual": "Индивидуально",
+      "pair": "Парный",
+      "group": "Мини-группа",
+      "mini-group": "Мини-группа",
+      "trial": "Пробный",
+      "corp": "Корпоративный"
+    };
+    return m[String(raw).toLowerCase()] || raw;
+  }
+
   function _renderReportsCard(student, reports, payment) {
     /* Родителю показываем ТОЛЬКО отчёты со статусом "sent".
        Драфты ("ready to send", "source imported", "draft") видит только учитель в Notion. */
@@ -2281,6 +2296,17 @@
     const currentMonth = _currentMonthLabel();
 
     if (studentReports.length === 0) {
+      // For a brand-new or trial-only student (no completed lessons recorded) — don't display a placeholder that implies a report is already being prepared.
+      const completedCount = ((window.NGE_DATA && window.NGE_DATA.lessons) || []).filter(l => l.student_id === student.id && l.status === "completed").length;
+      const hasHistory = completedCount > 0 || (Array.isArray(student.archived_packages) && student.archived_packages.length > 0);
+      if (!hasHistory) {
+        return `
+          <article class="cab-card">
+            <h3>Отчёты</h3>
+            <p style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-3);">Отчёты появятся после первых занятий.</p>
+          </article>
+        `;
+      }
       return `
         <article class="cab-card">
           <h3>Отчёты</h3>
@@ -2413,7 +2439,7 @@
   <div class="doc-meta">
     ${report ? `<div class="meta-item"><span class="meta-label">Месяц</span><span class="meta-value">${_esc(monthLabel)}</span></div>` : ""}
     ${student.level ? `<div class="meta-item"><span class="meta-label">Уровень</span><span class="meta-value">${_esc(student.level)}</span></div>` : ""}
-    ${student.format ? `<div class="meta-item"><span class="meta-label">Формат</span><span class="meta-value">${_esc(student.format)}</span></div>` : ""}
+    ${student.format ? `<div class="meta-item"><span class="meta-label">Формат</span><span class="meta-value">${_esc(_formatLabel(student.format))}</span></div>` : ""}
     ${student.schedule ? `<div class="meta-item"><span class="meta-label">Расписание</span><span class="meta-value">${_esc(student.schedule)}</span></div>` : ""}
     ${report && report.recipient ? `<div class="meta-item"><span class="meta-label">Кому</span><span class="meta-value">${_esc(report.recipient)}</span></div>` : ""}
   </div>
