@@ -14,6 +14,40 @@ const input=(type,value,attrs={})=>el("input",{type,value,required:"",...attrs})
 const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const endpoint="calendar";
 
+// Family data has calendar dates but no start times or writable event IDs.
+export function mountProgramCalendar(container, student) {
+  const months = new Map();
+  for (const lesson of student.lessons || []) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(lesson.date)) continue;
+    const month = lesson.date.slice(0,7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push(lesson);
+  }
+  if (!months.size || container.querySelector("#calendar")) return;
+  const states = new Map(Object.entries({
+    completed:"Пройдено", planned:"Запланирован", missed:"Пропущен",
+    rescheduled:"Перенесён", cancelled:"Отменён"
+  }));
+  const keys = [...months.keys()].sort();
+  const current = dayKey(new Date()).slice(0,7);
+  const select = el("select",{"aria-label":"Месяц занятий"},keys.map(key =>
+    option(key,new Date(key+"-01T12:00:00").toLocaleDateString("ru-RU",{month:"long",year:"numeric"}))));
+  select.value = keys.find(key => key >= current) || keys.at(-1);
+  const list = el("div",{"aria-live":"polite"});
+  function render() {
+    const lessons = [...months.get(select.value)].sort((a,b)=>a.date.localeCompare(b.date));
+    list.replaceChildren(...lessons.map(l =>
+      div("cal-entry",el("time",{datetime:l.date},l.date.slice(8)+"."+l.date.slice(5,7)),
+        div("cal-info",el("strong",{},l.topic || "Урок"),
+          l.homework ? el("small",{},l.homework.done ? "Домашнее задание выполнено" : "Есть домашнее задание") : null),
+        el("span",{"data-status":l.status},states.get(l.status) || l.status))));
+  }
+  select.addEventListener("change",render);
+  render();
+  container.querySelector(".cab-hero")?.after(el("article",{class:"cab-card nge-cal",id:"calendar"},
+    div("cal-bar",el("h2",{},"Календарь занятий"),select),list));
+}
+
 export function mountCalendar(container,students,teacher){
   const root=el("article",{class:"cab-card nge-cal",id:"calendar"});
   const dialog=el("dialog",{class:"nge-cal cal-dialog"});

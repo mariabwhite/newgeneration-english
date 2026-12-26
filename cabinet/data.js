@@ -20,7 +20,7 @@
   const SB_URL  = "https://iqzlphbvmfgoygnozbya.supabase.co";
   const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxemxwaGJ2bWZnb3lnbm96YnlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNjg2ODMsImV4cCI6MjA5NTc0NDY4M30.SvpjaT31L2pRWWi6CU6ZISYu0_wYEK-yqf6q7GizBHs";
 
-  const DATA_BUILD_ID = "20261222-reject-stale-vault-v19";
+  const DATA_BUILD_ID = "20261226-preserve-cancellations-v20";
   const CACHE_KEY = "nge_data_cache_v19"; // v18: normalized lesson identity
   const CACHE_TTL_MS = 15 * 1000;
 
@@ -163,7 +163,8 @@
     const byIdentity = new Map();
     (Array.isArray(lessons) ? lessons : []).forEach(function (lesson) {
       if (!lesson || !lesson.date) return;
-      const identity = _lessonIdentity(lesson);
+      // A cancelled slot and its replacement may share both date and number.
+      const identity = JSON.stringify([_lessonIdentity(lesson), lesson.status === "cancelled"]);
       byIdentity.set(identity, byIdentity.has(identity) ? _mergeLesson(byIdentity.get(identity), lesson) : lesson);
     });
     return Array.from(byIdentity.values()).sort(function (a, b) {

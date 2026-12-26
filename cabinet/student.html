@@ -52,7 +52,7 @@
   </div>
 </main>
 
-<script src="./data.js?v=2026122401"></script>
+<script src="./data.js?v=2026122602"></script>
 <script type="module" src="./homework-inbox.mjs?v=20261225"></script>
 <script src="./cabinet.js?v=2026122601"></script>
 <script src="./cabinet-ai-coach.js?v=2" defer></script>
@@ -84,6 +84,10 @@
         if (location.hash === "#cabinet-homework") document.getElementById("cabinet-homework")?.scrollIntoView();
       } else {
         NGECabinet.renderStudent(container, student);
+      }
+      if (student && !window.localLessonClient) {
+        import("./calendar.mjs?v=20261226").then(m => m.mountProgramCalendar(container, student))
+          .catch(() => console.warn("Calendar unavailable"));
       }
       if (window.localLessonClient && student) {
         import("./calendar.mjs").then(m=>m.mountCalendar(container,[{...student,preview:session.isPreview}],false));
