@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='20261226-lesson-preview';if(location.search.indexOf('bust=')>-1)return;fetch('/cabinet/build.txt?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){if(t.trim()!==B){location.href=location.pathname+'?bust='+Date.now()}}).catch(function(){})})();</script>
+<script>(function(){var B='20261226-teacher-calendar';if(location.search.indexOf('bust=')>-1)return;fetch('/cabinet/build.txt?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){if(t.trim()!==B){location.href=location.pathname+'?bust='+Date.now()}}).catch(function(){})})();</script>
 <meta name="description" content="Кабинет преподавателя — New Generation English">
 <link rel="icon" type="image/svg+xml" href="data:," id="nofavicon">
 <title>Кабинет преподавателя · NG English</title>
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./system.css?v=99003">
   <link rel="stylesheet" href="./cabinet.css?v=20261225">
-  <link rel="stylesheet" href="./calendar.css?v=20261225">
+  <link rel="stylesheet" href="./calendar.css?v=2026122603">
   <link rel="stylesheet" href="./homework-review.css?v=20261225">
   <link id="lesson-dialog-styles" rel="stylesheet" href="./lesson-dialogs.css?v=20261225">
 </head>
@@ -71,7 +71,7 @@
   <div id="teacherLessonDialog"></div>
 </main>
 
-<script src="./data.js?v=2026122602"></script>
+<script src="./data.js?v=2026122603"></script>
 <script src="./cabinet.js?v=2026122601"></script>
 <script src="./cabinet-live-feed.js?v=2" defer></script>
 <script type="module" src="./teacher-lesson-start.mjs?v=7"></script>
@@ -97,6 +97,9 @@
       var students = await NGECabinet.getAllStudents();
       NGECabinet.renderTeacher(container, students);
       if (window.localLessonClient) import("./calendar.mjs").then(m=>m.mountCalendar(container,students,true));
+      else if (window.NGE_PUBLIC_API) import("./teacher-calendar.mjs?v=1")
+        .then(m=>m.mountTeacherCalendar(container, window.NGE_PUBLIC_API))
+        .catch(()=>console.warn("Teacher calendar unavailable"));
     } catch (e) {
       container.innerHTML = "<p style='color:var(--accent);'>Ошибка загрузки: " + (e.message || e) + "</p>";
     }

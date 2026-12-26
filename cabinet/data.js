@@ -20,7 +20,8 @@
   const SB_URL  = "https://iqzlphbvmfgoygnozbya.supabase.co";
   const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxemxwaGJ2bWZnb3lnbm96YnlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNjg2ODMsImV4cCI6MjA5NTc0NDY4M30.SvpjaT31L2pRWWi6CU6ZISYu0_wYEK-yqf6q7GizBHs";
 
-  const DATA_BUILD_ID = "20261226-preserve-cancellations-v20";
+  const DATA_BUILD_ID = "20261226-teacher-calendar-v21";
+  window.NGE_PUBLIC_API = Object.freeze({url:SB_URL, key:SB_ANON});
   const CACHE_KEY = "nge_data_cache_v19"; // v18: normalized lesson identity
   const CACHE_TTL_MS = 15 * 1000;
 

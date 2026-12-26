@@ -6,6 +6,40 @@ begin;
  create temp table baseline as select id,lessons_used,lessons_offset from public.subscriptions;
  \ir lesson-balance.sql
  \ir lesson-transition.sql
+ \ir teacher-calendar.sql
+ savepoint roles;
+ do $$
+ declare
+   planned jsonb;
+   target jsonb;
+ begin
+   if has_function_privilege('anon','public.nge_teacher_calendar(text,uuid,timestamptz,date)','execute')
+     or not has_function_privilege('authenticated','public.nge_teacher_calendar(text,uuid,timestamptz,date)','execute')
+   then raise exception 'Unexpected calendar privileges'; end if;
+   perform set_config('request.jwt.claim.sub',(select id::text from public.profiles where role='student' limit 1),true);
+   begin
+     perform public.nge_teacher_calendar('list');
+     raise exception 'Student can read teacher calendar';
+   exception when insufficient_privilege then null;
+   end;
+   begin
+     perform public.nge_teacher_calendar('completed',gen_random_uuid(),now());
+     raise exception 'Student can change lessons';
+   exception when insufficient_privilege then null;
+   end;
+   perform set_config('request.jwt.claim.sub',(select id::text from public.profiles where role='teacher' limit 1),true);
+   planned:=public.nge_teacher_calendar('list');
+   if jsonb_array_length(planned) <> (select count(*) from public.lessons where status='planned')
+   then raise exception 'Calendar mismatch'; end if;
+   target:=planned->0;
+   perform public.nge_teacher_calendar('move',(target->>'id')::uuid,(target->>'revision')::timestamptz,(target->>'date')::date+1);
+   begin
+     perform public.nge_teacher_calendar('completed',(target->>'id')::uuid,(target->>'revision')::timestamptz);
+     raise exception 'Stale update accepted';
+   exception when serialization_failure then null;
+   end;
+ end $$;
+ rollback to roles;
  savepoint transitions;
  do $$
  declare
