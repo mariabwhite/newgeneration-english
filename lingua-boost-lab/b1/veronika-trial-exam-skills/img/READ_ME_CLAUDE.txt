@@ -1,0 +1,7 @@
+VERONIKA – 10 VISUALS · NG LAB
+1. Place 00-hero.jpg in the existing header before the warm-up, responsive wide banner.
+2. 01-grammar.jpg before grammar 19–24; 02-word-formation.jpg before 25–29; 03-reading.jpg before reading (not embedded next to individual answer options); 05-listening.jpg before listening 2; 08-writing.jpg above email prompt; 09-lexical.jpg at lexical block 30–36. Same recurring fictional heroine, no claim that this depicts Veronika herself.
+3. 06-media-club-task40.jpg: insert in the ad above the 4 question prompts. Keep HTML ad heading and prompts, never provide actual answers.
+4. 12-photo-1-badminton.jpg + 12-photo-2-board-game.jpg: replace the 2 text placeholders in Speaking 42, same dimensions and visually equal, captions Photo 1/Photo 2, full authentic task instructions (justify choices, difference, advantages/disadvantages of both, preference and reasons). Use responsive paired layout. Accessible alt can describe the scene succinctly, not contain a model answer; no text answers.
+5. Asset files are JPEGs for fast loading, originals preserved; do not crop faces, figures, rackets or game. Use existing teal/cream style. No extra generic images, no spoilers, no changes to correct tasks. These assets are original AI-generated illustrations / exam-style photographs.
+6. Full QA/TZ already in Downloads/Claude_Вероника_пробный_урок_25-12-2026.txt. Keep teacher key / transcript out of public deployment; run live QA.

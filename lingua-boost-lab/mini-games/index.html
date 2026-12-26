@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mini Games · LinguaBoost Lab</title>
+<meta name="description" content="Free English mini games from LinguaBoost Lab — illustrated quizzes and hidden-object scenes. No sign-up, no limits.">
+<link rel="icon" type="image/svg+xml" href="../../assets/nge-favicon-lab.svg">
+<link rel="canonical" href="https://newgeneration-english.ru/lingua-boost-lab/mini-games/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mini Games · LinguaBoost Lab">
+<meta property="og:description" content="Free English mini games — illustrated history quizzes and hidden-object scenes. No sign-up.">
+<meta property="og:image" content="https://newgeneration-english.ru/lingua-boost-lab/mini-games/wars-of-the-roses/cover-art.webp">
+<meta property="og:url" content="https://newgeneration-english.ru/lingua-boost-lab/mini-games/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0a18;
+  --bg-2:#120c1d;
+  --bg-card:#1a1326;
+  --bg-card-2:#21172f;
+  --plum:#9a7ad9;
+  --plum-2:#c5aef0;
+  --accent:#ff9b2f;
+  --accent-hover:#ffb055;
+  --accent-on:#160b05;
+  --text:#f0ebff;
+  --muted:#bfaee0;
+  --faint:#8f7daa;
+  --line:rgba(197,174,240,0.12);
+  --line-2:rgba(197,174,240,0.22);
+  --line-dot:rgba(154,122,217,0.35);
+  --topbar-bg:rgba(14,10,24,0.92);
+  --bg-radial-1:rgba(154,122,217,0.22);
+  --bg-radial-2:rgba(255,155,47,0.08);
+  --bg-radial-3:rgba(154,122,217,0.12);
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --display:"Unbounded","Manrope",system-ui,sans-serif;
+  --body-font:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--body-font);
+  color:var(--text);
+  background:
+    radial-gradient(circle at 76% 4%,var(--bg-radial-1),transparent 34%),
+    radial-gradient(circle at 12% 36%,var(--bg-radial-2),transparent 28%),
+    radial-gradient(circle at 88% 74%,var(--bg-radial-3),transparent 34%),
+    var(--bg);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;gap:1.5rem;
+  height:64px;padding:0 28px;
+  background:var(--topbar-bg);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 0 auto}
+.brand-mark{
+  width:34px;height:34px;flex:0 0 34px;
+  border:1px solid rgba(255,155,47,.38);
+  border-radius:8px;
+  background:rgba(255,155,47,.08) url("../assets/linguaboost-drop-orange.svg") center / 18px 23px no-repeat;
+}
+.brand-copy{display:grid;gap:2px;min-width:0}
+.brand-title{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.topbar-links{display:flex;align-items:center;gap:24px;flex:1 1 auto;margin-left:16px}
+.top-link{
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  transition:color .18s;white-space:nowrap;
+}
+.top-link:hover,.top-link.active{color:var(--accent)}
+.top-link.active{color:var(--text)}
+
+/* ===== Wrap / Hero ===== */
+.wrap{max-width:1240px;margin:0 auto;padding:48px 28px 80px}
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;background:var(--bg-card);
+  margin-bottom:48px;
+}
+.hero-copy{padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--plum);margin-bottom:14px}
+.hero-eyebrow::before{content:"$ ";color:var(--accent)}
+.hero h1{
+  font-family:var(--display);font-size:clamp(2.2rem,4.6vw,3.6rem);
+  font-weight:800;line-height:.96;letter-spacing:-.05em;
+  margin-bottom:18px;
+}
+.hero h1 .accent{color:var(--accent)}
+.hero-lead{color:var(--muted);font-size:15.5px;line-height:1.7;max-width:50ch;margin:0 0 18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border:1px dotted var(--line-dot);
+  border-radius:999px;font-family:var(--mono);font-size:10px;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);
+}
+.hero-art{
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,155,47,.18),transparent 55%),
+    radial-gradient(circle at 80% 80%,rgba(154,122,217,.22),transparent 55%),
+    var(--bg-card-2);
+  display:grid;place-items:center;padding:28px;min-height:280px;
+}
+.hero-art-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px}
+.hero-art-stack img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;border:1px solid var(--line-2)}
+
+/* ===== Cards grid ===== */
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  margin:0 0 20px;padding:0 2px 16px;
+  border-bottom:1px dashed var(--line-2);
+}
+.section-title{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em}
+.section-count{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.section-count .num{color:var(--accent)}
+
+.games{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:22px;
+}
+.game-card{
+  display:flex;flex-direction:column;
+  background:var(--bg-card);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  position:relative;
+}
+.game-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(255,155,47,.42);
+  box-shadow:0 22px 56px -22px rgba(255,155,47,.3);
+}
+.game-cover{
+  position:relative;aspect-ratio:3/2;overflow:hidden;background:#171322;
+}
+.game-cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.game-card:hover .game-cover img{transform:scale(1.04)}
+.game-cover::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(14,10,24,.65));
+  pointer-events:none;
+}
+.game-badge{
+  position:absolute;top:14px;left:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;background:rgba(14,10,24,.72);
+  border:1px solid rgba(100,198,144,.5);
+  border-radius:999px;color:#74e3a5;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.game-badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#64c690;
+}
+.game-level{
+  position:absolute;top:14px;right:14px;z-index:2;
+  padding:5px 10px;background:rgba(14,10,24,.72);
+  border:1px solid rgba(255,155,47,.42);
+  border-radius:999px;color:var(--accent);
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.game-body{
+  display:flex;flex-direction:column;gap:12px;
+  padding:22px 22px 24px;flex:1;
+}
+.game-title{
+  font-family:var(--display);font-size:22px;font-weight:800;
+  line-height:1.15;letter-spacing:-.02em;color:var(--text);
+}
+.game-desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0;flex:1}
+.game-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.game-tag{
+  padding:4px 9px;border:1px solid var(--line-2);
+  border-radius:6px;font-family:var(--mono);
+  font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+}
+.game-play{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:8px;padding:0 20px;min-height:46px;
+  background:var(--accent);color:var(--accent-on);
+  border-radius:10px;font-family:var(--body-font);
+  font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid transparent;transition:background .18s;
+}
+.game-play:hover,.game-play:focus-visible{background:var(--accent-hover);outline:none}
+.game-play .arrow{font-family:var(--mono);font-weight:700}
+
+/* ===== Coming soon strip ===== */
+.coming{
+  margin-top:48px;padding:28px 28px 26px;
+  border:1px dashed var(--line-2);border-radius:14px;
+  background:rgba(26,19,38,.5);
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+}
+.coming-copy h3{font-family:var(--display);font-size:20px;font-weight:800;margin-bottom:6px;letter-spacing:-.02em}
+.coming-copy p{color:var(--muted);font-size:14px;line-height:1.55;margin:0;max-width:60ch}
+.coming-link{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border:1px solid var(--line-2);border-radius:999px;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-2);
+  transition:.18s;white-space:nowrap;
+}
+.coming-link:hover,.coming-link:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+
+/* ===== Foot ===== */
+.foot{
+  margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--accent)}
+
+/* ===== Responsive ===== */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:32px 28px 26px}
+  .hero-art{min-height:220px;padding:22px}
+  .topbar{padding:0 16px;gap:12px;overflow-x:auto}
+  .topbar-links{margin-left:8px;gap:18px}
+  .wrap{padding:28px 18px 56px}
+  .coming{grid-template-columns:1fr}
+  .coming-link{justify-self:start}
+}
+@media(max-width:540px){
+  .hero-copy{padding:26px 22px 22px}
+  .game-body{padding:18px 18px 20px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="LinguaBoost Lab home">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div class="brand-copy">
+      <div class="brand-title">LINGUABOOST LAB</div>
+      <small>nge · mini games</small>
+    </div>
+  </a>
+  <nav class="topbar-links" aria-label="Lab navigation">
+    <a class="top-link" href="../index.html">← Back to Lab</a>
+    <a class="top-link active" href="./">Mini Games</a>
+    <a class="top-link" href="../../index.html">NG English</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">LinguaBoost Lab · free play</div>
+      <h1 id="hero-title">Mini <span class="accent">Games</span>.<br>English, on your own.</h1>
+      <p class="hero-lead">Short, illustrated English games you can open in one click. No sign-up, no paywall — read, click, listen, and pick up new words along the way.</p>
+      <div class="hero-meta">
+        <span class="chip">All free</span>
+        <span class="chip">No sign-up</span>
+        <span class="chip">Mobile &amp; desktop</span>
+        <span class="chip">English only</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-stack">
+        <img src="wars-of-the-roses/cover-art.webp" alt="">
+        <img src="../assets/find-say-scene.webp" alt="">
+        <img src="wars-of-the-roses/scene5.webp" alt="">
+        <img src="wars-of-the-roses/scene3.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title">Play now</h2>
+    <span class="section-count"><span class="num">02</span> games available</span>
+  </div>
+
+  <section class="games" aria-label="Playable mini games">
+
+    <article class="game-card">
+      <a class="game-cover" href="wars-of-the-roses/" aria-label="Play The Wars of the Roses">
+        <span class="game-badge">Free</span>
+        <span class="game-level">A2 – B1</span>
+        <img src="wars-of-the-roses/cover-art.webp" alt="A scarlet rose and an ivory rose crossed on an antique wooden table" loading="lazy">
+      </a>
+      <div class="game-body">
+        <h3 class="game-title">The Wars of the Roses</h3>
+        <p class="game-desc">An illustrated English history mini-quiz. Read a short story about two rival royal families, then answer five easy questions. Instant feedback, a royal finale and a gentle vocabulary boost.</p>
+        <div class="game-tags">
+          <span class="game-tag">Quiz</span>
+          <span class="game-tag">History</span>
+          <span class="game-tag">5 questions</span>
+          <span class="game-tag">~5 min</span>
+        </div>
+        <a class="game-play" href="wars-of-the-roses/">
+          <span>Play</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <a class="game-cover" href="../find-and-say-teaser.html" aria-label="Play Find &amp; Say">
+        <span class="game-badge">Free</span>
+        <span class="game-level">A1 – A2</span>
+        <img src="../assets/find-say-scene.webp" alt="A cluttered student desk with school items hidden among books and papers" loading="lazy">
+      </a>
+      <div class="game-body">
+        <h3 class="game-title">Find &amp; Say</h3>
+        <p class="game-desc">A hidden-object scene with 15 everyday English words. Spot each item on the desk, hear it pronounced, and tick it off your list. A relaxed way to warm up beginner vocabulary.</p>
+        <div class="game-tags">
+          <span class="game-tag">Hidden object</span>
+          <span class="game-tag">Vocabulary</span>
+          <span class="game-tag">15 words</span>
+          <span class="game-tag">~8 min</span>
+        </div>
+        <a class="game-play" href="../find-and-say-teaser.html">
+          <span>Play</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="coming" aria-label="More games coming">
+    <div class="coming-copy">
+      <h3>More games on the way</h3>
+      <p>New mini games land here first — illustrated grammar drills, listening puzzles, short reading games. Want lessons behind the games? Explore the full Lab.</p>
+    </div>
+    <a class="coming-link" href="../index.html">Open the Lab <span aria-hidden="true">→</span></a>
+  </section>
+
+  <footer class="foot">
+    <span>LinguaBoost Lab · Mini Games</span>
+    <a href="https://newgeneration-english.ru/">newgeneration-english.ru</a>
+  </footer>
+
+</main>
+</body>
+</html>

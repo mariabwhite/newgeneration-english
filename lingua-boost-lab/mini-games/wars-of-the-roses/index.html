@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wars of the Roses · Mini Games · LinguaBoost Lab</title>
+<meta name="description" content="An illustrated English history mini-quiz. Five questions, instant feedback and a royal finale.">
+<link rel="icon" type="image/svg+xml" href="../../../assets/nge-favicon-lab.svg">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://newgeneration-english.ru/lingua-boost-lab/mini-games/wars-of-the-roses/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Wars of the Roses · Mini Games · LinguaBoost Lab">
+<meta property="og:description" content="An illustrated English history mini-quiz. Five questions, instant feedback and a royal finale.">
+<meta property="og:image" content="https://newgeneration-english.ru/lingua-boost-lab/mini-games/wars-of-the-roses/cover-art.webp">
+<meta property="og:url" content="https://newgeneration-english.ru/lingua-boost-lab/mini-games/wars-of-the-roses/">
+<style>
+/* Base layout (light-palette tokens still exist so content stays legible if dark override fails) */
+:root{--cream:#f3eee4;--paper:#fffbf3;--ink:#20201d;--orange:#e9562e;--red:#9c2730;--green:#26704d;--gold:#a56e36;--line:#d9cbb6;--muted:#6e6254}
+*{box-sizing:border-box}
+body{margin:0;background:#f3eee4;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+button:disabled{cursor:default}
+img{width:100%;display:block;object-fit:cover}
+main{max-width:990px;margin:auto;padding:18px 22px 42px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:.13em;font-weight:700}
+.sig{width:34px;height:34px;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;font-weight:bold}
+.label{font-size:13px;font-weight:bold;letter-spacing:.13em;color:var(--red);text-transform:uppercase}
+.badge{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:bold;white-space:nowrap;color:var(--muted)}
+.bar-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:.18s}
+.back-link:hover,.back-link:focus-visible{border-color:var(--orange);color:var(--orange);outline:none}
+.back-link .arrow{font-size:14px;line-height:1}
+.frame{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px #44331914}
+.cover{display:grid;grid-template-columns:1.06fr 1fr;min-height:480px}
+.hero-img{height:100%;min-height:280px}
+.cover-copy{padding:38px 34px;display:flex;flex-direction:column;justify-content:center}
+h1,h2{font-family:Georgia,'Times New Roman',serif;line-height:1.11;margin:12px 0 16px}
+h1{font-size:clamp(44px,6vw,72px);letter-spacing:-.045em}
+h1 span{color:var(--red)}
+h2{font-size:clamp(27px,4vw,42px);letter-spacing:-.025em}
+.sub{color:var(--muted);font-size:17px;max-width:34ch}
+.mainbtn{display:inline-flex;justify-content:center;align-items:center;padding:15px 22px;border-radius:10px;border:0;background:var(--orange);color:#fff;font-weight:bold;min-height:51px;box-shadow:0 4px 0 #a43620}
+.mainbtn:hover{background:#ca4425}
+.mainbtn:disabled{background:#d4cbc1;box-shadow:none;color:#746a60}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 22px}
+.meta span{border:1px solid var(--line);font-size:12px;font-weight:bold;padding:5px 10px;border-radius:99px}
+.quest{display:grid;grid-template-columns:.98fr 1.02fr}
+.scene{min-width:0;background:#1c2423;color:#fff;position:relative}
+.scene img{height:100%;min-height:470px;object-fit:cover}
+.scene .caption{position:absolute;bottom:0;left:0;right:0;padding:24px 23px 18px;background:linear-gradient(transparent,#111a);color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.quizbody{padding:26px 28px 28px;min-width:0}
+.progressrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;color:var(--muted);font-size:13px;font-weight:bold}
+.track{display:flex;gap:6px;margin-bottom:22px}
+.step{height:6px;flex:1;background:#e0d7c7;border-radius:5px}
+.step.current{background:var(--orange)}
+.step.done{background:var(--green)}
+.step.missed{background:var(--red)}
+.context{font-size:16px;color:var(--muted);margin:0 0 15px}
+.answers{display:grid;gap:9px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;padding:11px 14px;background:#fffdf8;border:1.5px solid var(--line);border-radius:11px;color:var(--ink);font-weight:600;font-size:16px;transition:background .15s,border .15s}
+.choice:not(:disabled):hover{border-color:var(--orange);background:#fff0e7}
+.letter{width:29px;height:29px;border:1px solid var(--line);border-radius:8px;flex:none;display:grid;place-items:center;font-weight:700;color:var(--muted)}
+.choice.correct{background:#e7f2e8;border-color:var(--green);color:#194c32}
+.choice.correct .letter{background:var(--green);color:white;border-color:var(--green)}
+.choice.wrong{background:#f8e6e2;border-color:#aa3b3b;color:#8f2d25}
+.choice.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+.feedback{border-left:4px solid var(--green);background:#eef2e6;padding:12px 14px;margin:14px 0;font-size:15px;border-radius:0 9px 9px 0}
+.feedback.wrong{border-color:var(--red);background:#f7ece5}
+.feedback b{display:block;margin-bottom:3px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:18px}
+.smallbtn{border:0;background:transparent;color:var(--muted);font-size:13px;text-decoration:underline;padding:8px 0}
+.result{padding:30px;display:grid;grid-template-columns:1fr .85fr;gap:25px}
+.result img{border-radius:14px;max-height:350px}
+.score{font-size:72px;line-height:1;font-weight:bold;color:var(--orange);font-family:Georgia,serif;margin:8px 0}
+.review{margin:22px 0 12px;border-top:1px solid var(--line);padding-top:16px}
+.review p{margin:7px 0;font-size:14px}
+.review i{color:var(--muted);font-style:normal}
+.foot{font-size:12px;color:var(--muted);margin-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a,.sources a{color:var(--muted);text-underline-offset:3px}
+.listen{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;margin:0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.listen:hover,.listen:focus-visible{border-color:var(--orange);color:var(--orange);outline:none;background:rgba(255,90,31,.06)}
+.listen.is-playing{border-color:var(--orange);color:var(--orange);background:rgba(255,90,31,.10)}
+.listen .ico{font-size:15px;line-height:1;display:inline-flex}
+.listen-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.feedback .listen{margin-top:10px}
+.sources{font-size:13px;color:var(--muted);margin:20px 0 0}
+.sources summary{cursor:pointer}
+.sources li{margin:6px 0}
+.lesson-link{color:var(--red);font-weight:bold;display:block;margin:15px 0;text-underline-offset:4px}
+
+@media(min-width:761px){
+  .scene{display:flex;align-items:center;justify-content:center;background:#211f1b}
+  .scene img{height:auto;min-height:0;aspect-ratio:3/2;object-fit:contain}
+  .scene .caption{background:none;bottom:13px;left:12px;right:12px;text-align:center}
+  .hero-img{height:100%;object-fit:contain;background:#20201d}
+}
+@media(max-width:760px){
+  main{padding:12px 12px 26px}
+  .bar{margin-bottom:12px}
+  .brand{font-size:11px}
+  .cover,.quest,.result{grid-template-columns:1fr}
+  .cover{min-height:0}
+  .hero-img{height:260px;min-height:0;object-position:50% 45%}
+  .cover-copy{padding:25px 23px 28px}
+  .scene img{height:220px;min-height:0;object-position:center}
+  .scene .caption{padding:20px 15px 11px}
+  .quizbody{padding:20px}
+  .track{margin-bottom:15px}
+  h1{font-size:47px}
+  h2{font-size:30px;margin:8px 0 12px}
+  .result{padding:23px;gap:20px}
+  .result img{max-height:220px}
+  .result .result-art{order:-1}
+  .actions .mainbtn{min-width:130px}
+  .foot{font-size:11px}
+  .back-link{padding:7px 12px;font-size:10px}
+}
+@media(max-width:365px){
+  .badge{display:none}
+  .scene img{height:180px}
+  .quizbody{padding:16px}
+  .choice{font-size:15px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Dark Lab palette (NGE black / orange / soft off-white) */
+:root{--cream:#1b1627;--paper:#221d30;--ink:#f8f4ef;--orange:#ff5a1f;--red:#ff946f;--green:#64c690;--gold:#e5a451;--line:#443a54;--muted:#c2b7cd}
+body{background:radial-gradient(ellipse at top left,#30202a,#1b1627 40%,#171322);color:var(--ink)}
+.frame{box-shadow:0 15px 40px #0b0619a0}
+.brand img{width:180px;height:auto;object-fit:contain}
+.hero-img{background:#171322}
+.choice{background:#2a2439;border-color:#50435f;color:var(--ink)}
+.choice:not(:disabled):hover{background:#432d3a;border-color:var(--orange)}
+.letter{color:#e5a451;border-color:#675571;background:#211c2e}
+.choice.correct{background:#1e4135;color:#b8f3ce;border-color:#64c690}
+.choice.correct .letter{background:#26704d;color:white}
+.choice.wrong{background:#482b39;color:#ffc5b7;border-color:#bc5457}
+.choice.wrong .letter{background:#982e3b;color:white}
+.feedback{background:#233c31;color:#f2f8f2;border-color:#64c690}
+.feedback.wrong{background:#462f36;color:#fff0e9;border-color:#ff946f}
+.feedback span{color:#e5c6a4!important}
+.track .step{background:#4c405d}
+.step.current{background:var(--orange)}
+.step.done{background:#64c690}
+.step.missed{background:#bd5358}
+.story{padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.story .art img{border-radius:14px;margin-bottom:0;aspect-ratio:3/2;object-fit:cover}
+.story .art{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center}
+.story p{font-size:18px;color:var(--ink);margin:16px 0}
+.wordline{margin:18px 0;border-top:1px solid var(--line);padding-top:15px;color:#e5a451;font-size:14px}
+.story .label{color:#ff946f}
+.mainbtn:disabled{color:#afa3b5;background:#3c344a}
+.score{color:#ff5a1f}
+.back-link{color:var(--muted);border-color:var(--line)}
+.back-link:hover,.back-link:focus-visible{border-color:var(--orange);color:var(--orange)}
+
+@media(max-width:760px){
+  .brand img{width:124px}
+  .story{padding:20px;grid-template-columns:1fr;gap:14px}
+  .story .art{grid-template-columns:1fr 1fr;gap:8px}
+  .story .art img{margin-bottom:0}
+  .story p{font-size:16px}
+  .scene img{height:222px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="bar">
+  <div class="brand">
+    <img src="brand.png" alt="NG English — New Generation English">
+    <div>LINGUABOOST<br>LAB</div>
+  </div>
+  <div class="bar-tools">
+    <a class="back-link" href="../" aria-label="Back to Mini Games catalog"><span class="arrow" aria-hidden="true">←</span> Back to Games</a>
+    <span class="badge">HISTORY · A2–B1</span>
+  </div>
+</header>
+<div id="app"></div>
+<footer class="foot">
+  <span>Learn English through stories.</span>
+  <a href="../">More mini games</a>
+  <a href="https://newgeneration-english.ru/" target="_blank" rel="noopener">Visit our website</a>
+</footer>
+</main>
+<script>
+const questions=[
+  {
+    "chapter": "The Rival Families",
+    "image": "scene1.webp",
+    "alt": "Two medieval nobles with rose badges",
+    "context": "Two powerful families wanted to rule England.",
+    "q": "What were they fighting for?",
+    "a": [
+      "The crown",
+      "A ship",
+      "A new city"
+    ],
+    "correct": 0,
+    "ex": "Both families wanted the power to rule England.",
+    "v": "crown = a symbol of royal power"
+  },
+  {
+    "chapter": "A Rival",
+    "image": "scene2.webp",
+    "alt": "A medieval town",
+    "context": "The two families wanted the same thing, so they were rivals.",
+    "q": "What is a rival?",
+    "a": [
+      "A close friend",
+      "Someone you compete with",
+      "A person visiting your home"
+    ],
+    "correct": 1,
+    "ex": "A rival competes with you for the same thing.",
+    "v": "rival = someone you compete with"
+  },
+  {
+    "chapter": "A Turning Point",
+    "image": "scene3.webp",
+    "alt": "A golden crown and medieval banners",
+    "context": "Henry won an important battle.",
+    "q": "What happened to Henry after the battle?",
+    "a": [
+      "He left England",
+      "He lost his crown",
+      "He became king"
+    ],
+    "correct": 2,
+    "ex": "Henry Tudor became King Henry VII.",
+    "v": "battle = a fight between armies"
+  },
+  {
+    "chapter": "A Royal Wedding",
+    "image": "scene4.webp",
+    "alt": "An imagined royal wedding",
+    "context": "Henry married a woman from the other family.",
+    "q": "Why was this marriage important?",
+    "a": [
+      "It helped bring the families together",
+      "It started a new war",
+      "It moved the capital to France"
+    ],
+    "correct": 0,
+    "ex": "The marriage helped unite the two rival families.",
+    "v": "unite = bring people or groups together"
+  },
+  {
+    "chapter": "The Tudor Rose",
+    "image": "scene5.webp",
+    "alt": "A red and white Tudor rose",
+    "context": "The Tudor rose brought the two rose symbols together.",
+    "q": "What colours are in the Tudor rose?",
+    "a": [
+      "Blue and yellow",
+      "Red and white",
+      "Green and purple"
+    ],
+    "correct": 1,
+    "ex": "The red and white rose represents the union of the two families.",
+    "v": "union = joining together"
+  }
+];
+let i=0, results=[], selected=null;
+const app=document.getElementById("app");
+const html=(s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* ───── Audio (edge-tts MP3s, silent fallback — no Web Speech) ───── */
+let _currentAudio=null, _currentBtn=null;
+function _resetBtn(){ if(_currentBtn){_currentBtn.classList.remove("is-playing"); _currentBtn=null;} }
+function stopAudio(){ if(_currentAudio){ try{_currentAudio.pause();}catch(e){} _currentAudio=null;} _resetBtn(); }
+function playClip(name,btn){
+  stopAudio();
+  const a=new Audio(`audio/${name}.mp3`);
+  a.preload="auto"; a.volume=1.0;
+  _currentAudio=a; _currentBtn=btn||null;
+  if(btn) btn.classList.add("is-playing");
+  const clear=()=>{ if(_currentAudio===a){ _currentAudio=null; _resetBtn(); } };
+  a.addEventListener("ended",clear,{once:true});
+  a.addEventListener("error",()=>{ console.warn("audio missing: "+name); clear(); },{once:true});
+  a.play().catch(err=>{ console.warn("audio play blocked: "+name,err); clear(); });
+}
+function listenBtn(clip,label){
+  return `<button class="listen" type="button" data-clip="${clip}" aria-label="Listen"><span class="ico" aria-hidden="true">🔊</span> ${label||"Listen"}</button>`;
+}
+// Delegate: single document-level handler for any .listen button
+document.addEventListener("click",(e)=>{
+  const b=e.target.closest(".listen"); if(!b) return;
+  const name=b.dataset.clip; if(!name) return;
+  // Toggle: if same clip playing → stop; else play
+  if(_currentBtn===b && _currentAudio && !_currentAudio.paused){ stopAudio(); return; }
+  playClip(name,b);
+});
+function cover(){stopAudio();app.innerHTML=`<section class="frame cover"><img class="hero-img" src="cover-art.webp" alt="A scarlet rose and an ivory rose crossed on an antique wooden table"><div class="cover-copy"><div class="label">An illustrated mini quiz</div><h1>The Wars<br>of the <span>Roses</span></h1><p class="sub">Two houses. One crown. Read a short story, then try five easy questions.</p><div class="meta"><span>5 questions</span><span>English only</span><span>Instant feedback</span><span>🔊 Voiced</span></div><div class="listen-row">${listenBtn("cover","Listen to intro")}</div><button class="mainbtn" id="start">Read the story</button></div></section>`;document.getElementById("start").onclick=story;}
+function story(){stopAudio();app.innerHTML=`<section class="frame story"><div class="art"><img src="scene1.webp" alt="The rival royal houses"><img src="scene3.webp" alt="A crown on a medieval landscape"><img src="scene4.webp" alt="Henry VII and Elizabeth of York at court"><img src="scene5.webp" alt="The Tudor rose"></div><div><div class="label">01 / The story</div><h2>Two houses. One crown.</h2><div class="listen-row">${listenBtn("story","Listen to the story")}</div><p>A long time ago in England, two powerful royal families wanted to rule the country. They were <b>rivals</b>: they both wanted the crown. Today, we remember the two families by the red rose and the white rose.</p><p>Henry Tudor won an important battle and became <b>King Henry VII</b>.</p><p>He married a woman from the other royal family. Their marriage helped bring the two families together. <b>The Tudor rose</b> combines a red and a white rose. It is a symbol of their union.</p><div class="wordline">RIVAL · CROWN · BATTLE · UNITE · UNION</div><div class="actions"><button class="smallbtn" id="backCover">Back to cover</button><button class="mainbtn" id="begin">Start the quiz</button></div></div></section>`;document.getElementById("backCover").onclick=cover;document.getElementById("begin").onclick=()=>{i=0;results=[];selected=null;question()};}
+function question(){stopAudio();const q=questions[i];app.innerHTML=`<section class="frame quest"><div class="scene"><img src="${q.image}" alt="${html(q.alt)}"><div class="caption">${html(q.chapter)}</div></div><div class="quizbody"><div class="progressrow"><span>QUESTION ${i+1} / ${questions.length}</span><span id="liveScore">Score: ${results.filter(Boolean).length}</span></div><div class="track" aria-label="Quiz progress">${questions.map((_,j)=>`<div class="step ${j<i?(results[j]?"done":"missed"):j===i?"current":""}"></div>`).join("")}</div><p class="context">${html(q.context)}</p><h2 tabindex="-1" id="question">${html(q.q)}</h2><div class="listen-row">${listenBtn("q"+(i+1)+"-ask","Hear question & options")}</div><div class="answers" role="group" aria-label="Choose one answer">${q.a.map((a,j)=>`<button class="choice" data-index="${j}"><span class="letter">${"ABC"[j]}</span><span>${html(a)}</span></button>`).join("")}</div><div id="feedback" aria-live="polite"></div><div class="actions"><button class="smallbtn" id="restart">Restart</button><button class="mainbtn" id="next" disabled>${i===questions.length-1?"See my result":"Next question"}</button></div></div></section>`;selected=null;app.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answer(+b.dataset.index));document.getElementById("restart").onclick=cover;document.getElementById("next").onclick=()=>{if(selected===null)return;i++;i===questions.length?finish():question()};document.getElementById("question").focus({preventScroll:true});}
+function answer(j){if(selected!==null)return;selected=j;const q=questions[i],good=j===q.correct;results.push(good);app.querySelectorAll(".choice").forEach((b,k)=>{b.disabled=true;if(k===q.correct){b.classList.add("correct");b.querySelector(".letter").textContent="✓"}else if(k===j){b.classList.add("wrong");b.querySelector(".letter").textContent="×"}});document.getElementById("liveScore").textContent="Score: "+results.filter(Boolean).length;const fb=document.getElementById("feedback");fb.className="feedback"+(good?"":" wrong");fb.innerHTML=`<b>${good?"Correct!":"Not quite — learn this:"}</b>${html(q.ex)}<br><span style="color:#655e51;font-size:13px">${html(q.v)}</span>${listenBtn("q"+(i+1)+"-fb","Hear explanation")}`;document.getElementById("next").disabled=false;document.getElementById("next").focus({preventScroll:true});}
+function finish(){stopAudio();const chime=new Audio("guitar.wav");chime.volume=.45;chime.play().catch(()=>{});const score=results.filter(Boolean).length;const clipName=score===5?"result-high":score>=3?"result-mid":"result-low";app.innerHTML=`<section class="frame result"><div><div class="label">Your royal result</div><div class="score">${score}<span style="font-size:34px;color:#7d7162"> / 5</span></div><h2>${score===5?"A true history detective!":score>=3?"Well played!":"Every story starts somewhere."}</h2><p class="context">You’ve learned about two rival families, a battle and the Tudor rose. Keep learning English through history.</p><div class="listen-row">${listenBtn(clipName,"Listen to feedback")}</div><div class="review"><b>Review your answers</b>${questions.map((q,j)=>`<p>${results[j]?"<span style='color:#26704d'>✓</span>":"<span style='color:#9c2730'>×</span>"} ${html(q.a[q.correct])} <i>— ${html(q.chapter)}</i></p>`).join("")}</div><button class="mainbtn" id="again">Play again</button><a class="lesson-link" href="https://newgeneration-english.ru/" target="_blank" rel="noopener">Explore more English lessons</a><p><a class="lesson-link" href="../">Play more mini games</a></p><details class="sources"><summary>History sources</summary><ul><li><a href="https://www.royal.uk/henry-vi" target="_blank" rel="noopener">The Royal Family — Henry VI</a></li><li><a href="https://www.royal.uk/richard-iii" target="_blank" rel="noopener">Richard III</a></li><li><a href="https://www.royal.uk/henry-vii?page=1" target="_blank" rel="noopener">Henry VII</a></li><li><a href="https://www.royal.uk/yorkists?page=1" target="_blank" rel="noopener">The Yorkists</a></li></ul>Illustrations are artistic reconstructions.</details></div><div class="result-art"><img src="scene5.webp" alt="The Tudor rose"></div></section>`;document.getElementById("again").onclick=()=>{i=0;results=[];question()};}
+cover();
+document.addEventListener("keydown",e=>{if(e.repeat||selected!==null)return;const j=["a","b","c"].indexOf(e.key.toLowerCase());if(j>=0&&app.querySelector(".choice"))answer(j)});
+</script>
+</body>
+</html>

@@ -472,7 +472,7 @@
           <h3>Профиль</h3>
           <div class="cab-card-row"><span class="cab-row-label">Имя</span><span class="cab-row-value">${_esc(student.name)}</span></div>
           ${student.level ? `<div class="cab-card-row"><span class="cab-row-label">Уровень</span><span class="cab-row-value">${_esc(student.level)}</span></div>` : ""}
-          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(student.format)}</span></div>` : ""}
+          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(_formatLabel(student.format))}</span></div>` : ""}
           ${student.duration ? `<div class="cab-card-row"><span class="cab-row-label">Длительность</span><span class="cab-row-value">${_esc(student.duration)}</span></div>` : ""}
           ${goal}
           ${parent}
@@ -789,7 +789,7 @@
       return `
       <tr${vacationClass}>
         <td>${_esc(s.name)}${vacationBadge}</td>
-        <td>${_esc(s.format || "—")}</td>
+        <td>${_esc(_formatLabel(s.format) || "—")}</td>
         <td data-schedule-for="${_esc(s.id)}">${_esc(s.schedule || "—")}</td>
         <td title="${_esc(s.parent_name || "")}">${_esc(_shortParent(s.parent_name, s.is_adult))}</td>
         <td>${s.price_per_lesson ? _esc(s.price_per_lesson) + " ₽" : "—"}</td>
@@ -1406,7 +1406,10 @@
     const byYm = new Map();
     (Array.isArray(lessons) ? lessons : []).forEach(l => {
       if (!l || !l.date) return;
-      const ym = String(l.date).slice(0, 7);
+      // `_ym` is an explicit grouping key (e.g. from pkg.month) that lets
+      // overflow lessons stay in the package they belong to — a Nov lesson
+      // physically dated 2026-12-01 still renders under "Ноябрь 2026".
+      const ym = (l._ym && typeof l._ym === "string") ? l._ym : String(l.date).slice(0, 7);
       if (!byYm.has(ym)) byYm.set(ym, []);
       byYm.get(ym).push(l);
     });
@@ -1519,6 +1522,12 @@
         const cbContent = isDone ? "✓" : "";
         hwChip = chip + `<span class="${cbCls}" ${cbAttrs}>${cbContent}</span>`;
       }
+      // Pre-lesson material: when there's no homework but the lesson has an interactive URL
+      // (e.g. a trial diagnostic), show it in the HW column as a passive link — no checkbox.
+      if (!hwChip && l.interactive_url) {
+        const matTitle = l.interactive_title || "Материал урока";
+        hwChip = `<a class="cab-lesson-hw" href="${_esc(l.interactive_url)}" target="_blank" rel="noreferrer" title="Материал к уроку · откроется в новой вкладке">📖 ${_esc(matTitle)}</a>`;
+      }
       return `
         <li class="cab-lesson-row ${rowClass}">
           ${num}
@@ -1601,11 +1610,15 @@
     }
 
     // Present the archive as calendar months, even when stored in separate packages.
+    // Overflow lessons keep their package's month via _ym so Nov's 01.12 stays in Nov.
     const archiveByKey = new Map();
     archivedPackages.forEach(pkg => {
+      const pkgYm = (pkg && typeof pkg.month === "string" && /^\d{4}-\d{2}$/.test(pkg.month)) ? pkg.month : null;
       (pkg.lessons || []).forEach(lesson => {
         const key = _lessonArchiveKey(lesson);
-        if (!archiveByKey.has(key)) archiveByKey.set(key, lesson);
+        if (archiveByKey.has(key)) return;
+        const tagged = pkgYm ? Object.assign({}, lesson, { _ym: pkgYm }) : lesson;
+        archiveByKey.set(key, tagged);
       });
     });
     const archiveMonths = _groupLessonsByMonth(Array.from(archiveByKey.values()));
@@ -1919,6 +1932,22 @@
     try {
       const r = await _sbCall("contract-signed-url", { pin: pin, contract_id: contractId });
       if (!r || !r.url) throw new Error("no signed url");
+      // Private storage returns HTML as plain text. Isolate document markup from the PIN session.
+      if (mime === "text/html" && w && !w.closed) {
+        const response = await fetch(r.url, { cache: "no-store", credentials: "omit" });
+        if (!response.ok) throw new Error("Документ недоступен");
+        const html = await response.text();
+        w.opener = null;
+        w.document.title = "Документ · New Generation English";
+        const frame = w.document.createElement("iframe");
+        frame.setAttribute("sandbox", "");
+        frame.referrerPolicy = "no-referrer";
+        frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+        frame.title = "Документ";
+        frame.srcdoc = html;
+        w.document.body.appendChild(frame);
+        return;
+      }
       if (w && !w.closed) {
         w.location = r.url;
       } else {
@@ -2124,7 +2153,7 @@
           <h3>Ученик</h3>
           <div class="cab-card-row"><span class="cab-row-label">Имя</span><span class="cab-row-value">${_esc(student.name)}</span></div>
           ${student.level ? `<div class="cab-card-row"><span class="cab-row-label">Уровень</span><span class="cab-row-value">${_esc(student.level)}</span></div>` : ""}
-          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(student.format)}</span></div>` : ""}
+          ${student.format ? `<div class="cab-card-row"><span class="cab-row-label">Формат</span><span class="cab-row-value">${_esc(_formatLabel(student.format))}</span></div>` : ""}
           ${student.goal ? `<div class="cab-card-row"><span class="cab-row-label">Цель</span><span class="cab-row-value">${_esc(student.goal)}</span></div>` : ""}
         </article>
 
@@ -2140,6 +2169,7 @@
 
         <article class="cab-card cab-pay-card">
           <h3>💳 Оплата</h3>
+          ${_privateFileButtons(student, "invoice")}
           ${student.price_per_lesson ? `<div class="cab-card-row"><span class="cab-row-label">Цена занятия</span><span class="cab-row-value">${_esc(student.price_per_lesson)} ₽</span></div>` : ""}
           ${student.payment_status ? `<div class="cab-card-row"><span class="cab-row-label">Статус</span><span class="cab-row-value ${_isPaidStatus(student.payment_status) ? "cab-row-value--paid" : ""}">${_esc(student.payment_status)}</span></div>` : ""}
           <div class="cab-pay-btns">
@@ -2252,6 +2282,36 @@
     return html;
   }
 
+  function _privateFileButtons(student, kind, label) {
+    const docs = (window.NGE_DATA || {}).contracts;
+    if (!Array.isArray(docs) || !getSession()?.pin) return "";
+    const files = docs.filter(d => d.student_id === student.id && d.doc_type === kind &&
+      ["application/pdf", "text/html"].includes(d.mime_type) &&
+      (!label || (d.original_filename || '').split(".")[0].toLowerCase() === label.toLowerCase()));
+    if (!files.length) return "";
+    return '<div class="cab-pay-btns">' + files.map(file => {
+      const name = label ? (file.mime_type === "application/pdf" ? "PDF" : "HTML") : file.original_filename;
+      return `<button class="cab-contract-link" type="button" data-vault-action="open"
+        data-vault-slug="${_esc(student.id)}" data-vault-cid="${_esc(file.id)}"
+        data-vault-mime="${_esc(file.mime_type)}">${_esc(name)}</button>`;
+    }).join("") + "</div>";
+  }
+
+  /* Translate internal `format` codes to a human-readable Russian label.
+     `individual` was being shown raw in both cabinet views. */
+  function _formatLabel(raw) {
+    if (!raw) return "";
+    const m = {
+      "individual": "Индивидуально",
+      "pair": "Парный",
+      "group": "Мини-группа",
+      "mini-group": "Мини-группа",
+      "trial": "Пробный",
+      "corp": "Корпоративный"
+    };
+    return m[String(raw).toLowerCase()] || raw;
+  }
+
   function _renderReportsCard(student, reports, payment) {
     /* Родителю показываем ТОЛЬКО отчёты со статусом "sent".
        Драфты ("ready to send", "source imported", "draft") видит только учитель в Notion. */
@@ -2262,6 +2322,17 @@
     const currentMonth = _currentMonthLabel();
 
     if (studentReports.length === 0) {
+      // For a brand-new or trial-only student (no completed lessons recorded) — don't display a placeholder that implies a report is already being prepared.
+      const completedCount = ((window.NGE_DATA && window.NGE_DATA.lessons) || []).filter(l => l.student_id === student.id && l.status === "completed").length;
+      const hasHistory = completedCount > 0 || (Array.isArray(student.archived_packages) && student.archived_packages.length > 0);
+      if (!hasHistory) {
+        return `
+          <article class="cab-card">
+            <h3>Отчёты</h3>
+            <p style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-3);">Отчёты появятся после первых занятий.</p>
+          </article>
+        `;
+      }
       return `
         <article class="cab-card">
           <h3>Отчёты</h3>
@@ -2287,7 +2358,7 @@
           <div class="cab-report-title">${_esc(r.title || r.type)}</div>
           <div class="cab-report-meta">${_esc(r.month_label || r.month || "")} · ${_esc(r.type || "")}</div>
         </div>
-        <button class="cab-action-btn cab-action-btn--primary" type="button" data-action="open-report" data-student="${_esc(student.id)}" data-report="${_esc(r.id)}"${dataUrl}>📄 Открыть отчёт</button>
+        ${_privateFileButtons(student, "report", "Отчёт · " + r.month_label) || `<button class="cab-action-btn cab-action-btn--primary" type="button" data-action="open-report" data-student="${_esc(student.id)}" data-report="${_esc(r.id)}"${dataUrl}>📄 Открыть отчёт</button>`}
       </div>
     `;
     }).join("");
@@ -2297,7 +2368,7 @@
         <h3>Отчёты</h3>
         ${rows}
         <p style="margin-top: 12px; font-size: 11.5px; color: var(--text-3); line-height: 1.55;">
-          Кнопка откроет отчёт в новом окне в формате PDF. Для сохранения: <kbd>Ctrl/⌘ + P</kbd> → «Сохранить как PDF».
+          Отчёт откроется в новом окне. Для сохранения: <kbd>Ctrl/⌘ + P</kbd> → «Сохранить как PDF».
         </p>
       </article>
     `;
@@ -2394,7 +2465,7 @@
   <div class="doc-meta">
     ${report ? `<div class="meta-item"><span class="meta-label">Месяц</span><span class="meta-value">${_esc(monthLabel)}</span></div>` : ""}
     ${student.level ? `<div class="meta-item"><span class="meta-label">Уровень</span><span class="meta-value">${_esc(student.level)}</span></div>` : ""}
-    ${student.format ? `<div class="meta-item"><span class="meta-label">Формат</span><span class="meta-value">${_esc(student.format)}</span></div>` : ""}
+    ${student.format ? `<div class="meta-item"><span class="meta-label">Формат</span><span class="meta-value">${_esc(_formatLabel(student.format))}</span></div>` : ""}
     ${student.schedule ? `<div class="meta-item"><span class="meta-label">Расписание</span><span class="meta-value">${_esc(student.schedule)}</span></div>` : ""}
     ${report && report.recipient ? `<div class="meta-item"><span class="meta-label">Кому</span><span class="meta-value">${_esc(report.recipient)}</span></div>` : ""}
   </div>
