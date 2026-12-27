@@ -1365,6 +1365,18 @@
   }
 
   function _studentActivePackage(student) {
+    // Lyubaeva: January contains unconfirmed placeholders, not an active schedule.
+    // Keep the reconciled December calendar in front without changing billing data.
+    if (student && student.id === "aleksandra-lyubaeva" && student.subscription_month === "2027-01" &&
+        student.payment_status !== "Оплачено" && !Number(student.lessons_used_this_month)) {
+      const all = Array.isArray(student.lessons) ? student.lessons : [];
+      const december = all.filter(l => l.date && l.date.startsWith("2026-12") && l.status !== "cancelled");
+      const january = all.filter(l => l.date && l.date.startsWith("2027-01"));
+      if (december.length === 10 && december.every(l => l.status === "completed") && !january.some(l => l.status === "completed")) {
+        return { month: "2026-12", spanStart: "2026-12-01", spanEnd: "2026-12-31",
+          lessonDates: december.map(l => l.date), total: 10, used: 10, calendarOnly: true, futureLessons: january };
+      }
+    }
     const active = student && student.active_package && typeof student.active_package === "object"
       ? student.active_package
       : {};
@@ -1661,10 +1673,10 @@
 
     /* Будущий план (future_plan_lessons + future_plan_label) — свёрнутая секция,
        для показа последующих месяцев без загромождения текущей таблицы. */
-    const futurePlanLessons = Array.isArray(student.future_plan_lessons) ? student.future_plan_lessons : [];
+    const futurePlanLessons = active.futureLessons || (Array.isArray(student.future_plan_lessons) ? student.future_plan_lessons : []);
     let futurePlanTable = "";
     if (futurePlanLessons.length) {
-      const futureLabel = student.future_plan_label || "План на будущее";
+      const futureLabel = active.calendarOnly ? "Январь 2027 · неподтверждённый будущий план (даты требуют согласования)" : (student.future_plan_label || "План на будущее");
       const futureRows = _renderArchiveRows(futurePlanLessons);
       futurePlanTable = `
         <details class="cab-card cab-card--wide cab-card--future" style="margin-top:12px">
@@ -1841,7 +1853,7 @@
 
   function _renderAbonementCard(student, opts) {
     opts = opts || {};
-    const studentView = !!opts.studentView; // в кабинете ребёнка — скрываем деньги (не весь блок)
+    const studentView = !!opts.studentView || _studentActivePackage(student).calendarOnly; // Calendar-only view does not reassign package charges.
     // Суммы (price, pkg, payment_status) у детей не показываем, но количество уроков — да.
     // Ранее весь блок скрывался; теперь показываем прогресс/осталось/расписание.
     const active = _studentActivePackage(student);
@@ -1858,7 +1870,7 @@
 
     return `
       <article class="cab-card cab-abonement">
-        <h3>Абонемент · ${_esc(month)}</h3>
+        <h3>${active.calendarOnly ? "Учёт занятий" : "Абонемент"} · ${_esc(month)}</h3>
         ${total ? `
           <div class="cab-abonement-progress">
             <div class="cab-abonement-bar">
