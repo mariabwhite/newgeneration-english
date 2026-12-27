@@ -1703,7 +1703,21 @@
   /* ---------- homework card (student view, 3rd module) ---------- */
   function _renderHomeworkCard(student) {
     const lessons = Array.isArray(student.lessons) ? student.lessons : [];
-    const hwLessons = lessons.filter(l => l && l.homework);
+    const archived = (student.archived_packages || []).flatMap(p => Array.isArray(p.lessons) ? p.lessons : []);
+    const hwByLesson = new Map();
+    archived.concat(lessons).forEach(l => {
+      if (!l || !l.date || !l.homework) return;
+      const key = _lessonArchiveKey(l);
+      const previous = hwByLesson.get(key);
+      const modules = new Map();
+      [previous, l].filter(Boolean).forEach(item => {
+        const hw = item.homework || {};
+        const list = Array.isArray(hw.modules) && hw.modules.length ? hw.modules : (hw.module_url ? [{url: hw.module_url, title: hw.module_title}] : []);
+        list.forEach(m => { if (m && m.url) modules.set(m.url, m); });
+      });
+      hwByLesson.set(key, Object.assign({}, previous || {}, l, {homework: Object.assign({}, previous && previous.homework || {}, l.homework, {modules: Array.from(modules.values())})}));
+    });
+    const hwLessons = Array.from(hwByLesson.values());
 
     if (!hwLessons.length) {
       return `
@@ -1774,6 +1788,7 @@
 
     const pendingHtml = pending.length
       ? pending.slice(0, 3).map(e => _hwItem(e, false)).join("")
+        + (pending.length > 3 ? '<details class="cab-hw-done-list"><summary>Ещё заданий · ' + (pending.length - 3) + '</summary>' + pending.slice(3).map(e => _hwItem(e, false)).join("") + "</details>" : "")
       : '<p class="cab-hw-allgreen">🎉 Все домашки сделаны — молодец!</p>';
 
     const doneHtml = done.length
@@ -1877,7 +1892,7 @@
       const isPaid = (p.status || "").toLowerCase() === "paid";
       const statusHtml = isPaid
         ? `<span class="cab-pay-status cab-pay-status--ok">✅ Оплачено</span>`
-        : `<span class="cab-pay-status cab-pay-status--pending">⏳ ${_esc(p.status || "ожидает")}</span>`;
+        : `<span class="cab-pay-status cab-pay-status--pending">⏳ ${_esc(({unpaid: "Ожидает оплату", pending: "Ожидает оплату", overdue: "Ожидает оплату"})[String(p.status || "").toLowerCase()] || p.status || "Ожидает оплату")}</span>`;
       return `
         <tr>
           <td class="cab-pay-month"><b>${_esc(p.month || "")}</b></td>
@@ -2300,7 +2315,7 @@
   /* Soften internal report `type` labels. For adult students "parent report"
      reads wrong; use a neutral "отчёт" form everywhere. */
   function _reportTypeLabel(raw, student) {
-    const key = String(raw || "").toLowerCase();
+    const key = String(raw || "").toLowerCase().replace(/\s+/g, "_");
     const m = {
       "parent_report": "отчёт",
       "student_report": "отчёт",
