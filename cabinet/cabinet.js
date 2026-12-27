@@ -2416,7 +2416,7 @@
       <p><em>Методический отчёт за ${_esc(monthLabel)} ещё в работе. Это техническая выгрузка профиля.</em></p>
     `;
 
-    const reportType = report && report.type === "student report" ? "Student" : "Parent";
+    const reportType = (student && student.is_adult) || (report && report.type && /student/i.test(String(report.type))) ? "Student" : "Parent";
     const kicker = "Monthly Report · " + reportType;
     const heroTitle = student.name;
     const heroSub = report
