@@ -1368,11 +1368,11 @@
     // Lyubaeva: January contains unconfirmed placeholders, not an active schedule.
     // Keep the reconciled December calendar in front without changing billing data.
     if (student && student.id === "aleksandra-lyubaeva" && student.subscription_month === "2027-01" &&
-        student.payment_status !== "Оплачено" && !Number(student.lessons_used_this_month)) {
+        student.payment_status !== "Оплачено") {
       const all = Array.isArray(student.lessons) ? student.lessons : [];
       const december = all.filter(l => l.date && l.date.startsWith("2026-12") && l.status !== "cancelled");
-      const january = all.filter(l => l.date && l.date.startsWith("2027-01"));
-      if (december.length === 10 && december.every(l => l.status === "completed") && !january.some(l => l.status === "completed")) {
+      const january = all.filter(l => l.date && l.date.startsWith("2027-01") && l.status === "planned");
+      if (december.length === 10 && december.every(l => l.status === "completed") && !all.some(l => l.date && l.date.startsWith("2027-01") && l.status === "completed")) {
         return { month: "2026-12", spanStart: "2026-12-01", spanEnd: "2026-12-31",
           lessonDates: december.map(l => l.date), total: 10, used: 10, calendarOnly: true, futureLessons: january };
       }
@@ -1495,7 +1495,7 @@
     const nextPlanned = monthLessons.find(l => l.status === "planned");
     const completedToday = monthLessons.some(l => l.status === "completed" && l.date === todayISO);
     const todayLesson = !completedToday && nextPlanned && nextPlanned.date === todayISO ? nextPlanned : null;
-    const rows = monthLessons.map(l => {
+    const rows = monthLessons.map((l, index) => {
       const badge = flexibleSchedule && l.status === "planned"
         ? (l === todayLesson
           ? { cls: "is-today", label: "сегодня" }
@@ -1505,7 +1505,7 @@
       const dateStr = _formatLessonDate(l.date);
       const dow = _dowFromISO(l.date);
       const timeStr = _lessonTimeValue(l);
-      const num = l.num ? `<span class="cab-lesson-num">${_esc(l.num)}</span>` : "";
+      const num = active.calendarOnly ? `<span class="cab-lesson-num">${index + 1}</span>` : (l.num ? `<span class="cab-lesson-num">${_esc(l.num)}</span>` : "");
       const topicText = l.topic && l.topic.trim()
         ? `<span class="cab-lesson-topic">${_esc(l.topic)}</span>`
         : `<span class="cab-lesson-topic cab-lesson-topic--empty">—</span>`;
@@ -1662,7 +1662,7 @@
         return `
           <li class="cab-lesson-row ${badge.cls}">
             ${num}
-            <span class="cab-lesson-date">${dateStr} · ${dow}${timeStr ? " · " + _esc(timeStr) : ""}</span>
+            <span class="cab-lesson-date">${opts && opts.undated ? "Дата уточняется" : dateStr + " · " + dow + (timeStr ? " · " + _esc(timeStr) : "")}</span>
             <span class="cab-lesson-topic-wrap">${topicText}</span>
             <span class="cab-lesson-hw-cell">${linkHtml || '<span class="cab-lesson-hw-empty">—</span>'}</span>
             <span class="cab-lesson-badge">${badge.label}</span>
@@ -1677,7 +1677,7 @@
     let futurePlanTable = "";
     if (futurePlanLessons.length) {
       const futureLabel = active.calendarOnly ? "Январь 2027 · неподтверждённый будущий план (даты требуют согласования)" : (student.future_plan_label || "План на будущее");
-      const futureRows = _renderArchiveRows(futurePlanLessons);
+      const futureRows = _renderArchiveRows(futurePlanLessons, { undated: active.calendarOnly });
       futurePlanTable = `
         <details class="cab-card cab-card--wide cab-card--future" style="margin-top:12px">
           <summary style="cursor:pointer;font-family:var(--display,'Unbounded',sans-serif);font-weight:800;font-size:16px;padding:6px 0;opacity:.8">🗓 ${_esc(futureLabel)}</summary>
@@ -1853,12 +1853,12 @@
 
   function _renderAbonementCard(student, opts) {
     opts = opts || {};
-    const studentView = !!opts.studentView || _studentActivePackage(student).calendarOnly; // Calendar-only view does not reassign package charges.
+    const studentView = !!opts.studentView; // Billing progress stays separate from the December calendar.
     // Суммы (price, pkg, payment_status) у детей не показываем, но количество уроков — да.
     // Ранее весь блок скрывался; теперь показываем прогресс/осталось/расписание.
     const active = _studentActivePackage(student);
-    const total = active.total;
-    const used = active.used || 0;
+    const total = active.calendarOnly ? student.lessons_in_package : active.total;
+    const used = active.calendarOnly ? Number(student.lessons_used_this_month || 0) : (active.used || 0);
     const remaining = total ? Math.max(total - used, 0) : null;
     const month = _activePackageLabel(active, false);
     const pkg = student.monthly_package;
@@ -1870,7 +1870,7 @@
 
     return `
       <article class="cab-card cab-abonement">
-        <h3>${active.calendarOnly ? "Учёт занятий" : "Абонемент"} · ${_esc(month)}</h3>
+        <h3>${active.calendarOnly ? "Следующий пакет · начат 24 декабря" : "Абонемент · " + _esc(month)}</h3>
         ${total ? `
           <div class="cab-abonement-progress">
             <div class="cab-abonement-bar">
@@ -2577,6 +2577,10 @@
 
   window.NGECabinet = {
     loadData,
+    getCalendarView: function (student) {
+      if (!_studentActivePackage(student).calendarOnly) return student;
+      return Object.assign({}, student, {lessons: (student.lessons || []).filter(l => !l.date || !l.date.startsWith("2027-01"))});
+    },
     getSession,
     setSession,
     clearSession,
@@ -2599,3 +2603,4 @@
     wireSignOutButton,
   };
 })();
+
