@@ -2297,6 +2297,20 @@
     }).join("") + "</div>";
   }
 
+  /* Soften internal report `type` labels. For adult students "parent report"
+     reads wrong; use a neutral "отчёт" form everywhere. */
+  function _reportTypeLabel(raw, student) {
+    const key = String(raw || "").toLowerCase();
+    const m = {
+      "parent_report": "отчёт",
+      "student_report": "отчёт",
+      "adult_report": "отчёт",
+      "monthly_report": "отчёт",
+      "progress_report": "отчёт"
+    };
+    return m[key] || raw || "";
+  }
+
   /* Translate internal `format` codes to a human-readable Russian label.
      `individual` was being shown raw in both cabinet views. */
   function _formatLabel(raw) {
@@ -2356,7 +2370,7 @@
       <div class="cab-report-row">
         <div>
           <div class="cab-report-title">${_esc(r.title || r.type)}</div>
-          <div class="cab-report-meta">${_esc(r.month_label || r.month || "")} · ${_esc(r.type || "")}</div>
+          <div class="cab-report-meta">${_esc(r.month_label || r.month || "")} · ${_esc(_reportTypeLabel(r.type, student))}</div>
         </div>
         ${_privateFileButtons(student, "report", "Отчёт · " + r.month_label) || `<button class="cab-action-btn cab-action-btn--primary" type="button" data-action="open-report" data-student="${_esc(student.id)}" data-report="${_esc(r.id)}"${dataUrl}>📄 Открыть отчёт</button>`}
       </div>
