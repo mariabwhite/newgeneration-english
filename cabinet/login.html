@@ -55,6 +55,7 @@
     </div>
 
     <form id="emailForm" autocomplete="off">
+      <label id="deviceOption" hidden><input type="checkbox" id="useDevice">Преподаватель · настроить быстрый вход</label>
       <input id="emailInput" type="email" placeholder="ваш email" maxlength="120" required>
       <button type="submit">Прислать ссылку для входа</button>
       <div class="cab-login-error" id="emailError" style="display:none">—</div>
@@ -106,9 +107,9 @@
 </main>
 
 <script>(function(){try{localStorage.removeItem("nge_session_v2");for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&k.indexOf("nge_data_cache_")===0)sessionStorage.removeItem(k);}}catch(_){}})();</script>
-<script src="./data.js?v=2026122603"></script>
-<script src="./cabinet.js?v=2026122705"></script>
-<script src="./supabase-client.js?v=1"></script>
+<script src="./data.js?v=2026122808"></script>
+<script src="./cabinet.js?v=2026122808"></script>
+<script src="./supabase-client.js?v=2"></script>
 <script>
   (function () {
     var btn = document.getElementById("themeToggle");
@@ -299,12 +300,15 @@
     btn.textContent = "Отправляю…";
     try {
       var redirectTo = location.origin + location.pathname.replace(/[^\/]+$/, "") + "auth-callback.html";
-      var res = await window.NGESupa.sendMagicLink(emailEl.value.trim(), redirectTo);
+      var res = document.getElementById("useDevice").checked ?
+        await (await window.NGESupa.deviceClient()).auth.signInWithOtp({email:emailEl.value.trim(),
+          options:{shouldCreateUser:false,emailRedirectTo:redirectTo+"?device=1"}}) :
+        await window.NGESupa.sendMagicLink(emailEl.value.trim(), redirectTo);
       if (res && res.error) throw res.error;
-      okEl.style.display = "";
+      okEl.style.display = "block";
     } catch (err) {
       errEl.textContent = "Ошибка: " + (err && err.message ? err.message : err);
-      errEl.style.display = "";
+      errEl.style.display = "block";
     } finally {
       btn.disabled = false;
       btn.textContent = "Прислать ссылку для входа";
@@ -320,5 +324,6 @@
     <p data-ru="Услуги оказываются в формате индивидуальных занятий и не являются лицензируемой образовательной деятельностью в соответствии с Федеральным законом № 273-ФЗ «Об образовании в Российской Федерации»." data-en="Services are provided as individual tutoring sessions and do not constitute licensed educational activity under Federal Law No. 273-FZ.">Услуги оказываются в формате индивидуальных занятий и не являются лицензируемой образовательной деятельностью в соответствии с Федеральным законом № 273-ФЗ «Об образовании в Российской Федерации».</p>
   </div>
 </footer>
+<script src="./teacher-device.js?v=1" defer></script>
 </body>
 </html>

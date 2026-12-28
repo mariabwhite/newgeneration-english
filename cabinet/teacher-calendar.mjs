@@ -45,7 +45,19 @@ export function mountTeacherCalendar(container, api) {
     }
     return result;
   }
-  const rpc = payload=>request("/rest/v1/rpc/nge_teacher_calendar",payload);
+  const rpc = payload=>api.device ? requestDevice(payload) : request("/rest/v1/rpc/nge_teacher_calendar",payload);
+  async function requestDevice(payload){
+    const v=generation;
+    const res=await fetch("/api/teacher-device/calendar",{method:"POST",mode:"same-origin",redirect:"error",cache:"no-store",
+      headers:{"Content-Type":"application/json","X-NGE-Device":"1"},body:JSON.stringify(payload)});
+    if(v!==generation)throw Error("closed");
+    if(!res.ok){
+      if(res.status!==409){clear();location.replace("./login.html");}
+      throw Error("calendar");
+    }
+    return res.json();
+  }
+  if(api.device){login.hidden=hint.hidden=true;rows=api.initial;render();}
   async function run(task) {
     if (busy) return;
     busy = true;
@@ -123,7 +135,7 @@ export function mountTeacherCalendar(container, api) {
         el("span",{},row.topic || "Урок"),!row.linked?el("small",{},"Без абонемента · без списания"):null),controls));
     }
     body.replaceChildren(div("cal-bar",filter,el("b",{},"Уроков: "+visible.length),
-      button("Обновить",()=>run(refresh)),button("Закрыть календарь",clear)),
+      button("Обновить",()=>run(refresh)),button("Закрыть календарь",api.device ? ()=>location.replace("./login.html") : clear)),
       visible.length?list:el("p",{},"Запланированных уроков нет."));
   }
 }

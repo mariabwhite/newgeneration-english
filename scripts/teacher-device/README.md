@@ -1,0 +1,18 @@
+# Teacher device unlock / staging only
+
+Base 8c3b00f5. Replaces the earlier prototype. This path opens the existing planned lesson calendar only. No legacy teacher_password, roster, reports, private files or all-data fallback. Existing standard login remains separate. No refresh grants. Session ends at the access JWT expiry even if the device cookie could otherwise last seven days. Unlock lasts at most 15 minutes. Five failed PINs require a fresh session. The sixth call cannot check a PIN. Thirty operations per session per minute, including status checks.
+
+## Local verification from repository root
+npm ci --ignore-scripts --prefix scripts/teacher-device
+node --test scripts/teacher-device/test.mjs scripts/teacher-device/integration.mjs
+python scripts/teacher-device/browser.py
+python scripts/teacher-device/pkce.py
+
+Node 24, Playwright Python and Chrome. SQL tests use PGlite with synthetic auth tables and a restricted DB role. HTTP Auth and PostgREST responses are fixtures. PGlite serializes transactions. Test simultaneous separate PostgreSQL connections in staging. The SDK test uses the pinned UMD from the npm lock and intercepts all browser requests. Never use real credentials for fixture tests.
+
+## Integration gate
+1. Use a separate Supabase staging project with the existing profiles, auth.users, auth.sessions and reviewed scripts/teacher-calendar.sql RPC plus its transition dependency. Confirm teachers cannot self-assign profile roles, confirm the expected UUID, OTP AMR and session revocation semantics. Configure the exact HTTPS callback /cabinet/auth-callback.html?device=1 in Auth redirect allowlist. Use staging URL and publishable key in the staging build of supabase-client.js. Confirm no production URL in staging requests. Pin audited SDK before release.
+2. Run up.sql once as migration owner in staging only. Provision a dedicated restricted LOGIN inheriting only nge_device_api, no superuser or bypassrls. Grant CONNECT if required. Bind a TLS Hyperdrive connection with query caching disabled as NGE_DEVICE_DB. No service key. Schedule owner cleanup DELETE FROM nge_device.state WHERE expires < now() - interval '1 day'. Keep schema outside PostgREST exposed schemas.
+3. Use Pages staging with nodejs_compat, current compatibility date and the existing middleware. Install dependencies in build before bundling functions. Package static site from a separate allowlisted output directory excluding scripts, node_modules, functions, SQL and dotfiles. Verify route /api/teacher-device/:action reaches the function behind existing gates and cannot be cached. Apply an ingress body limit of 1 KiB and a rate limit by source IP before Auth, e.g. 60/minute. Disable request body, cookie and authorization logging and framing. Never cache authenticated pages or let a service worker cache their responses.
+4. Set staging-only NGE_DEVICE_ORIGIN (exact HTTPS origin without slash), NGE_DEVICE_URL (matching Supabase origin), NGE_DEVICE_ANON (publishable key), NGE_DEVICE_TEACHER_ID (verified UUID), NGE_DEVICE_PEPPER (secret, independent random 32 bytes encoded base64). Set NGE_DEVICE_ENABLED=staging last. No production flag in this patch.
+5. Check first login in the same browser profile via the teacher checkbox and email. Follow the link, confirm PIN twice, unlock, then check list, refresh, revision conflicts and transitions on disposable lessons. Check missing cookie, role removal, revoke, wrong origin, token expiry, lock, logout, simultaneous tabs, stale JWT after logout, back navigation and concurrent failures. Check both family roles. No release until these pass and the Pages bundle, headers and Supabase policies have been reviewed.

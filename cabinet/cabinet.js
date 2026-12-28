@@ -132,6 +132,14 @@
   }
 
   async function signOut() {
+    if (getSession()?.deviceUnlock) {
+      try {
+        const response = await fetch("/api/teacher-device/logout", {
+          method:"POST", mode:"same-origin", redirect:"error", headers:{"X-NGE-Device":"1"}
+        });
+        if (!response.ok) throw Error();
+      } catch { alert("Сервер не подтвердил выход. Закройте браузер и отзовите сессию."); }
+    }
     clearSession();
     if (typeof window.NGE_DATA_INVALIDATE === "function") window.NGE_DATA_INVALIDATE();
     if (window.localLessonClient) {
