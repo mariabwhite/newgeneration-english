@@ -31,7 +31,7 @@
   <div class="err" id="err" style="display:none"></div>
 </div>
 
-<script src="./supabase-client.js?v=1"></script>
+<script src="./supabase-client.js?v=2"></script>
 <script>
 (async function () {
   var titleEl = document.getElementById("title");
@@ -52,6 +52,21 @@
 
     // detectSessionInUrl: true в клиенте → токены из URL автоматически
     // подхватываются при первом обращении к auth.
+    const params = new URLSearchParams(location.search);
+    if (params.get("device")==="1") {
+      const code=params.get("code");
+      history.replaceState(null,"",location.pathname);
+      const device=await window.NGESupa.deviceClient();
+      const result=await device.auth.exchangeCodeForSession(code);
+      const jwt=result.data?.session?.access_token;
+      if (!jwt) return fail("Повторите вход по почте");
+      const res=await fetch("/api/teacher-device/exchange",{method:"POST",mode:"same-origin",
+        redirect:"error",cache:"no-store",headers:{"X-NGE-Device":"1",Authorization:"Bearer "+jwt}});
+      if (!res.ok) return fail("Не удалось подтвердить вход преподавателя");
+      localStorage.removeItem("nge_session_v2");
+      location.replace("./login.html");
+      return;
+    }
     var client = await window.NGESupa.getClient();
 
     // Подождём пока сессия определится

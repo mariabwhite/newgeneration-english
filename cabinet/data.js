@@ -238,6 +238,23 @@
         return EMPTY;
       }
     }
+    if (readSession()?.deviceUnlock) {
+      if (!location.pathname.endsWith("/teacher.html")) return EMPTY;
+      try {
+        const response = await fetch("/api/teacher-device/data", {
+          method:"POST", mode:"same-origin", redirect:"error", cache:"no-store",
+          headers:{"X-NGE-Device":"1"}
+        });
+        if (!response.ok) throw Error();
+        const result = await response.json();
+        if (!Array.isArray(result.students)) throw Error();
+        return window.NGE_DATA = _prepareData(result);
+      } catch {
+        localStorage.removeItem(SESSION_KEY);
+        location.replace("./login.html");
+        return EMPTY;
+      }
+    }
     // 1) Быстрый путь: свежий кэш в sessionStorage
     const cached = readCache();
     if (cached) {

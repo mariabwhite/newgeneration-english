@@ -3,7 +3,7 @@
  const session=()=>JSON.parse(localStorage.getItem('nge_session_v2')||'null');
  const user=session();
  const lesson=location.pathname.startsWith('/lingua-boost-lab/');
- if(!user||!['teacher','student','family','parent'].includes(user.role)){
+ if(!user||user.deviceUnlock||!['teacher','student','family','parent'].includes(user.role)){
    if(lesson)document.addEventListener("DOMContentLoaded",()=>{
      const link=document.createElement('a');
      link.className='lesson-cabinet-link';link.href='/cabinet/';link.textContent='Войти в кабинет';

@@ -132,6 +132,14 @@
   }
 
   async function signOut() {
+    if (getSession()?.deviceUnlock) {
+      try {
+        const response = await fetch("/api/teacher-device/logout", {
+          method:"POST", mode:"same-origin", redirect:"error", headers:{"X-NGE-Device":"1"}
+        });
+        if (!response.ok) throw Error();
+      } catch { alert("Сервер не подтвердил выход. Закройте браузер и отзовите сессию."); }
+    }
     clearSession();
     if (typeof window.NGE_DATA_INVALIDATE === "function") window.NGE_DATA_INVALIDATE();
     if (window.localLessonClient) {
@@ -178,6 +186,9 @@
 
     // 4-digit PIN → family. Hit Supabase family-data directly (edge fn
     // verifies pin_hash server-side, returns whole family slice).
+    // NOTE: teacher_pin via all-data was reverted (v10) — public 4-digit PIN
+    // without device binding is a brute-force risk. Teacher device PIN
+    // unlock belongs in a separate device-bound endpoint.
     if (/^\d{4}$/.test(trimmed)) {
       try {
         const data = await _sbCall("family-data", { pin: trimmed });
@@ -1365,6 +1376,18 @@
   }
 
   function _studentActivePackage(student) {
+    // Lyubaeva: January contains unconfirmed placeholders, not an active schedule.
+    // Keep the reconciled December calendar in front without changing billing data.
+    if (student && student.id === "aleksandra-lyubaeva" && student.subscription_month === "2027-01" &&
+        student.payment_status !== "Оплачено") {
+      const all = Array.isArray(student.lessons) ? student.lessons : [];
+      const december = all.filter(l => l.date && l.date.startsWith("2026-12") && l.status !== "cancelled");
+      const january = all.filter(l => l.date && l.date.startsWith("2027-01") && l.status === "planned");
+      if (december.length === 10 && december.every(l => l.status === "completed") && !all.some(l => l.date && l.date.startsWith("2027-01") && l.status === "completed")) {
+        return { month: "2026-12", spanStart: "2026-12-01", spanEnd: "2026-12-31",
+          lessonDates: december.map(l => l.date), total: 10, used: 10, calendarOnly: true, futureLessons: january };
+      }
+    }
     const active = student && student.active_package && typeof student.active_package === "object"
       ? student.active_package
       : {};
@@ -1483,7 +1506,7 @@
     const nextPlanned = monthLessons.find(l => l.status === "planned");
     const completedToday = monthLessons.some(l => l.status === "completed" && l.date === todayISO);
     const todayLesson = !completedToday && nextPlanned && nextPlanned.date === todayISO ? nextPlanned : null;
-    const rows = monthLessons.map(l => {
+    const rows = monthLessons.map((l, index) => {
       const badge = flexibleSchedule && l.status === "planned"
         ? (l === todayLesson
           ? { cls: "is-today", label: "сегодня" }
@@ -1493,7 +1516,7 @@
       const dateStr = _formatLessonDate(l.date);
       const dow = _dowFromISO(l.date);
       const timeStr = _lessonTimeValue(l);
-      const num = l.num ? `<span class="cab-lesson-num">${_esc(l.num)}</span>` : "";
+      const num = active.calendarOnly ? `<span class="cab-lesson-num">${index + 1}</span>` : (l.num ? `<span class="cab-lesson-num">${_esc(l.num)}</span>` : "");
       const topicText = l.topic && l.topic.trim()
         ? `<span class="cab-lesson-topic">${_esc(l.topic)}</span>`
         : `<span class="cab-lesson-topic cab-lesson-topic--empty">—</span>`;
@@ -1650,7 +1673,7 @@
         return `
           <li class="cab-lesson-row ${badge.cls}">
             ${num}
-            <span class="cab-lesson-date">${dateStr} · ${dow}${timeStr ? " · " + _esc(timeStr) : ""}</span>
+            <span class="cab-lesson-date">${opts && opts.undated ? "Дата уточняется" : dateStr + " · " + dow + (timeStr ? " · " + _esc(timeStr) : "")}</span>
             <span class="cab-lesson-topic-wrap">${topicText}</span>
             <span class="cab-lesson-hw-cell">${linkHtml || '<span class="cab-lesson-hw-empty">—</span>'}</span>
             <span class="cab-lesson-badge">${badge.label}</span>
@@ -1661,11 +1684,11 @@
 
     /* Будущий план (future_plan_lessons + future_plan_label) — свёрнутая секция,
        для показа последующих месяцев без загромождения текущей таблицы. */
-    const futurePlanLessons = Array.isArray(student.future_plan_lessons) ? student.future_plan_lessons : [];
+    const futurePlanLessons = active.futureLessons || (Array.isArray(student.future_plan_lessons) ? student.future_plan_lessons : []);
     let futurePlanTable = "";
     if (futurePlanLessons.length) {
-      const futureLabel = student.future_plan_label || "План на будущее";
-      const futureRows = _renderArchiveRows(futurePlanLessons);
+      const futureLabel = active.calendarOnly ? "Январь 2027 · неподтверждённый будущий план (даты требуют согласования)" : (student.future_plan_label || "План на будущее");
+      const futureRows = _renderArchiveRows(futurePlanLessons, { undated: active.calendarOnly });
       futurePlanTable = `
         <details class="cab-card cab-card--wide cab-card--future" style="margin-top:12px">
           <summary style="cursor:pointer;font-family:var(--display,'Unbounded',sans-serif);font-weight:800;font-size:16px;padding:6px 0;opacity:.8">🗓 ${_esc(futureLabel)}</summary>
@@ -1703,7 +1726,21 @@
   /* ---------- homework card (student view, 3rd module) ---------- */
   function _renderHomeworkCard(student) {
     const lessons = Array.isArray(student.lessons) ? student.lessons : [];
-    const hwLessons = lessons.filter(l => l && l.homework);
+    const archived = (student.archived_packages || []).flatMap(p => Array.isArray(p.lessons) ? p.lessons : []);
+    const hwByLesson = new Map();
+    archived.concat(lessons).forEach(l => {
+      if (!l || !l.date || !l.homework) return;
+      const key = _lessonArchiveKey(l);
+      const previous = hwByLesson.get(key);
+      const modules = new Map();
+      [previous, l].filter(Boolean).forEach(item => {
+        const hw = item.homework || {};
+        const list = Array.isArray(hw.modules) && hw.modules.length ? hw.modules : (hw.module_url ? [{url: hw.module_url, title: hw.module_title}] : []);
+        list.forEach(m => { if (m && m.url) modules.set(m.url, m); });
+      });
+      hwByLesson.set(key, Object.assign({}, previous || {}, l, {homework: Object.assign({}, previous && previous.homework || {}, l.homework, {modules: Array.from(modules.values())})}));
+    });
+    const hwLessons = Array.from(hwByLesson.values());
 
     if (!hwLessons.length) {
       return `
@@ -1774,6 +1811,7 @@
 
     const pendingHtml = pending.length
       ? pending.slice(0, 3).map(e => _hwItem(e, false)).join("")
+        + (pending.length > 3 ? '<details class="cab-hw-done-list"><summary>Ещё заданий · ' + (pending.length - 3) + '</summary>' + pending.slice(3).map(e => _hwItem(e, false)).join("") + "</details>" : "")
       : '<p class="cab-hw-allgreen">🎉 Все домашки сделаны — молодец!</p>';
 
     const doneHtml = done.length
@@ -1826,12 +1864,12 @@
 
   function _renderAbonementCard(student, opts) {
     opts = opts || {};
-    const studentView = !!opts.studentView; // в кабинете ребёнка — скрываем деньги (не весь блок)
+    const studentView = !!opts.studentView; // Billing progress stays separate from the December calendar.
     // Суммы (price, pkg, payment_status) у детей не показываем, но количество уроков — да.
     // Ранее весь блок скрывался; теперь показываем прогресс/осталось/расписание.
     const active = _studentActivePackage(student);
-    const total = active.total;
-    const used = active.used || 0;
+    const total = active.calendarOnly ? student.lessons_in_package : active.total;
+    const used = active.calendarOnly ? Number(student.lessons_used_this_month || 0) : (active.used || 0);
     const remaining = total ? Math.max(total - used, 0) : null;
     const month = _activePackageLabel(active, false);
     const pkg = student.monthly_package;
@@ -1843,7 +1881,7 @@
 
     return `
       <article class="cab-card cab-abonement">
-        <h3>Абонемент · ${_esc(month)}</h3>
+        <h3>${active.calendarOnly ? "Следующий пакет · начат 24 декабря" : "Абонемент · " + _esc(month)}</h3>
         ${total ? `
           <div class="cab-abonement-progress">
             <div class="cab-abonement-bar">
@@ -1877,7 +1915,7 @@
       const isPaid = (p.status || "").toLowerCase() === "paid";
       const statusHtml = isPaid
         ? `<span class="cab-pay-status cab-pay-status--ok">✅ Оплачено</span>`
-        : `<span class="cab-pay-status cab-pay-status--pending">⏳ ${_esc(p.status || "ожидает")}</span>`;
+        : `<span class="cab-pay-status cab-pay-status--pending">⏳ ${_esc(({unpaid: "Ожидает оплату", pending: "Ожидает оплату", overdue: "Ожидает оплату"})[String(p.status || "").toLowerCase()] || p.status || "Ожидает оплату")}</span>`;
       return `
         <tr>
           <td class="cab-pay-month"><b>${_esc(p.month || "")}</b></td>
@@ -2077,6 +2115,8 @@
       const isExternal = typeof f === "object" && f && f.url;
       const file  = typeof f === "string" ? f : f.name;
       const label = typeof f === "string" ? _prettifyContractFilename(f) : (f.label || _prettifyContractFilename(f.name || f.url));
+      const privateReport = typeof file === "string" ? _privateFileButtons(student, "report", file.replace(/\.pdf$/i, "")) : "";
+      if (privateReport) return privateReport;
       const url   = isExternal ? f.url : `./${m.folder}/${file}`;
       return `<a href="${_esc(url)}" target="_blank" rel="noreferrer" class="cab-contract-link">${_esc(label)}</a>`;
     }).join("");
@@ -2297,6 +2337,20 @@
     }).join("") + "</div>";
   }
 
+  /* Soften internal report `type` labels. For adult students "parent report"
+     reads wrong; use a neutral "отчёт" form everywhere. */
+  function _reportTypeLabel(raw, student) {
+    const key = String(raw || "").toLowerCase().replace(/\s+/g, "_");
+    const m = {
+      "parent_report": "отчёт",
+      "student_report": "отчёт",
+      "adult_report": "отчёт",
+      "monthly_report": "отчёт",
+      "progress_report": "отчёт"
+    };
+    return m[key] || raw || "";
+  }
+
   /* Translate internal `format` codes to a human-readable Russian label.
      `individual` was being shown raw in both cabinet views. */
   function _formatLabel(raw) {
@@ -2356,7 +2410,7 @@
       <div class="cab-report-row">
         <div>
           <div class="cab-report-title">${_esc(r.title || r.type)}</div>
-          <div class="cab-report-meta">${_esc(r.month_label || r.month || "")} · ${_esc(r.type || "")}</div>
+          <div class="cab-report-meta">${_esc(r.month_label || r.month || "")} · ${_esc(_reportTypeLabel(r.type, student))}</div>
         </div>
         ${_privateFileButtons(student, "report", "Отчёт · " + r.month_label) || `<button class="cab-action-btn cab-action-btn--primary" type="button" data-action="open-report" data-student="${_esc(student.id)}" data-report="${_esc(r.id)}"${dataUrl}>📄 Открыть отчёт</button>`}
       </div>
@@ -2387,7 +2441,7 @@
       <p><em>Методический отчёт за ${_esc(monthLabel)} ещё в работе. Это техническая выгрузка профиля.</em></p>
     `;
 
-    const reportType = report && report.type === "student report" ? "Student" : "Parent";
+    const reportType = (student && student.is_adult) || (report && report.type && /student/i.test(String(report.type))) ? "Student" : "Parent";
     const kicker = "Monthly Report · " + reportType;
     const heroTitle = student.name;
     const heroSub = report
@@ -2534,6 +2588,10 @@
 
   window.NGECabinet = {
     loadData,
+    getCalendarView: function (student) {
+      if (!_studentActivePackage(student).calendarOnly) return student;
+      return Object.assign({}, student, {lessons: (student.lessons || []).filter(l => !l.date || !l.date.startsWith("2027-01"))});
+    },
     getSession,
     setSession,
     clearSession,
@@ -2556,3 +2614,4 @@
     wireSignOutButton,
   };
 })();
+

@@ -71,8 +71,8 @@
   <div id="teacherLessonDialog"></div>
 </main>
 
-<script src="./data.js?v=2026122603"></script>
-<script src="./cabinet.js?v=2026122601"></script>
+<script src="./data.js?v=2026122810"></script>
+<script src="./cabinet.js?v=2026122810"></script>
 <script src="./cabinet-live-feed.js?v=2" defer></script>
 <script type="module" src="./teacher-lesson-start.mjs?v=7"></script>
 <script>
@@ -94,6 +94,34 @@
     NGECabinet.wireSignOutButton("signOut");
     var container = document.getElementById("cabinetContent");
     try {
+      if(session.deviceUnlock){
+        await window.NGE_DATA_PROMISE;
+        if(!Array.isArray(window.NGE_DATA?.lessons)) return;
+        const hero=document.createElement("div");
+        hero.className="cab-hero";
+        hero.textContent="Кабинет преподавателя · Расписание";
+        container.replaceChildren(hero);
+        const hide=()=>{container.replaceChildren();window.NGE_DATA=null;};
+        const exit=()=>{hide();location.replace("./login.html");};
+        addEventListener("pagehide",hide);
+        addEventListener("pageshow",e=>{if(e.persisted)exit();});
+        addEventListener("storage",e=>{if(!e.key||e.key==="nge_session_v2")exit();});
+        async function verify(){
+          try {
+            const res=await fetch("/api/teacher-device/status",{method:"POST",mode:"same-origin",cache:"no-store",
+              redirect:"error",headers:{"X-NGE-Device":"1"},signal:AbortSignal.timeout(5000)});
+            if(!res.ok || !(await res.json()).authorized)exit();
+          } catch {exit();}
+        }
+        setInterval(verify,30000);
+        document.addEventListener("visibilitychange",async()=>{
+          container.hidden=true;
+          if(!document.hidden){await verify();container.hidden=false;}
+        });
+        setTimeout(exit,15*60*1000);
+        (await import("./teacher-calendar.mjs?v=2")).mountTeacherCalendar(container,{device:true,initial:window.NGE_DATA.lessons});
+        return;
+      }
       var students = await NGECabinet.getAllStudents();
       NGECabinet.renderTeacher(container, students);
       if (window.localLessonClient) import("./calendar.mjs").then(m=>m.mountCalendar(container,students,true));
@@ -114,5 +142,6 @@
     <p data-ru="Услуги оказываются в формате индивидуальных занятий и не являются лицензируемой образовательной деятельностью в соответствии с Федеральным законом № 273-ФЗ «Об образовании в Российской Федерации»." data-en="Services are provided as individual tutoring sessions and do not constitute licensed educational activity under Federal Law No. 273-FZ.">Услуги оказываются в формате индивидуальных занятий и не являются лицензируемой образовательной деятельностью в соответствии с Федеральным законом № 273-ФЗ «Об образовании в Российской Федерации».</p>
   </div>
 </footer>
+<script src="./teacher-device.js?v=1" defer></script>
 </body>
 </html>

@@ -34,8 +34,11 @@ export function mountProgramCalendar(container, student) {
     option(key,new Date(key+"-01T12:00:00").toLocaleDateString("ru-RU",{month:"long",year:"numeric"}))));
   select.value = keys.find(key => key >= current) || keys.at(-1);
   const list = el("div",{"aria-live":"polite"});
+  const summary = el("summary",{});
+  const details = el("details",{class:"cal-collapse"},summary,list);
   function render() {
     const lessons = [...months.get(select.value)].sort((a,b)=>a.date.localeCompare(b.date));
+    summary.textContent = (details.open ? "Скрыть занятия · " : "Показать занятия · ") + lessons.length;
     list.replaceChildren(...lessons.map(l =>
       div("cal-entry",el("time",{datetime:l.date},l.date.slice(8)+"."+l.date.slice(5,7)),
         div("cal-info",el("strong",{},l.topic || "Урок"),
@@ -43,9 +46,10 @@ export function mountProgramCalendar(container, student) {
         el("span",{"data-status":l.status},states.get(l.status) || l.status))));
   }
   select.addEventListener("change",render);
+  details.addEventListener("toggle",render);
   render();
   container.querySelector(".cab-hero")?.after(el("article",{class:"cab-card nge-cal",id:"calendar"},
-    div("cal-bar",el("h2",{},"Календарь занятий"),select),list));
+    div("cal-bar",el("h2",{},"Календарь занятий"),select),details));
 }
 
 export function mountCalendar(container,students,teacher){

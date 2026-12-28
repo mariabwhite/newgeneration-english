@@ -88,6 +88,19 @@
 
   // Public API
   window.NGESupa = {
+    deviceClient: async function () {
+      const sdk = await loadSDK();
+      // Only the transient PKCE verifier may survive navigation.
+      const storage = {
+        getItem: k => k.endsWith("-code-verifier") ? localStorage.getItem(k) : null,
+        setItem: (k,v) => { if(k.endsWith("-code-verifier")) localStorage.setItem(k,v); },
+        removeItem: k => { if(k.endsWith("-code-verifier")) localStorage.removeItem(k); }
+      };
+      return sdk.createClient(SUPABASE_URL,SUPABASE_ANON,{auth:{
+        storage, storageKey:"nge-device-pkce", flowType:"pkce",
+        autoRefreshToken:false, detectSessionInUrl:false, persistSession:true
+      }});
+    },
     getClient: getClient,
     getSession: getSession,
     getUser: getUser,
