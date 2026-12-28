@@ -88,6 +88,37 @@
   if(e.target.closest?.('#signOut')&&current())request('logout',{keepalive:true}).catch(()=>{});
  },true);
  window.ngeLessonRequest=request;
+ if(!teacher && location.pathname.includes('/cabinet/student')){
+  document.addEventListener('click',async e=>{
+    const link=e.target.closest?.('#cabinet-homework a.cab-hw-link');
+    if(!link)return;
+    const lesson_day=link.closest('.cab-hw-item')?.querySelector('[data-hw-date]')?.dataset.hwDate;
+    const url=new URL(link.href);
+    if(!lesson_day || url.origin!==location.origin || !url.pathname.startsWith('/lingua-boost-lab/'))return;
+    e.preventDefault();
+    if(link.dataset.busy)return;
+    link.dataset.busy='1';
+    const tab=window.open('about:blank','_blank');
+    if(tab)tab.opener=null;
+    try{
+      const ticket=await access();
+      if(!ticket)throw Error();
+      const res=await post('/rest/v1/rpc/nge_open_program_work',{ticket,lesson_day,material_url:link.getAttribute('href')});
+      if(!res.ok)throw Error();
+      const work=await res.json();
+      if(!Number.isSafeInteger(work?.id))throw Error();
+      url.searchParams.set('labModule','all');
+      url.searchParams.set('labHomework','1');
+      url.searchParams.set('labAssignment',work.id);
+      const dest=['submitted','resubmitted','reviewing','accepted'].includes(work.status)
+        ? '/cabinet/homework-review.html?id='+work.id : url.href;
+      if(tab)tab.location.replace(dest);else location.assign(dest);
+    }catch{
+      if(tab)tab.close();
+      if(confirm('Не удалось подключить сдачу работы. Открыть материал только для просмотра?'))location.assign(link.href);
+    }finally{delete link.dataset.busy}
+  });
+ }
  window.ngeLab={current,createClient:()=>({channel}),cabinet:async()=>{const r=await request('people');if(!r.ok)throw Error();return r.json()}};
  if(lesson){
  document.addEventListener('DOMContentLoaded',()=>{
