@@ -1,4 +1,4 @@
-if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teacher") {
+if ((window.localLessonClient || window.ngeLab) && window.NGECabinet.getSession()?.role === "teacher") {
   const { createApp, h, nextTick, ref } = await import("./assets/vendor/vue-3.5.47.mjs");
   const dialog = ref(null);
   const student = ref(null);
@@ -12,6 +12,11 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
   const sending = ref(false);
 
   async function open(button) {
+    if(window.ngeLab && !window.ngeLab.current()){
+      document.querySelector('#calendar input')?.focus();
+      alert('Sign in to the teacher calendar to start a lesson.');
+      return;
+    }
     student.value = { id: button.dataset.startLesson, name: button.dataset.lessonStudentName };
     lesson.value = "";
     lessonLink.value = "";
@@ -65,7 +70,7 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
     if (!invitationUrl || sending.value || openedLesson.value?.path !== lesson.value) return;
     const recipient = student.value;
     sending.value = true;
-    status.value = "Sending invitation…";
+    status.value = "Sending invitationвЂ¦";
     try {
       const response = await window.ngeLessonRequest("events", {
         method: "POST",
@@ -99,7 +104,7 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
           student.value ? h("p", student.value.name) : null,
         ]),
         h("form", { method: "dialog" }, [
-          h("button", { class: "lesson-action lesson-action--close", "aria-label": "Close window" }, "×"),
+          h("button", { class: "lesson-action lesson-action--close", "aria-label": "Close window" }, "Г—"),
         ]),
       ]),
       h("div", { class: "lesson-dialog__body" }, [
@@ -113,11 +118,11 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
                 ? "Open the selected lesson to invite your student." : "";
             },
           }, [
-            h("option", { value: "" }, catalog.value.length ? "Choose a lesson" : "Loading lessons…"),
+            h("option", { value: "" }, catalog.value.length ? "Choose a lesson" : "Loading lessonsвЂ¦"),
             ...catalog.value.map(item => h("option", { value: item.path, key: item.path }, item.title)),
           ]),
           h("div", { class: "lesson-dialog__actions" }, [
-            h("button", { class: "lesson-action lesson-action--primary", disabled: !lesson.value || sending.value }, "Start lesson and invite student ↗"),
+            h("button", { class: "lesson-action lesson-action--primary", disabled: !lesson.value || sending.value }, "Start lesson and invite student в†—"),
           ]),
         ]),
         lessonLink.value ? h("div", { class: "lesson-dialog__actions lesson-dialog__actions--separated" }, [
@@ -128,7 +133,7 @@ if (window.localLessonClient && window.NGECabinet.getSession()?.role === "teache
           h("button", { class: "lesson-action", type: "button", onClick: () => invite(true),
             disabled: sending.value || openedLesson.value.path !== lesson.value }, "End lesson"),
           h(LessonBoard, { role: "teacher", key: lessonLink.value, room: new URL(lessonLink.value).searchParams.get("sync") }),
-          h("a", { class: "lesson-action", href: lessonLink.value, target: "_blank", rel: "noopener" }, "Go to lesson ↗"),
+          h("a", { class: "lesson-action", href: lessonLink.value, target: "_blank", rel: "noopener" }, "Go to lesson в†—"),
         ]) : null,
         h("p", { class: "lesson-dialog__status", role: "status" }, status.value),
       ]),

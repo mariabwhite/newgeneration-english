@@ -12,6 +12,7 @@ export function mountTeacherCalendar(container, api) {
   const password = el("input",{type:"password",required:"",placeholder:"Пароль Supabase Auth",autocomplete:"current-password","aria-label":"Пароль Supabase Auth"});
   login.append(email,password,el("button",{type:"submit",class:"cal-primary"},"Открыть календарь"));
   const hint = el("p",{},"Для изменения занятий войдите в учётную запись преподавателя Supabase Auth.");
+  if(window.ngeLab)hint.textContent+=" \u0412\u0445\u043e\u0434 \u0442\u0430\u043a\u0436\u0435 \u043e\u0442\u043a\u0440\u043e\u0435\u0442 \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u0443\u0440\u043e\u043a\u0438 \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 \u0440\u0430\u0431\u043e\u0442.";
   const body = el("div");
   const root = el("article",{class:"cab-card cab-card--wide nge-cal",id:"calendar"},
     el("h2",{},"Запланированные уроки"),hint,login,status,body);
@@ -81,6 +82,10 @@ export function mountTeacherCalendar(container, api) {
       const user = await request("/auth/v1/token?grant_type=password",credentials);
       if (!user.access_token) throw new Error("auth");
       token=user.access_token;
+      if(window.ngeLab){
+        const ticket=await request('/rest/v1/rpc/nge_teacher_ticket',{});
+        localStorage.setItem('nge-room-session',JSON.stringify(ticket));
+      }
       await refresh();
     });
   };
@@ -118,6 +123,11 @@ export function mountTeacherCalendar(container, api) {
     const list=div("cal-planned");
     for (const row of visible) {
       const controls=div("cal-actions");
+      if(window.ngeLab)controls.append(button("Start lesson",()=>{
+        const launch=Array.from(container.querySelectorAll('[data-start-lesson]')).find(b=>b.dataset.startLesson===row.student);
+        if(launch && !launch.disabled)launch.click();
+        else status.textContent="Open the student from the dashboard.";
+      }));
       for (const [key,label] of Object.entries(actions)) controls.append(button(label,()=>edit(row,key,controls)));
       list.append(div("cal-entry",div("cal-info",el("strong",{},dateLabel(row.date)+" · "+row.name),
         el("span",{},row.topic || "Урок"),!row.linked?el("small",{},"Без абонемента · без списания"):null),controls));

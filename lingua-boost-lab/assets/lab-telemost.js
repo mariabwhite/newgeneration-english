@@ -58,7 +58,7 @@
     a.title = TITLE;
     a.setAttribute('aria-label', TITLE);
     a.textContent = LABEL;
-    var cabinetLink = window.localLessonClient && document.querySelector('.lesson-tabs #lessonCabinetLink');
+    var cabinetLink = (window.localLessonClient || window.ngeLab) && document.querySelector('.lesson-tabs #lessonCabinetLink');
     if (cabinetLink) {
       a.className = 'lab-telemost-fab local-lesson-telemost';
       a.textContent = 'Telemost';

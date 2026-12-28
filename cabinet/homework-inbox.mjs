@@ -1,7 +1,7 @@
 import {el,api,labels,link,reviewLink,dateLabel,button} from "./homework-common.mjs";
 const inbox=document.getElementById("homeworkInbox");
 const session=window.NGECabinet?.getSession();
-if(window.localLessonClient && session && !location.search.includes("student=")) {
+if((window.localLessonClient || window.ngeLab) && session && !location.search.includes("student=")) {
   const teacher=session.role==="teacher";
   const alerts=el("div",{id:"alerts","aria-live":"polite"});
   const grid=el("div",{class:"queue"});
@@ -67,7 +67,7 @@ if(window.localLessonClient && session && !location.search.includes("student="))
       const data=await api();
       const signature=JSON.stringify(data.items);
       if(last!==signature){last=signature;items=data.items;refresh()}
-    }catch{if(!last)alerts.textContent="Homework is unavailable. Retrying…"}
+    }catch{if(!last && (!window.ngeLab || !teacher || window.ngeLab.current()))alerts.textContent="Homework is unavailable. Retrying…"}
     setTimeout(poll,3500);
   }
   poll();

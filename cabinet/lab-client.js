@@ -1,0 +1,82 @@
+(()=>{
+ if(window.localLessonClient)return;
+ const session=()=>JSON.parse(localStorage.getItem('nge_session_v2')||'null');
+ const user=session();
+ const lesson=location.pathname.startsWith('/lingua-boost-lab/');
+ if(!user||!['teacher','student','family','parent'].includes(user.role)){
+   if(lesson)document.addEventListener("DOMContentLoaded",()=>{
+     const link=document.createElement('a');
+     link.className='lesson-cabinet-link';link.href='/cabinet/';link.textContent='Войти в кабинет';
+     document.body.append(link);
+   });
+   return;
+ }
+ const teacher=user.role==='teacher',key='nge-room-session',url='https://iqzlphbvmfgoygnozbya.supabase.co';
+ const headers={apikey:'__LAB_PUBLIC_KEY__',Authorization:'Bearer __LAB_PUBLIC_KEY__','Content-Type':'application/json'};
+ const post=(path,data,extra={})=>fetch(url+path,{...extra,headers,method:'POST',body:JSON.stringify(data),cache:'no-store'});
+ let pending, retryAfter=0;
+ function current(){
+ const saved=JSON.parse(localStorage.getItem(key)||'null');
+ return saved&&Date.parse(saved.expires)>Date.now()&&(teacher?!saved.student:saved.student===user.studentId)?saved.ticket:null;
+ }
+ async function access(){
+ if(session()?.role!==user.role||session()?.studentId!==user.studentId)return null;
+ if(current())return current();
+ if(teacher||!user.pin||Date.now()<retryAfter||session()?.studentId!==user.studentId)return null;
+ pending??=post('/functions/v1/family-data',{pin:user.pin,lesson_session:true},{}).then(async r=>{
+ if(!r.ok)return null;
+ const data=await r.json();
+ if(data.ticket&&session()?.studentId===user.studentId&&data.student===user.studentId)localStorage.setItem(key,JSON.stringify(data));
+ return current();
+ }).finally(()=>{pending=null;retryAfter=Date.now()+30000});
+ return pending;
+ }
+ async function request(route,init={}){
+ const u=new URL(route,'https://local.invalid/');
+ const resource=u.pathname.slice(1);
+ if(resource==='lessons')return fetch('/cabinet/lesson-catalog.json');
+ const ticket=await access();
+ if(!ticket)return new Response(null,{status:403});
+ const r=await post('/rest/v1/rpc/nge_lab_request',{ticket,resource,params:Object.fromEntries(u.searchParams),cmd:init.body?JSON.parse(init.body):null},{signal:init.signal,keepalive:init.keepalive});
+ if(!r.ok){const error=await r.clone().json().catch(()=>({}));if(error.code==='40001')return new Response(null,{status:409});}
+ if(resource==='lesson-progress'&&r.ok&&(await r.clone().json()).conflict)return new Response(await r.text(),{status:409});
+ return r;
+ }
+ const sender=crypto.randomUUID();
+ function channel(topic){
+ let active=false,cursor;const handlers=new Map();
+ return {on(type,{event},fn){handlers.set(event,fn);return this},subscribe(status){
+ active=true;
+ if(topic==='lab-firehose-v1'){status?.('SUBSCRIBED');return this}
+ async function poll(){
+ try{
+ const res=await request('events?topic='+encodeURIComponent(topic)+(cursor==null?'':'&after='+cursor));
+ if(!res.ok)throw Error();
+ const batch=await res.json();
+ if(cursor==null){cursor=batch.last;status?.('SUBSCRIBED')}
+ for(const [id,msg] of batch.events){cursor=id;if(msg.sender!==sender)handlers.get(msg.event)?.(msg)}
+ }catch{status?.('CHANNEL_ERROR')}
+ if(active)setTimeout(poll,700)
+ }poll();return this},unsubscribe(){active=false},send(message){
+ if(topic==='lab-firehose-v1')return Promise.resolve();
+ return request('events',{body:JSON.stringify({...message,topic,sender})})
+ }};
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest?.('#signOut')&&current())request('logout',{keepalive:true}).catch(()=>{});
+ },true);
+ window.ngeLessonRequest=request;
+ window.ngeLab={current,createClient:()=>({channel}),cabinet:async()=>{const r=await request('people');if(!r.ok)throw Error();return r.json()}};
+ if(lesson){
+ document.addEventListener('DOMContentLoaded',()=>{
+ const link=document.createElement('a');link.id='lessonCabinetLink';link.className='lesson-cabinet-link';
+ link.href='/cabinet/'+(teacher?'teacher':user.role==='parent'?'parent':'student')+'.html';link.textContent='My dashboard';document.body.append(link);
+ if(teacher&&!current()){
+  const info=document.createElement('a');info.className='lesson-action';
+  info.textContent='Для приглашений и домашки войдите в календарь преподавателя';
+  info.href='/cabinet/teacher.html#calendar';info.style.cssText='position:fixed;bottom:82px;left:12px;max-width:85vw;z-index:99999';
+  document.body.append(info);
+ }
+ });
+ }
+})();

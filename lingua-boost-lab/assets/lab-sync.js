@@ -61,7 +61,7 @@
   // Выключить можно ТОЛЬКО одним из: ?role=student | ?observe=<id> | ?teacher=off
   var teacherParam = qs('teacher');
   var roleParam    = qs('role');
-  if (window.localLessonClient) {
+  if ((window.localLessonClient || window.ngeLab)) {
     var cabinetRole;
     try { cabinetRole = JSON.parse(localStorage.getItem('nge_session_v2'))?.role; } catch(e){}
     if (cabinetRole !== 'teacher' || qs('labHomework') === '1') {
@@ -257,7 +257,7 @@
     '.tfns-row button,.mc-item button,.wf-row input,.gapfill input,.bank-word,' +
     '.classify-item,.ord-pill,.predict-card,.choice-card,.vocab-card,.dict-input,' +
     '.builder button,textarea,.match-row select';
-  if (window.localLessonClient) TRACK_SEL += ',.tf-btn';
+  if ((window.localLessonClient || window.ngeLab)) TRACK_SEL += ',.tf-btn';
   var TRACK_CLASSES = ['right','wrong','filled','matched','correct','selected',
     'used','revealed','flipped','picked','show','shown','sel','ok','hit'];
 
@@ -345,7 +345,7 @@
   }
 
   ready(function(){
-    if (window.localLessonClient) {
+    if ((window.localLessonClient || window.ngeLab)) {
       import('/cabinet/local-lesson-materials.mjs?v=6')
         .then(function(materials) {
           materials.mountLessonMaterials();
@@ -433,13 +433,13 @@
       if (realtimeParam === 'off' || realtimeParam === '0') localStorage.removeItem('lab-realtime-enabled');
       realtimeEnabled = realtimeEnabled || localStorage.getItem('lab-realtime-enabled') === 'on';
     } catch(e){}
-    if (!realtimeEnabled && !(window.localLessonClient && !soloMode)) {
+    if ((window.ngeLab && !syncParam) || (!realtimeEnabled && !((window.localLessonClient || window.ngeLab) && !soloMode))) {
       window.__labRealtimeDisabled = true;
       window.__labVocabSend = window.__labVocabSend || function(){};
       return;
     }
 
-    var sdk = window.localLessonClient ? Promise.resolve(window.localLessonClient) : loadSDK();
+    var sdk = (window.localLessonClient || window.ngeLab) ? Promise.resolve((window.localLessonClient || window.ngeLab)) : loadSDK();
     sdk.then(function(sb){
       var client    = sb.createClient(SUPABASE_URL, SUPABASE_ANON);
       var channel   = null;            // sync-room channel (?sync=)
@@ -754,7 +754,7 @@
       // Получаем клик лифта от партнёра (учитель↔ученик) на том же уроке.
       // Работает во всех режимах — не зависит от channel/syncParam.
       firehose.on('broadcast', { event: 'nav-sync' }, function(p) {
-        if (window.localLessonClient && syncParam) return;
+        if ((window.localLessonClient || window.ngeLab) && syncParam) return;
         var data = p.payload || {};
         if (data.lesson_path !== location.pathname) return; // другой урок
         if (data.room_id && data.room_id === roomId) return; // сам отправил
@@ -782,7 +782,7 @@
         channel = client.channel('lab-sync:'+roomId, {
           config: { broadcast: { self: false } }
         });
-        if (window.localLessonClient) {
+        if ((window.localLessonClient || window.ngeLab)) {
           var roomTools = document.createElement('div');
           roomTools.id = 'local-lesson-room-tools';
           roomTools.setAttribute('role', 'group');
@@ -826,10 +826,10 @@
           })
           .on('broadcast', { event:'dom-state' }, function(p){
             var data = p.payload || {};
-            if (window.localLessonClient && typeof data.path !== 'string') return;
+            if ((window.localLessonClient || window.ngeLab) && typeof data.path !== 'string') return;
             var el = resolvePath(data.path);
             if (!el) return;
-            if (window.localLessonClient) {
+            if ((window.localLessonClient || window.ngeLab)) {
               if (!el.matches(TRACK_SEL) || el.closest('dialog, #local-lesson-room-tools, .lesson-homework-fixed')) return;
               if (role === 'student' && data.role === 'teacher') {
                 if (document.activeElement === el && el.matches('input,textarea,select')) return;
@@ -850,7 +850,7 @@
           })
           .subscribe(function(status){
             if (status === 'SUBSCRIBED') {
-              if (window.localLessonClient) {
+              if ((window.localLessonClient || window.ngeLab)) {
                 statusBadge.title = role + ' / Room ' + roomId;
                 statusBadge.textContent = 'Live';
                 statusBadge.style.background = '#126247';
@@ -877,12 +877,12 @@
         return JSON.stringify([pickFlags(el), el.value, el.matches('.gap,.match-item') ? el.textContent : null]);
       }
       function maybeSend(el){
-        if (window.localLessonClient && el.closest('dialog, #local-lesson-room-tools, .lesson-homework-fixed')) return;
+        if ((window.localLessonClient || window.ngeLab) && el.closest('dialog, #local-lesson-room-tools, .lesson-homework-fixed')) return;
         var path = pathOf(el);
         if (!path) return;
         var now = Date.now();
         if (sendThrottle[path] && now - sendThrottle[path] < 180) {
-          if (window.localLessonClient) {
+          if ((window.localLessonClient || window.ngeLab)) {
             clearTimeout(sendTimers.get(el));
             sendTimers.set(el, setTimeout(function(){
               if (el.isConnected && !muteOutgoing) maybeSend(el);
@@ -917,9 +917,9 @@
         document.querySelectorAll(TRACK_SEL).forEach(function(el){
           if (el.__syncBound) return;
           el.__syncBound = true;
-          var previous = window.localLessonClient && signature(el);
+          var previous = (window.localLessonClient || window.ngeLab) && signature(el);
           var mo = new MutationObserver(function(){
-            if (window.localLessonClient) {
+            if ((window.localLessonClient || window.ngeLab)) {
               var current = signature(el);
               if (previous === current) return;
               previous = current;

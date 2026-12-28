@@ -181,7 +181,7 @@
 
   function extraKey(){
     var owner = '';
-    if (window.localLessonClient) {
+    if ((window.localLessonClient || window.ngeLab)) {
       var account = JSON.parse(localStorage.getItem('nge_session_v2') || 'null');
       if (account) owner = (account.studentId || new URLSearchParams(location.search).get('localStudent') || account.role) + ':';
     }

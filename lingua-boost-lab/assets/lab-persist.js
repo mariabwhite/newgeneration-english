@@ -22,7 +22,7 @@
   var CLOUD_THROTTLE_MS = 2000;
   var LESSON_PATH = location.pathname;
   var account = null;
-  if (window.localLessonClient) {
+  if (window.localLessonClient || (window.ngeLab && location.search.includes("labAssignment="))) {
     try {
       var session = JSON.parse(localStorage.getItem('nge_session_v2'));
       if (session && ['student', 'family'].includes(session.role) && session.studentId) account = session;

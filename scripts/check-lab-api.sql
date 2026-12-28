@@ -1,0 +1,51 @@
+-- Execute only inside a temporary restore.
+do $$
+declare
+ a record; b record; t text; f text; g text; topic text; tid bigint; data jsonb;
+ msg jsonb; submission jsonb; review jsonb; room text:=gen_random_uuid()::text;
+begin
+ if inet_server_addr() is distinct from '127.0.0.1'::inet then raise exception 'local only'; end if;
+ select id,slug into strict a from public.students order by id limit 1;
+ select id,slug into strict b from public.students order by id offset 1 limit 1;
+ perform set_config('request.jwt.claim.sub',(select id::text from public.profiles where role='teacher' limit 1),true);
+ t:=public.nge_teacher_ticket()->>'ticket';
+ f:=public.nge_family_ticket(a.id)->>'ticket';
+ g:=public.nge_family_ticket(b.id)->>'ticket';
+ if has_function_privilege('anon','public.nge_family_ticket(uuid)','execute') or has_function_privilege('anon','public.nge_teacher_ticket()','execute') then raise exception 'ticket grants';end if;
+ topic:='local-cabinet-lesson:'||a.slug;
+ msg:=jsonb_build_object('topic',topic,'url','https://newgeneration-english.ru/lingua-boost-lab/example/?sync='||room||'&role=student');
+ begin perform public.nge_lab_request(f,'events','{}',msg);raise exception 'invitation not blocked';exception when insufficient_privilege then null;end;
+ perform public.nge_lab_request(t,'events','{}',msg);
+ perform public.nge_lab_request(f,'events',jsonb_build_object('topic',topic,'after',0));
+ topic:='lab-sync:'||room;
+ begin perform public.nge_lab_request(g,'events',jsonb_build_object('topic',topic,'after',0));raise exception 'room isolation';exception when insufficient_privilege then null;end;
+ msg:=jsonb_build_object('topic',topic,'event','lesson-timer','payload','{"end":1}'::jsonb);
+ begin perform public.nge_lab_request(f,'events','{}',msg);raise exception 'timer rights';exception when insufficient_privilege then null;end;
+ perform public.nge_lab_request(t,'events','{}',msg);
+ perform public.nge_lab_request(f,'events','{}',jsonb_build_object('topic',topic,'event','lesson-chat','payload','{"text":"test","role":"teacher"}'::jsonb));
+ data:=public.nge_lab_request(t,'events',jsonb_build_object('topic',topic,'after',0,'history','chat'));
+ if data#>>'{events,0,1,payload,role}' is distinct from 'student' then raise exception 'forged chat role';end if;
+ topic:='local-student-materials:'||a.slug;
+ tid:=(public.nge_lab_request(t,'events','{}',jsonb_build_object('topic',topic,'kind','homework','lesson','test','title','test','url','/lingua-boost-lab/example/?labModule=all&labHomework=1'))->>'id')::bigint;
+ begin perform public.nge_lab_request(g,'reviews',jsonb_build_object('id',tid));raise exception 'other family';exception when insufficient_privilege then null;end;
+ submission:=jsonb_build_object('assignment',tid,'lesson','/lingua-boost-lab/example/','module','all','status','started');
+ perform public.nge_lab_request(f,'homework-status','{}',submission);
+ submission:=submission||'{"status":"submitted","version":0,"sections":[{"index":0,"title":"demo","context":"","rows":[{"prompt":"test","options":[],"type":"input","answer":"abc"}]}]}'::jsonb;
+ perform public.nge_lab_request(f,'homework-status','{}',submission);
+ begin perform public.nge_lab_request(f,'homework-status','{}',submission);raise exception 'duplicate';exception when serialization_failure then null;end;
+ review:=jsonb_build_object('assignment',tid,'action','save','version',1,'revision',0,'notes','{"general":{"comments":["draft"]}}'::jsonb);
+ perform public.nge_lab_request(t,'reviews','{}',review);
+ data:=public.nge_lab_request(f,'reviews',jsonb_build_object('id',tid));
+ if data#>'{versions,0,notes}' is distinct from '{}'::jsonb then raise exception 'draft leak';end if;
+ perform public.nge_lab_request(t,'reviews','{}',review||'{"action":"revision","revision":1}'::jsonb);
+ perform public.nge_lab_request(f,'homework-status','{}',submission||'{"version":1}'::jsonb);
+ perform public.nge_lab_request(t,'reviews','{}',review||'{"version":2,"action":"accepted"}'::jsonb);
+ data:=public.nge_lab_request(f,'reviews',jsonb_build_object('id',tid));
+ if data#>>'{item,status}' is distinct from 'accepted' or jsonb_array_length(data->'versions')<>2 then raise exception 'review flow';end if;
+ data:=public.nge_lab_request(f,'lesson-progress','{}','{"lesson":"/lingua-boost-lab/example/","changes":{"a":1},"generation":0,"removed":[]}');
+ if data#>>'{state,a}' is distinct from '1' then raise exception 'progress';end if;
+ data:=public.nge_lab_request(g,'lesson-progress','{"lesson":"/lingua-boost-lab/example/"}');
+ if data->'state' is distinct from '{}'::jsonb then raise exception 'progress leak';end if;
+ perform public.nge_lab_request(t,'events','{}',jsonb_build_object('topic','local-cabinet-lesson:'||a.slug,'closed',room));
+ begin perform public.nge_lab_request(f,'events',jsonb_build_object('topic','lab-sync:'||room,'after',0));raise exception 'closed room';exception when insufficient_privilege then null;end;
+end $$;

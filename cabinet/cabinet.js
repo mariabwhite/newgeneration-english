@@ -128,7 +128,7 @@
   }
 
   function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem("nge-room-session"); } catch (_) {}
   }
 
   async function signOut() {
@@ -800,7 +800,7 @@
           <a class="cab-preview-link" href="./student.html?student=${_esc(s.id)}" target="_blank" title="Открыть кабинет ученика">🎓</a>
           <a class="cab-preview-link" href="./parent.html?student=${_esc(s.id)}" target="_blank" title="Открыть кабинет родителя">👪</a>
           <button class="cab-preview-link cab-add-lesson-btn" type="button" data-student-id="${_esc(s.id)}" data-student-name="${_esc(s.name)}" data-lessons-used="${_esc(s.lessons_used_this_month || 0)}" title="Записать урок">➕</button>
-          ${window.localLessonClient ? `
+          ${(window.localLessonClient || window.ngeLab) ? `
             <button class="cab-preview-link cab-action-text" type="button" ${document.querySelector('#teacherLessonDialog dialog') ? '' : 'disabled'} data-start-lesson="${_esc(s.id)}" data-lesson-student-name="${_esc(s.name)}">Start lesson</button>
             <a class="cab-preview-link cab-action-text" href="./student.html?student=${encodeURIComponent(s.id)}#localLessonMaterials" target="_blank" rel="noopener">Homework</a>
           ` : ""}

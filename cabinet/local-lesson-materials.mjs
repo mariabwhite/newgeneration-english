@@ -1,7 +1,7 @@
 import { createApp, h, nextTick, onMounted, onUnmounted, ref, shallowRef, Teleport } from "./assets/vendor/vue-3.5.47.mjs";
 
 const topicFor = studentId => "local-student-materials:" + studentId;
-const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname) && window.localLessonClient;
+const isLocal = (window.ngeLab || (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLessonClient));
 import {lessonParts,partContent,collect,trackChoices} from "./homework-exercises.mjs";
 import {labels as homeworkLabels, reviewLink, dateLabel} from "./homework-common.mjs";
 
@@ -111,7 +111,7 @@ export function mountLessonMaterials() {
   let session;
   try { session = JSON.parse(localStorage.getItem("nge_session_v2")); } catch { return; }
   const assignment = Number(params.get("labAssignment"));
-  if (session?.role === "student" && params.get("labHomework") === "1" &&
+  if (["student","parent","family"].includes(session?.role) && params.get("labHomework") === "1" &&
       Number.isSafeInteger(assignment) && assignment > 0) {
     const target = assigned === "all" ? document.body : /^\d+$/.test(assigned ?? "") && sections[Number(assigned)];
     if (target) mountHomeworkSubmission(assignment, assigned);
@@ -161,7 +161,7 @@ export function mountLessonMaterials() {
         inviteStatus.value = "";
         inviteDialog.value.showModal();
         try {
-          students.value = (await window.localLessonClient.cabinet()).students;
+          students.value = (await (window.localLessonClient || window.ngeLab).cabinet()).students;
           if (!students.value.length) inviteStatus.value = "No students yet.";
         } catch {
           inviteStatus.value = "Could not load students. Please try again.";
@@ -205,7 +205,7 @@ export function mountLessonMaterials() {
         dialog.value.showModal();
         if (recipient || students.value.length) return;
         try {
-          students.value = (await window.localLessonClient.cabinet()).students;
+          students.value = (await (window.localLessonClient || window.ngeLab).cabinet()).students;
           if (!students.value.length) status.value = "No students yet.";
         } catch {
           status.value = "Could not load students. Please reopen this window.";

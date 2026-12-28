@@ -1,4 +1,4 @@
-if (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLessonClient) {
+if ((window.ngeLab || (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLessonClient))) {
   function readSession() {
     try { return JSON.parse(localStorage.getItem("nge_session_v2")); } catch { return null; }
   }
@@ -57,7 +57,7 @@ if (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLesson
   if (room && session && location.pathname.startsWith("/lingua-boost-lab/") &&
       !document.querySelector('script[src*="lab-sync.js"], #local-lesson-room-tools')) {
     const role = session.role === "teacher" ? "teacher" : "student";
-    const channel = window.localLessonClient.createClient().channel("lab-sync:" + room);
+    const channel = (window.localLessonClient || window.ngeLab).createClient().channel("lab-sync:" + room);
     const tools = document.createElement("div");
     tools.id = tools.className = "local-lesson-room-tools";
     const board = document.createElement("div"), chat = document.createElement("div");
@@ -79,7 +79,7 @@ if (["localhost", "127.0.0.1"].includes(location.hostname) && window.localLesson
       (session?.role === "teacher" || new URLSearchParams(location.search).has("labHomework"))) {
     import("./local-lesson-materials.mjs?v=6").then(m => m.mountLessonMaterials());
   }
-  const isStudent = account => ["student", "family"].includes(account?.role) && Boolean(account.studentId);
+  const isStudent = account => ["student", "family","parent"].includes(account?.role) && Boolean(account.studentId);
   if (isStudent(session)) {
     const { createApp, h, nextTick, onMounted, onUnmounted, ref } = await import("./assets/vendor/vue-3.5.47.mjs");
     const cabinetMount = document.getElementById("localLessonInvite");
