@@ -66,7 +66,7 @@
  }
  const sender=crypto.randomUUID();
  function channel(topic){
- let active=false,cursor;const handlers=new Map();
+ let active=false,cursor,failed=false;const handlers=new Map();
  return {on(type,{event},fn){handlers.set(event,fn);return this},subscribe(status){
  active=true;
  if(topic==='lab-firehose-v1'){status?.('SUBSCRIBED');return this}
@@ -75,9 +75,9 @@
  const res=await request('events?topic='+encodeURIComponent(topic)+(cursor==null?'':'&after='+cursor));
  if(!res.ok)throw Error();
  const batch=await res.json();
- if(cursor==null){cursor=batch.last;status?.('SUBSCRIBED')}
+ if(cursor==null||failed){cursor??=batch.last;failed=false;status?.('SUBSCRIBED')}
  for(const [id,msg] of batch.events){cursor=id;if(msg.sender!==sender)handlers.get(msg.event)?.(msg)}
- }catch{status?.('CHANNEL_ERROR')}
+ }catch{failed=true;status?.('CHANNEL_ERROR')}
  if(active)setTimeout(poll,700)
  }poll();return this},unsubscribe(){active=false},send(message){
  if(topic==='lab-firehose-v1')return Promise.resolve();
@@ -96,7 +96,7 @@
  if(teacher&&!current()){
   const info=document.createElement('a');info.className='lesson-action';
   info.textContent='Для приглашений и домашки войдите в календарь преподавателя';
-  info.href='/cabinet/teacher.html#calendar';info.style.cssText='position:fixed;bottom:82px;left:12px;max-width:85vw;z-index:99999';
+  info.href='/cabinet/teacher.html#calendar';info.style.cssText='position:fixed;bottom:calc(var(--lesson-tools-height, 220px) + 78px);left:12px;max-width:85vw;z-index:99999';
   document.body.append(info);
  }
  });

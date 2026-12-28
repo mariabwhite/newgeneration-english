@@ -45,7 +45,7 @@ if ((window.localLessonClient || window.ngeLab) && window.NGECabinet.getSession(
     }
   }
 
-  function start(event) {
+  async function start(event) {
     event.preventDefault();
     if (sending.value) return;
     const selected = catalog.value.find(item => item.path === lesson.value);
@@ -57,6 +57,14 @@ if ((window.localLessonClient || window.ngeLab) && window.NGECabinet.getSession(
     invitationUrl = url.href;
     url.searchParams.set("role", "teacher");
     url.searchParams.set("localStudent", student.value.id);
+    if(window.ngeLab){
+      const popup=window.open('about:blank','_blank');
+      if(popup)popup.opener=null;
+      if(!await invite()){popup?.close();return;}
+      lessonLink.value=url.href;
+      if(popup)popup.location.replace(url.href);
+      return;
+    }
     lessonLink.value = url.href;
     const link = document.createElement("a");
     link.href = lessonLink.value;
@@ -83,6 +91,7 @@ if ((window.localLessonClient || window.ngeLab) && window.NGECabinet.getSession(
       });
       if (!response.ok) throw new Error("Invitation failed");
       if (student.value === recipient) status.value = close === true ? "Lesson ended." : "Invitation sent.";
+      return true;
     } catch {
       if (student.value === recipient) status.value = "Could not send the invitation.";
     } finally {

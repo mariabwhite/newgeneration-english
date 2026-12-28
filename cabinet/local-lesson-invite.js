@@ -39,6 +39,10 @@ if ((window.ngeLab || (["localhost", "127.0.0.1"].includes(location.hostname) &&
       }
     }
     arrange();
+    if(window.ngeLab){
+      const init=()=>import('./solo-tools.mjs').then(m=>m.install(bar));
+      if(document.readyState==='complete') init();else window.addEventListener('load',init,{once:true});
+    }
     new MutationObserver(arrange).observe(document.body, { childList: true });
     new ResizeObserver(() => {
       document.documentElement.style.setProperty("--lesson-tools-height", bar.offsetHeight + "px");

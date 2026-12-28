@@ -13,10 +13,10 @@ def inject(file,lesson=False):
  html=file.read_text('utf8')
  head='<script src="/cabinet/lab-client.js?v=1"></script><link id="lesson-dialog-styles" rel="stylesheet" href="/cabinet/lesson-dialogs.css?v=3">'
  html=re.sub(r'<head\b[^>]*>',lambda m:m[0]+head,html,count=1,flags=re.I)
- extra='<script type="module" src="/cabinet/local-lesson-invite.js?v=5"></script>'
+ extra='<script type="module" src="/cabinet/local-lesson-invite.js?v=6"></script>'
  if lesson and 'lab-persist.js' not in html:extra+='<script defer src="/lingua-boost-lab/assets/lab-persist.js?v=28"></script>'
  html=re.sub(r'</body>',lambda m:extra+m[0],html,count=1,flags=re.I)
- html=re.sub(r'((?:lab-[\w-]+|cabinet|teacher-lesson-start|homework-inbox|teacher-calendar)\.m?js)(?:\?v=[\w.-]+)?(?=["\'])',r'\1?v=2026122804',html)
+ html=re.sub(r'((?:lab-[\w-]+|cabinet|teacher-lesson-start|homework-inbox|teacher-calendar)\.m?js)(?:\?v=[\w.-]+)?(?=["\'])',r'\1?v=2026122805',html)
  file.write_text(html,encoding='utf8')
 for name in ['teacher','student','parent','homework-review']:inject(cab/(name+'.html'))
 for item in catalog:
