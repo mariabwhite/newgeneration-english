@@ -3,11 +3,29 @@
  const session=()=>JSON.parse(localStorage.getItem('nge_session_v2')||'null');
  const user=session();
  const lesson=location.pathname.startsWith('/lingua-boost-lab/');
+ function placeLink(link){
+   link.id='lessonCabinetLink';
+   link.className='lesson-cabinet-link';
+   document.body.append(link);
+   function position(){
+     const tabs=document.querySelector('.lesson-tabs');
+     if(tabs){
+       if(link.parentNode!==tabs)tabs.append(link);
+       link.classList.add('ltab');
+       link.style.cssText='position:static!important;transform:none!important;flex-shrink:0';
+       tabs.style.flexWrap='wrap';
+     }else{
+       link.style.cssText='z-index:2147483647;top:auto;bottom:110px';
+     }
+   }
+   requestAnimationFrame(position);
+   window.addEventListener('load',position,{once:true});
+ }
  if(!user||user.deviceUnlock||!['teacher','student','family','parent'].includes(user.role)){
    if(lesson)document.addEventListener("DOMContentLoaded",()=>{
      const link=document.createElement('a');
      link.className='lesson-cabinet-link';link.href='/cabinet/';link.textContent='Войти в кабинет';
-     document.body.append(link);
+     placeLink(link);
    });
    return;
  }
@@ -70,7 +88,7 @@
  if(lesson){
  document.addEventListener('DOMContentLoaded',()=>{
  const link=document.createElement('a');link.id='lessonCabinetLink';link.className='lesson-cabinet-link';
- link.href='/cabinet/'+(teacher?'teacher':user.role==='parent'?'parent':'student')+'.html';link.textContent='My dashboard';document.body.append(link);
+ link.href='/cabinet/'+(teacher?'teacher':user.role==='parent'?'parent':'student')+'.html';link.textContent='My dashboard';placeLink(link);
  if(teacher&&!current()){
   const info=document.createElement('a');info.className='lesson-action';
   info.textContent='Для приглашений и домашки войдите в календарь преподавателя';
