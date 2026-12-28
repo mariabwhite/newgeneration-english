@@ -14,6 +14,10 @@
        link.classList.add('ltab');
        link.style.cssText='position:static!important;transform:none!important;flex-shrink:0';
        tabs.style.flexWrap='wrap';
+     }else if(document.getElementById('lesson-tools-bar')){
+       const bar=document.getElementById('lesson-tools-bar');
+       if(link.parentNode!==bar)bar.prepend(link);
+       link.style.cssText='position:static!important;pointer-events:auto;text-align:center;order:-1';
      }else{
        link.style.cssText='z-index:2147483647;top:auto;bottom:110px';
      }
