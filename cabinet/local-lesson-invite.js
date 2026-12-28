@@ -40,8 +40,8 @@ if ((window.ngeLab || (["localhost", "127.0.0.1"].includes(location.hostname) &&
     }
     arrange();
     if(window.ngeLab){
-      const init=()=>import('./solo-tools.mjs').then(m=>m.install(bar));
-      if(document.readyState==='complete') init();else window.addEventListener('load',init,{once:true});
+      // The module runs after parsing. Do not wait for lesson images.
+      import('./solo-tools.mjs').then(m=>m.install(bar));
     }
     new MutationObserver(arrange).observe(document.body, { childList: true });
     new ResizeObserver(() => {
