@@ -184,39 +184,21 @@
       return result.session;
     }
 
-    // 4-digit PIN → family first. If not a family PIN, try as teacher PIN
-    // (same Supabase pattern — all-data verifies teacher_pin_hash server-side).
-    async function _tryTeacherPin() {
-      try {
-        const data = await _sbCall("all-data", { teacher_pin: trimmed });
-        if (data && data.students) {
-          if (typeof window.NGE_DATA_HYDRATE === "function") window.NGE_DATA_HYDRATE(data);
-          return { role: "teacher", name: (data.teacher && data.teacher.name) || "Мария", teacher_pin: trimmed };
-        }
-      } catch (e) {
-        if (e && (e.status === 403 || e.status === 400)) return null; // WRONG_PIN / BAD_PIN
-        console.warn("[tryLogin] teacher_pin failed:", e && e.message);
-      }
-      return null;
-    }
+    // 4-digit PIN → family. Hit Supabase family-data directly (edge fn
+    // verifies pin_hash server-side, returns whole family slice).
+    // NOTE: teacher_pin via all-data was reverted (v10) — public 4-digit PIN
+    // without device binding is a brute-force risk. Teacher device PIN
+    // unlock belongs in a separate device-bound endpoint.
     if (/^\d{4}$/.test(trimmed)) {
       try {
         const data = await _sbCall("family-data", { pin: trimmed });
-        if (!data || !data.students || !data.students.length) {
-          // family-data returned empty → maybe it's a teacher PIN
-          const t = await _tryTeacherPin();
-          return t; // teacher session or null
-        }
+        if (!data || !data.students || !data.students.length) return null;
         const student = data.students[0];
         // Hydrate NGE_DATA immediately so subsequent loadData() is instant.
         if (typeof window.NGE_DATA_HYDRATE === "function") window.NGE_DATA_HYDRATE(data);
         return { role: "family", studentId: student.id, name: student.name, pin: trimmed };
       } catch (e) {
-        if (e && e.status === 404) {
-          // PIN_NOT_FOUND in family → try as teacher PIN
-          const t = await _tryTeacherPin();
-          return t;
-        }
+        if (e && e.status === 404) return null; // PIN_NOT_FOUND
         console.warn("[tryLogin] family-data failed:", e && e.message);
         // Legacy fallback: only use cached data if it actually contains this PIN.
         try {

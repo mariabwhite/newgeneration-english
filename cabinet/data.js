@@ -273,13 +273,6 @@
         window.NGE_DATA = data;
         return data;
       }
-      if (session && session.role === "teacher" && session.teacher_pin) {
-        const data = await callFn("all-data", { teacher_pin: session.teacher_pin });
-        _prepareData(data);
-        writeCache(data);
-        window.NGE_DATA = data;
-        return data;
-      }
       if (session && session.pin) {
         const data = await callFn("family-data", { pin: session.pin });
         _prepareData(data);
