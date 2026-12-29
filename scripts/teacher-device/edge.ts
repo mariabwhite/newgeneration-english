@@ -32,7 +32,12 @@ Deno.serve(async req=>{
    if(!auth.ok)return reply(401)
    const user=await auth.json()
    const claims=JSON.parse(atob(authorization.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))
-   if(!user.id||user.id!==claims.sub||!claims.session_id||!claims.amr?.some((m:any)=>m.method==='otp'&&m.timestamp*1000>Date.now()-300000))return reply(403)
+   // A newly provisioned teacher's first PKCE link confirms their address.
+   const cutoff=Date.now()-300000
+   const emailProof=claims.amr?.some((m:any)=>m.timestamp*1000>cutoff &&
+     (m.method==='otp'||m.method==='email/magiclink'||
+      (m.method==='email/signup'&&Date.parse(user.email_confirmed_at)>cutoff)))
+   if(!user.id||user.id!==claims.sub||!claims.session_id||!user.email_confirmed_at||!emailProof)return reply(403)
    args.verified_id=user.id
    args.verified_session=claims.session_id
   }else if(action==='unlock'||action==='enroll'){
