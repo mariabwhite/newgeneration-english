@@ -25,7 +25,7 @@
    requestAnimationFrame(position);
    window.addEventListener('load',position,{once:true});
  }
- if(!user||user.deviceUnlock||!['teacher','student','family','parent'].includes(user.role)){
+ if(!user||!['teacher','student','family','parent'].includes(user.role)){
    if(lesson)document.addEventListener("DOMContentLoaded",()=>{
      const link=document.createElement('a');
      link.className='lesson-cabinet-link';link.href='/cabinet/';link.textContent='Войти в кабинет';
@@ -37,7 +37,9 @@
  const headers={apikey:'__LAB_PUBLIC_KEY__',Authorization:'Bearer __LAB_PUBLIC_KEY__','Content-Type':'application/json'};
  const post=(path,data,extra={})=>fetch(url+path,{...extra,headers,method:'POST',body:JSON.stringify(data),cache:'no-store'});
  let pending, retryAfter=0;
+ const device=teacher && user.deviceUnlock===true;
  function current(){
+ if(device)return session()?.role==='teacher' && session()?.deviceUnlock===true;
  const saved=JSON.parse(localStorage.getItem(key)||'null');
  return saved&&Date.parse(saved.expires)>Date.now()&&(teacher?!saved.student:saved.student===user.studentId)?saved.ticket:null;
  }
@@ -59,7 +61,11 @@
  if(resource==='lessons')return fetch('/cabinet/lesson-catalog.json');
  const ticket=await access();
  if(!ticket)return new Response(null,{status:403});
- const r=await post('/rest/v1/rpc/nge_lab_request',{ticket,resource,params:Object.fromEntries(u.searchParams),cmd:init.body?JSON.parse(init.body):null},{signal:init.signal,keepalive:init.keepalive});
+ const payload={resource,params:Object.fromEntries(u.searchParams),cmd:init.body?JSON.parse(init.body):null};
+ const options={signal:init.signal,keepalive:init.keepalive};
+ const r=device ? await fetch('/api/teacher-device/lab',{...options,method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',
+   headers:{'X-NGE-Device':'1','Content-Type':'application/json'},body:JSON.stringify(payload)})
+   : await post('/rest/v1/rpc/nge_lab_request',{ticket,...payload},options);
  if(!r.ok){const error=await r.clone().json().catch(()=>({}));if(error.code==='40001')return new Response(null,{status:409});}
  if(resource==='lesson-progress'&&r.ok&&(await r.clone().json()).conflict)return new Response(await r.text(),{status:409});
  return r;

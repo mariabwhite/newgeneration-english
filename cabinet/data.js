@@ -239,7 +239,7 @@
       }
     }
     if (readSession()?.deviceUnlock) {
-      if (!location.pathname.endsWith("/teacher.html")) return EMPTY;
+      if (!/\/cabinet\/(teacher|student|parent)\.html$/.test(location.pathname)) return EMPTY;
       try {
         const response = await fetch("/api/teacher-device/data", {
           method:"POST", mode:"same-origin", redirect:"error", cache:"no-store",

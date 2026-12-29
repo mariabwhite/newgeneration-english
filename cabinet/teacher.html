@@ -97,10 +97,8 @@
       if(session.deviceUnlock){
         await window.NGE_DATA_PROMISE;
         if(!Array.isArray(window.NGE_DATA?.lessons)) return;
-        const hero=document.createElement("div");
-        hero.className="cab-hero";
-        hero.textContent="Кабинет преподавателя · Расписание";
-        container.replaceChildren(hero);
+        const students=await NGECabinet.getAllStudents();
+        NGECabinet.renderTeacher(container,students);
         const hide=()=>{container.replaceChildren();window.NGE_DATA=null;};
         const exit=()=>{hide();location.replace("./login.html");};
         addEventListener("pagehide",hide);

@@ -27,6 +27,7 @@ export function deviceService({origin, pepper, store, now=Date.now}) {
       }
       if(action==='enroll'){
         if(!canEnroll||!valid) return deny
+        if(tx.reserve && !await tx.reserve())return {status:409}
         const secret=fresh(), id=digest(secret), until=Math.min(t+7*86400000,s.expires)
         await tx.write({id,until,failures:0,check:mac(id,pin).toString('hex')})
         return {status:200,cookies:[cookie('device',secret,Math.floor((until-t)/1000))]}
@@ -37,7 +38,8 @@ export function deviceService({origin, pepper, store, now=Date.now}) {
         return {status:200,cookies:[cookie('grant','',0)]}
       }
       if(action==='authorize'){
-        return grant && r.deadline>t && digest(grant)===r.proof ? {status:200,user:s.user} : deny
+        if(!grant || !(r.deadline>t) || digest(grant)!==r.proof)return deny
+        return {status:200,user:s.user,binding,proof:r.proof}
       }
       if(action!=='unlock'||!valid) return deny
       if(!timingSafeEqual(mac(r.id,pin),Buffer.from(r.check,'hex'))){

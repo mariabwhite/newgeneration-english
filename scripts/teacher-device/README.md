@@ -1,10 +1,11 @@
 # Teacher device unlock / staging only
 
-Base 8c3b00f5. Replaces the earlier prototype. This path opens the existing planned lesson calendar only. No legacy teacher_password, roster, reports, private files or all-data fallback. Existing standard login remains separate. No refresh grants. Session ends at the access JWT expiry even if the device cookie could otherwise last seven days. Unlock lasts at most 15 minutes. Five failed PINs require a fresh session. The sixth call cannot check a PIN. Thirty operations per session per minute, including status checks.
+Base 8c3b00f5. Replaces the earlier prototype. The trusted session renders the regular teacher roster and calendar. Lesson and review requests use a same-origin relay. Set NGE_DEVICE_TEACHER_PASSWORD only as a server secret for the existing all-data function. Never include it in the Pages artifact, a client session or a log. The relay keeps its lab ticket server-side. The single configured teacher may enroll up to two active browser sessions. Existing standard login remains separate. No refresh grants. Session ends at the access JWT expiry even if the device cookie could otherwise last seven days. Unlock lasts at most 15 minutes. Five failed PINs require a fresh session. The sixth call cannot check a PIN. Thirty operations per session per minute, including status checks. Authorized lesson polling has a separate 600 requests/minute limit.
 
 ## Local verification from repository root
 npm ci --ignore-scripts --prefix scripts/teacher-device
 node --test scripts/teacher-device/test.mjs scripts/teacher-device/integration.mjs
+node scripts/teacher-device/full-ui.cjs
 python scripts/teacher-device/browser.py
 python scripts/teacher-device/pkce.py
 

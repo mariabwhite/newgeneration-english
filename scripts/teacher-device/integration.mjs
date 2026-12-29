@@ -23,10 +23,22 @@ test('SQL migration, restricted role, concurrent failures, revocation, rollback'
  const now=Math.floor(Date.now()/1000)
  const jwt='test.'+Buffer.from(JSON.stringify({session_id:sid,sub:uid,role:'authenticated',exp:now+3600,amr:[{method:'otp',timestamp:now}]})).toString('base64url')+'.test'
  const serve=backend({origin,teacherId:uid,key:'test',url:'https://test.invalid',pepper:randomBytes(32),transaction,
-   send:async url=>Response.json(url.endsWith('/user')?{id:uid}:[{id:'fixture'}])})
+   teacherPassword:'test-only',
+   send:async (url,options)=>{
+     if(url.endsWith('/all-data')){
+       assert.equal(JSON.parse(options.body).teacher_password,'test-only')
+       return Response.json({students:[{id:'fixture'}],reports:[],contracts:[]})
+     }
+     if(url.endsWith('/nge_teacher_ticket'))return Response.json({ticket:'server-only'})
+     if(url.endsWith('/nge_lab_request')){
+       assert.equal(JSON.parse(options.body).ticket,'server-only')
+       return Response.json({items:[]})
+     }
+     return Response.json(url.endsWith('/user')?{id:uid}:[{id:'fixture'}])
+   }})
  let cookie=''
  const call=(action,pin)=>serve(new Request(origin+'/api/teacher-device/'+action,{method:'POST',headers:{
-   origin,cookie,authorization:'Bearer '+jwt,'x-nge-device':'1','content-type':'application/json'},body:JSON.stringify({pin})}))
+   origin,cookie,authorization:'Bearer '+jwt,'x-nge-device':'1','content-type':'application/json'},body:JSON.stringify(action==="lab"?{resource:"reviews",ticket:"untrusted"}:{pin})}))
  const take=async(action,pin)=>{
    const r=await call(action,pin)
    assert.equal(r.status,200,action)
@@ -34,8 +46,20 @@ test('SQL migration, restricted role, concurrent failures, revocation, rollback'
  }
  await take('exchange')
  await take('enroll','0123')
+ async function enrollOther(){
+   const other=randomUUID()
+   await db.query('insert into auth.sessions values ($1,$2,now(),null)',[other,uid])
+   const auth='test.'+Buffer.from(JSON.stringify({session_id:other,sub:uid,role:'authenticated',exp:now+3600,amr:[{method:'otp',timestamp:now}]})).toString('base64url')+'.test'
+   return (await serve(new Request(origin+'/api/teacher-device/enroll',{method:'POST',headers:{
+     origin,cookie:'__Host-nge-auth='+auth,'x-nge-device':'1','content-type':'application/json'},body:JSON.stringify({pin:'0123'})}))).status
+ }
+ assert.equal(await enrollOther(),200)
+ assert.equal(await enrollOther(),409)
  assert.equal((await call('data')).status,403)
+ assert.equal((await call('lab')).status,403)
  await take('unlock','0123')
+ assert.deepEqual(await (await call('lab')).json(),{items:[]})
+ assert.deepEqual((await (await call('data')).json()).students,[{id:'fixture'}])
  assert.equal((await call('data')).status,200)
  await db.exec("update public.profiles set role='student'")
  assert.equal((await call('data')).status,401)
@@ -43,6 +67,7 @@ test('SQL migration, restricted role, concurrent failures, revocation, rollback'
  const failures=await Promise.all(Array.from({length:6},()=>call('unlock','9999')))
  assert.deepEqual(failures.map(r=>r.status).sort(),[401,403,403,403,403,429])
  assert.equal((await call('unlock','0123')).status,401)
+ assert.equal((await call('lab')).status,401)
  await db.exec('update nge_device.state set calls=30')
  assert.equal((await call('status')).status,429)
  await db.exec('delete from auth.sessions')
