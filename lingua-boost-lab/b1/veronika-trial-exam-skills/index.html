@@ -154,6 +154,21 @@ footer a{color:var(--brand-2)}
 
 /* Keyboard focus */
 *:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.ice fieldset{border:0;padding:0;margin:16px 0;min-width:0}
+.ice legend{font-weight:800;color:var(--brand-2);margin-bottom:7px}
+.ice .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ice .choices label{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-m);padding:10px;min-height:48px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+.ice .choices label:has(:checked){background:#e1f6ef;color:var(--brand-2);border-color:var(--brand)}
+.ice .choices input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--brand-2)}
+.ice input.w{width:100%}
+.ice ul{background:var(--highlight);padding:14px 14px 14px 34px;border-radius:var(--radius-m);margin-bottom:0}
+.ice li::marker{color:var(--accent-2)}
+@media(min-width:640px){
+ #ice-about .choices{grid-template-columns:repeat(4,1fr)}
+ #ice-journey .choices{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:420px){.ice .choices{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -173,6 +188,92 @@ footer a{color:var(--brand-2)}
       <span class="chip">45–60 min</span>
       <span class="chip">Teacher-scored</span>
     </div>
+  </div>
+</section>
+
+<section class="block ice" id="ice-about">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-num">A</span>
+      <h2 class="card-title">A Little About Me</h2>
+      <span class="card-tag">4 min</span>
+    </div>
+    <p class="card-task">Choose as many interests as you like. Tell me about one, then ask me a question too.</p>
+    <fieldset><legend>I like...</legend>
+    <div class="choices">
+      <label><input type="checkbox" data-ice="ice-likes-0">Music</label>
+      <label><input type="checkbox" data-ice="ice-likes-1">Sport</label>
+      <label><input type="checkbox" data-ice="ice-likes-2">Films</label>
+      <label><input type="checkbox" data-ice="ice-likes-3">Books</label>
+      <label><input type="checkbox" data-ice="ice-likes-4">Gaming</label>
+      <label><input type="checkbox" data-ice="ice-likes-5">Art</label>
+      <label><input type="checkbox" data-ice="ice-likes-6">Travel</label>
+      <label><input type="checkbox" data-ice="ice-likes-7">Other</label>
+    </div></fieldset>
+    <label>Other <input class="w" type="text" data-save="ice-other" placeholder="One more interest"></label>
+<ul><li>Which one is your favourite right now?</li><li>How did you get into it?</li><li>Who do you share it with?</li></ul>
+  </div>
+</section>
+
+<section class="block ice" id="ice-either">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-num">B</span>
+      <h2 class="card-title">This or That</h2>
+      <span class="card-tag">4 min</span>
+    </div>
+    <p class="card-task">Pick one option in each row. Explain each choice aloud in one or two sentences.</p>
+    <fieldset><legend>Study time</legend>
+    <div class="choices">
+      <label><input type="radio" name="ice-0" data-save-radio="ice-0" value="0">Studying alone</label>
+      <label><input type="radio" name="ice-0" data-save-radio="ice-0" value="1">Studying with friends</label>
+    </div></fieldset>
+    <fieldset><legend>A free weekend</legend>
+    <div class="choices">
+      <label><input type="radio" name="ice-1" data-save-radio="ice-1" value="0">Planning ahead</label>
+      <label><input type="radio" name="ice-1" data-save-radio="ice-1" value="1">Being spontaneous</label>
+    </div></fieldset>
+    <fieldset><legend>A good story</legend>
+    <div class="choices">
+      <label><input type="radio" name="ice-2" data-save-radio="ice-2" value="0">Books</label>
+      <label><input type="radio" name="ice-2" data-save-radio="ice-2" value="1">Films</label>
+    </div></fieldset>
+    <fieldset><legend>After school</legend>
+    <div class="choices">
+      <label><input type="radio" name="ice-3" data-save-radio="ice-3" value="0">Studying abroad</label>
+      <label><input type="radio" name="ice-3" data-save-radio="ice-3" value="1">Staying in my hometown</label>
+    </div></fieldset>
+
+  </div>
+</section>
+
+<section class="block ice" id="ice-journey">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-num">C</span>
+      <h2 class="card-title">My English Journey</h2>
+      <span class="card-tag">5 min</span>
+    </div>
+    <p class="card-task">Choose any skills in each group. Talk me through your choices.</p>
+    <fieldset><legend>I feel confident with... </legend>
+    <div class="choices">
+      <label><input type="checkbox" data-ice="ice-strong-0">Speaking</label>
+      <label><input type="checkbox" data-ice="ice-strong-1">Listening</label>
+      <label><input type="checkbox" data-ice="ice-strong-2">Reading</label>
+      <label><input type="checkbox" data-ice="ice-strong-3">Grammar</label>
+      <label><input type="checkbox" data-ice="ice-strong-4">Vocabulary</label>
+      <label><input type="checkbox" data-ice="ice-strong-5">Writing</label>
+    </div></fieldset>
+    <fieldset><legend>I find these challenging</legend>
+    <div class="choices">
+      <label><input type="checkbox" data-ice="ice-hard-0">Speaking</label>
+      <label><input type="checkbox" data-ice="ice-hard-1">Listening</label>
+      <label><input type="checkbox" data-ice="ice-hard-2">Reading</label>
+      <label><input type="checkbox" data-ice="ice-hard-3">Grammar</label>
+      <label><input type="checkbox" data-ice="ice-hard-4">Vocabulary</label>
+      <label><input type="checkbox" data-ice="ice-hard-5">Writing</label>
+    </div></fieldset>
+<ul><li>What do you find easiest in English?</li><li>Which part of the exam worries you most?</li><li>What happened during your recent mock exam?</li><li>What would you like our lessons to be like?</li></ul>
   </div>
 </section>
 
@@ -835,6 +936,15 @@ footer a{color:var(--brand-2)}
   });
 
   // Restore radios
+  document.querySelectorAll('[data-ice]').forEach(function(box){
+    var key = box.dataset.ice;
+    box.checked = state[key] === true;
+    box.addEventListener('change', function(){
+      state[key] = box.checked;
+      saveAll(state);
+    });
+  });
+
   document.querySelectorAll('[data-save-radio]').forEach(function(r){
     var k = r.getAttribute('data-save-radio');
     if (state[k] === r.value) r.checked = true;
