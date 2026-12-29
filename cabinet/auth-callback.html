@@ -60,7 +60,7 @@
       const result=await device.auth.exchangeCodeForSession(code);
       const jwt=result.data?.session?.access_token;
       if (!jwt) return fail("Повторите вход по почте");
-      const res=await fetch("/api/teacher-device/exchange",{method:"POST",mode:"same-origin",
+      const res=await (window.ngeDeviceFetch||fetch)("/api/teacher-device/exchange",{method:"POST",mode:"same-origin",
         redirect:"error",cache:"no-store",headers:{"X-NGE-Device":"1",Authorization:"Bearer "+jwt}});
       if (!res.ok) return fail("Не удалось подтвердить вход преподавателя");
       localStorage.removeItem("nge_session_v2");

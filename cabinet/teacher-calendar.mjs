@@ -49,7 +49,7 @@ export function mountTeacherCalendar(container, api) {
   const rpc = payload=>api.device ? requestDevice(payload) : request("/rest/v1/rpc/nge_teacher_calendar",payload);
   async function requestDevice(payload){
     const v=generation;
-    const res=await fetch("/api/teacher-device/calendar",{method:"POST",mode:"same-origin",redirect:"error",cache:"no-store",
+    const res=await (window.ngeDeviceFetch||fetch)("/api/teacher-device/calendar",{method:"POST",mode:"same-origin",redirect:"error",cache:"no-store",
       headers:{"Content-Type":"application/json","X-NGE-Device":"1"},body:JSON.stringify(payload)});
     if(v!==generation)throw Error("closed");
     if(!res.ok){

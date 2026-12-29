@@ -134,7 +134,7 @@
   async function signOut() {
     if (getSession()?.deviceUnlock) {
       try {
-        const response = await fetch("/api/teacher-device/logout", {
+        const response = await (window.ngeDeviceFetch||fetch)("/api/teacher-device/logout", {
           method:"POST", mode:"same-origin", redirect:"error", headers:{"X-NGE-Device":"1"}
         });
         if (!response.ok) throw Error();

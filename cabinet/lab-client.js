@@ -63,7 +63,7 @@
  if(!ticket)return new Response(null,{status:403});
  const payload={resource,params:Object.fromEntries(u.searchParams),cmd:init.body?JSON.parse(init.body):null};
  const options={signal:init.signal,keepalive:init.keepalive};
- const r=device ? await fetch('/api/teacher-device/lab',{...options,method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',
+ const r=device ? await (window.ngeDeviceFetch||fetch)('/api/teacher-device/lab',{...options,method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',
    headers:{'X-NGE-Device':'1','Content-Type':'application/json'},body:JSON.stringify(payload)})
    : await post('/rest/v1/rpc/nge_lab_request',{ticket,...payload},options);
  if(!r.ok){const error=await r.clone().json().catch(()=>({}));if(error.code==='40001')return new Response(null,{status:409});}

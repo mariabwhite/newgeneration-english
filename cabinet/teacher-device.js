@@ -2,7 +2,7 @@
   if (!window.isSecureContext || window.localLessonClient) return;
   const login = !!document.querySelector("#loginSection");
   const call = async (action, pin) => {
-    const res = await fetch("/api/teacher-device/" + action, {
+    const res = await (window.ngeDeviceFetch||fetch)("/api/teacher-device/" + action, {
       method:"POST", mode:"same-origin", credentials:"same-origin", redirect:"error",
       cache:"no-store", headers:{"Content-Type":"application/json","X-NGE-Device":"1"},
       body:JSON.stringify({pin})

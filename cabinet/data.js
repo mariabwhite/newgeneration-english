@@ -241,7 +241,7 @@
     if (readSession()?.deviceUnlock) {
       if (!/\/cabinet\/(teacher|student|parent)\.html$/.test(location.pathname)) return EMPTY;
       try {
-        const response = await fetch("/api/teacher-device/data", {
+        const response = await (window.ngeDeviceFetch||fetch)("/api/teacher-device/data", {
           method:"POST", mode:"same-origin", redirect:"error", cache:"no-store",
           headers:{"X-NGE-Device":"1"}
         });
