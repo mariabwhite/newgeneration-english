@@ -127,6 +127,44 @@
     try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (_) {}
   }
 
+  document.addEventListener("DOMContentLoaded", () => {
+    const login = document.querySelector("#loginSection h1");
+    if (!login || window.localLessonClient) return;
+    const panel = document.createElement("details");
+    panel.id = "teacher";
+    panel.style.margin = "1rem 0";
+    panel.innerHTML = `<summary style="cursor:pointer;font-weight:700">Я учитель · вход по PIN</summary>
+      <form style="margin-top:1rem">
+        <input type="password" aria-label="PIN учителя" placeholder="PIN учителя" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+        <button type="submit">Войти как учитель</button>
+        <p role="alert"></p>
+      </form>`;
+    login.after(panel);
+    panel.open = location.hash === "#teacher";
+    const button = panel.querySelector("button");
+    const field = panel.querySelector("input");
+    const note = panel.querySelector("p");
+    panel.querySelector("form").onsubmit = async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      note.textContent = "Проверяю…";
+      try {
+        const {token} = await _sbCall("all-data", {cabinet_pin: field.value});
+        if (!/^ct_[0-9a-f]{64}$/.test(token)) throw new Error("Invalid session");
+        invalidateData();
+        setSession({role:"teacher", teacher_password:token});
+        location.replace("./teacher.html");
+      } catch (error) {
+        note.textContent = error.status === 429 ? "Вход по PIN временно заблокирован. Используйте пароль учителя."
+          : error.status === 403 ? "Неверный PIN учителя." : "Не удалось войти. Повторите попытку.";
+      } finally {
+        field.value = "";
+        button.disabled = false;
+      }
+    };
+  });
+
   function clearSession() {
     try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem("nge-room-session"); } catch (_) {}
   }
