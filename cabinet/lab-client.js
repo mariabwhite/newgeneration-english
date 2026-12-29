@@ -38,7 +38,12 @@
  const post=(path,data,extra={})=>fetch(url+path,{...extra,headers,method:'POST',body:JSON.stringify(data),cache:'no-store'});
  let pending, retryAfter=0;
  const device=teacher && user.deviceUnlock===true;
+ const pinSession=teacher && /^ct_[0-9a-f]{64}$/.test(user.teacher_password);
  function current(){
+ if(pinSession){
+   const active=session();
+   return active?.role==='teacher' && active.teacher_password===user.teacher_password ? user.teacher_password : null;
+ }
  if(device)return session()?.role==='teacher' && session()?.deviceUnlock===true;
  const saved=JSON.parse(localStorage.getItem(key)||'null');
  return saved&&Date.parse(saved.expires)>Date.now()&&(teacher?!saved.student:saved.student===user.studentId)?saved.ticket:null;
@@ -66,7 +71,15 @@
  const r=device ? await (window.ngeDeviceFetch||fetch)('/api/teacher-device/lab',{...options,method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',
    headers:{'X-NGE-Device':'1','Content-Type':'application/json'},body:JSON.stringify(payload)})
    : await post('/rest/v1/rpc/nge_lab_request',{ticket,...payload},options);
- if(!r.ok){const error=await r.clone().json().catch(()=>({}));if(error.code==='40001')return new Response(null,{status:409});}
+ if(!r.ok){
+   const error=await r.clone().json().catch(()=>({}));
+   if(error.code==='40001')return new Response(null,{status:409});
+   if(pinSession && resource!=='logout' && error.code==='42501' && current() && location.pathname.endsWith('/teacher.html')){
+     window.NGE_DATA_INVALIDATE?.();
+     window.NGECabinet?.clearSession();
+     location.replace('/cabinet/?login=expired#teacher');
+   }
+ }
  if(resource==='lesson-progress'&&r.ok&&(await r.clone().json()).conflict)return new Response(await r.text(),{status:409});
  return r;
  }
@@ -125,7 +138,7 @@
     }finally{delete link.dataset.busy}
   });
  }
- window.ngeLab={current,createClient:()=>({channel}),cabinet:async()=>{const r=await request('people');if(!r.ok)throw Error();return r.json()}};
+ window.ngeLab={current,pinSession,createClient:()=>({channel}),cabinet:async()=>{const r=await request('people');if(!r.ok)throw Error();return r.json()}};
  if(lesson){
  document.addEventListener('DOMContentLoaded',()=>{
  const link=document.createElement('a');link.id='lessonCabinetLink';link.className='lesson-cabinet-link';

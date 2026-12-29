@@ -46,7 +46,14 @@ export function mountTeacherCalendar(container, api) {
     }
     return result;
   }
-  const rpc = payload=>api.device ? requestDevice(payload) : request("/rest/v1/rpc/nge_teacher_calendar",payload);
+  const pinSession=window.ngeLab?.pinSession;
+  async function rpc(payload){
+    if(!pinSession)return api.device ? requestDevice(payload) : request("/rest/v1/rpc/nge_teacher_calendar",payload);
+    const version=generation;
+    const res=await window.ngeLessonRequest("calendar",{method:"POST",body:JSON.stringify(payload)});
+    if(!res.ok || generation!==version)throw Error(res.status===409?"40001":"calendar");
+    return res.json();
+  }
   async function requestDevice(payload){
     const v=generation;
     const res=await (window.ngeDeviceFetch||fetch)("/api/teacher-device/calendar",{method:"POST",mode:"same-origin",redirect:"error",cache:"no-store",
@@ -59,6 +66,12 @@ export function mountTeacherCalendar(container, api) {
     return res.json();
   }
   if(api.device){login.hidden=hint.hidden=true;rows=api.initial;render();}
+  if(pinSession){
+    login.remove();
+    hint.remove();
+    login.hidden=hint.hidden=true;
+    run(refresh);
+  }
   async function run(task) {
     if (busy) return;
     busy = true;
@@ -72,6 +85,7 @@ export function mountTeacherCalendar(container, api) {
       } else {
         status.textContent = e.message==="40001" ? "Урок уже изменён. Обновите список." :
           "Не удалось подтвердить результат. Обновите список перед повторной попыткой.";
+        if(pinSession && !body.childElementCount)status.append(" ",button("Повторить загрузку",()=>run(refresh)));
       }
     } finally {
       busy = false;
@@ -145,7 +159,7 @@ export function mountTeacherCalendar(container, api) {
         el("span",{},row.topic || "Урок"),!row.linked?el("small",{},"Без абонемента · без списания"):null),controls));
     }
     body.replaceChildren(div("cal-bar",filter,el("b",{},"Уроков: "+visible.length),
-      button("Обновить",()=>run(refresh)),button("Закрыть календарь",api.device ? ()=>location.replace("./login.html") : clear)),
+      button("Обновить",()=>run(refresh)),pinSession?null:button("Закрыть календарь",api.device ? ()=>location.replace("./login.html") : clear)),
       visible.length?list:el("p",{},"Запланированных уроков нет."));
   }
 }

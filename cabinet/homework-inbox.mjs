@@ -5,14 +5,14 @@ if((window.localLessonClient || window.ngeLab) && session && !location.search.in
   const teacher=session.role==="teacher";
   const alerts=el("div",{id:"alerts","aria-live":"polite"});
   const grid=el("div",{class:"queue"});
-  const toggler=el("summary",{},"Homework · Loading…");
+  const toggler=el("summary",{},"Домашние задания · Загружаю…");
   const filters=el("div",{class:"filters"});
   const fields={};
   let items=[],last;
   function render(){
     const list=items.filter(item=>Object.entries(fields).every(([key,field])=>!field.value||field.value===item[key]));
     const waiting=x=>["submitted","resubmitted","reviewing"].includes(x.status);
-    toggler.textContent="Homework · "+items.filter(waiting).length+" awaiting review";
+    toggler.textContent="Домашние задания · На проверке: "+items.filter(waiting).length;
     grid.replaceChildren(...list.sort((a,b)=>Number(waiting(b))-Number(waiting(a))||b.id-a.id).map(x=>
       el("article",{class:waiting(x)?"awaiting":""},
         el("div",{class:"kicker"},x.name+" · "+x.level),el("h3",{},x.lesson),
@@ -66,8 +66,13 @@ if((window.localLessonClient || window.ngeLab) && session && !location.search.in
     try{
       const data=await api();
       const signature=JSON.stringify(data.items);
-      if(last!==signature){last=signature;items=data.items;refresh()}
-    }catch{if(!last && (!window.ngeLab || !teacher || window.ngeLab.current()))alerts.textContent="Homework is unavailable. Retrying…"}
+      if(last!==signature){items=data.items;refresh();last=signature}
+    }catch{
+      if(!last && teacher)toggler.textContent=window.ngeLab && !window.ngeLab.current()
+        ?"Домашние задания · Войдите в календарь"
+        :"Домашние задания · Повторяю загрузку…";
+      if(!last && !teacher)alerts.textContent="Homework is unavailable. Retrying…";
+    }
     setTimeout(poll,3500);
   }
   poll();

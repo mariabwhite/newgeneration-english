@@ -16,7 +16,7 @@ def inject(file,lesson=False):
  extra='<script type="module" src="/cabinet/local-lesson-invite.js?v=7"></script>'
  if lesson and 'lab-persist.js' not in html:extra+='<script defer src="/lingua-boost-lab/assets/lab-persist.js?v=28"></script>'
  html=re.sub(r'</body>',lambda m:extra+m[0],html,count=1,flags=re.I)
- html=re.sub(r'((?:lab-[\w-]+|cabinet|data|teacher-device|teacher-lesson-start|homework-inbox|teacher-calendar)\.m?js)(?:\?v=[\w.-]+)?(?=["\'])',r'\1?v=2026122902',html)
+ html=re.sub(r'((?:lab-[\w-]+|cabinet|data|teacher-device|teacher-lesson-start|homework-inbox|teacher-calendar)\.m?js)(?:\?v=[\w.-]+)?(?=["\'])',r'\1?v=2026122903',html)
  file.write_text(html,encoding='utf8')
 for name in ['teacher','student','parent','homework-review']:inject(cab/(name+'.html'))
 for item in catalog:
@@ -28,5 +28,5 @@ for name in ['index','login','auth-callback']:
  file=cab/(name+'.html')
  html=file.read_text('utf8')
  html=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script src="/cabinet/device-access.js?v=1"></script>',html,count=1,flags=re.I)
- html=re.sub(r'(teacher-device|cabinet|data)\.js\?v=[\w.-]+',r'\1.js?v=2026122902',html)
+ html=re.sub(r'(teacher-device|cabinet|data)\.js\?v=[\w.-]+',r'\1.js?v=2026122903',html)
  file.write_text(html,encoding='utf8')
